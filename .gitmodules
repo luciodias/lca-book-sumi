@@ -1,4 +1,4 @@
 [submodule "docs"]
 	path = docs
 	url = https://github.com/luciodias/lca-book-text.git
-	branch = 2015
+	branch = 2025

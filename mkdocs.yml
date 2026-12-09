@@ -1,0 +1,27 @@
+site_name: LCA Book Sumi
+site_description: Documentação do projeto LCA Book com MkDocs NG e Sumi
+site_url: https://example.com/
+
+theme:
+  name: sumi
+
+plugins:
+  - search
+  - llms_txt
+  - sumi
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+
+nav:
+  - Início: index.md

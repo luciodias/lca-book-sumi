@@ -1,0 +1,29 @@
+[project]
+name = "lca-book-sumi"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Lucio Dias", email = "lucio@example.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "mkdocs-ng[sumi]>=1.11.4",
+]
+
+[project.scripts]
+lca-book-sumi = "lca_book_sumi:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "poethepoet",
+]
+
+[tool.poe.tasks]
+serve = "mkdocs serve"
+build = "mkdocs build --strict"
+deploy = "mkdocs gh-deploy"

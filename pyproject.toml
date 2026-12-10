@@ -1,7 +1,7 @@
 [project]
 name = "lca-book-sumi"
 version = "0.1.0"
-description = "Add your description here"
+description = "Open-access Life Cycle Assessment textbook built with MkDocs NG and the Sumi theme."
 readme = "README.md"
 authors = [
     { name = "Lucio Dias", email = "lucio@example.com" }

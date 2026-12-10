@@ -1,6 +1,8 @@
 # Life Cycle Assessment: Quantitative Approaches for Decisions That Matter
 
-An open-access textbook by **H. Scott Matthews**, **Chris T. Hendrickson**, and **Deanna H. Matthews**, published as a documentation site built with [MkDocs NG](https://mkdocs-ng.org/) and the [Sumi](https://sumi.mkdocs-ng.org/) theme.
+This project publishes the open-access textbook *Life Cycle Assessment: Quantitative Approaches for Decisions That Matter* as a fast, searchable documentation site built with [MkDocs NG](https://mkdocs-ng.org/) and the [Sumi](https://sumi.mkdocs-ng.org/) theme. It covers the ISO LCA framework, life cycle inventory and impact assessment, uncertainty, and quantitative methods for decisions that matter.
+
+An open-access textbook by **H. Scott Matthews**, **Chris T. Hendrickson**, and **Deanna H. Matthews**.
 
 ## Original work and license
 

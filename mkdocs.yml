@@ -29,8 +29,7 @@ markdown_extensions:
   - pymdownx.superfences
 
 nav:
-  # - Home: 
-  #   - index.md
+  - Home: index.md
   - Book:
     - About the book: ch00.md
     - "01 ": ch01.md

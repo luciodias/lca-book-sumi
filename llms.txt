@@ -2,6 +2,10 @@
 
 > Documentação do projeto LCA Book com MkDocs NG e Sumi
 
+## Pages
+
+- [Home](https://example.com/index.md)
+
 ## Book
 
 - [About the book](https://example.com/ch00.md)

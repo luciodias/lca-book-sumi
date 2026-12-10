@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" data-palette="auto" data-layout="docs" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Documentação do projeto LCA Book com MkDocs NG e Sumi"><link rel="canonical" href="https://example.com/"><link rel="next" href="ch00/"><link rel="alternate" type="text/markdown" href="index.md" title="Markdown"><link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+  <link rel="icon" href="assets/images/favicon.svg">
+  <meta name="generator" content="mkdocs-1.11.4, sumi">
+  <meta name="theme-color" content="#f8f7f4">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Life Cycle Assessment: Quantitative Approaches for Decisions That Matter"><meta property="og:description" content="Documentação do projeto LCA Book com MkDocs NG e Sumi">
+  <meta property="og:site_name" content="Life Cycle Assessment: Quantitative Approaches for Decisions That Matter">
+  <meta property="og:locale" content="en_US"><meta property="og:url" content="https://example.com/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Life Cycle Assessment: Quantitative Approaches for Decisions That Matter"><meta name="twitter:description" content="Documentação do projeto LCA Book com MkDocs NG e Sumi">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://example.com/#website","url":"https://example.com/","name":"Life Cycle Assessment: Quantitative Approaches for Decisions That Matter","description":"Documentação do projeto LCA Book com MkDocs NG e Sumi"}]}</script>
+  <title>Life Cycle Assessment: Quantitative Approaches for Decisions That Matter</title>
+  <script>
+    (function () {
+      var d = document.documentElement, p = d.dataset.palette, s = null;
+      try { s = localStorage.getItem('sumi.palette'); } catch (e) {}
+      var mode = s || p;
+      if (mode === 'auto' || !mode) mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.dataset.theme = mode;
+      if (mode === 'dark') document.querySelector('meta[name="theme-color"]').content = '#141413';
+      d.dataset.mdColorScheme = mode === 'dark' ? 'slate' : 'default';
+      d.classList.replace('no-js', 'js');
+      // The reader's own reading width, from an earlier visit.
+      try { var w = localStorage.getItem('sumi.width'); if (w === 'wide' || w === 'full') d.dataset.width = w; } catch (e) {}
+      // A page opened inside the bilingual view shows its content only.
+      if (window.name === 'sumi-pane') d.classList.add('sumi-pane');
+      // Material's `document$`, for scripts written as `document$.subscribe(fn)`:
+      // Sumi loads whole pages, so it calls `fn` once the page is ready.
+      if (!window.document$) window.document$ = { subscribe: function (fn) {
+        var f = typeof fn === 'function' ? fn : fn && fn.next;
+        if (f) {
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { f(document); });
+          else f(document);
+        }
+        return { unsubscribe: function () {} };
+      } };
+      // Material's storage helpers, used by its giscus and palette recipes; Sumi keeps no such state.
+      if (!window.__md_get) window.__md_get = function () { return null; };
+      if (!window.__md_set) window.__md_set = function () {};
+    })();
+  </script><style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style><script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/*\\.(zip|gz|tgz|xz|pdf|epub|whl|tar|dmg|exe|msi|apk|mp4|webm|mp3|png|jpe?g|gif|svg|webp|avif|json|xml|txt|md)"}}, {"not": {"selector_matches": "[download], [target], [rel~=nofollow], [data-no-prefetch]"}}]}, "eagerness": "moderate"}]}</script>
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/sumi.css"><link rel="stylesheet" href="stylesheets/extra.css">
+</head>
+<body>
+  <a class="sumi-skip" href="#content">Skip to content</a><header class="sumi-header">
+  <div class="sumi-header-inner">
+    <button class="sumi-icon-btn sumi-menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+    <a class="sumi-brand" href="." aria-label="Life Cycle Assessment: Quantitative Approaches for Decisions That Matter">
+      <svg class="sumi-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--sumi-accent)"/><path d="M22.6 10.2a9 9 0 1 0 1.9 7.6" fill="none" stroke="#fff" stroke-width="3.1" stroke-linecap="round"/><circle cx="23.7" cy="13.2" r="1.7" fill="#fff"/></svg>
+      <span class="sumi-brand-name">Life Cycle Assessment: Quantitative Approaches for Decisions That Matter</span>
+    </a>
+    <nav class="sumi-tabs-nav" aria-label="Navigation">
+      <a class="sumi-tab-link" href="ch00/">Book</a>
+    </nav>
+    <div class="sumi-header-tools">
+      <button class="sumi-search-btn" type="button" data-sumi-palette aria-label="Search">
+        <svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><span class="sumi-search-label">Search</span><kbd class="sumi-search-kbd" data-mod>Ctrl K</kbd>
+      </button>
+      <button class="sumi-icon-btn sumi-theme-btn" type="button" data-sumi-theme aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="sumi-icon sumi-when-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="sumi-icon sumi-when-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+  </div>
+</header><div class="sumi-version-banner" hidden></div>
+  <div class="sumi-shell sumi-shell--no-side">
+<aside class="sumi-sidebar sumi-sidebar--drawer-only sumi-sidebar--tabs-only" id="sumi-sidebar" aria-label="Navigation">
+  <div class="sumi-sidebar-inner">
+    <ul class="sumi-nav-list sumi-sidebar-tabs">
+      <li class="sumi-nav-page"><a href="ch00/">Book</a></li>
+    </ul>
+  </div>
+</aside>
+    <main class="sumi-main" id="content">
+      <article class="sumi-article">
+        <div class="sumi-article-top"><div></div><div class="sumi-actions">
+  <button class="sumi-chip-btn sumi-copy-page" type="button" data-sumi-copy-page aria-label="Copy as Markdown" title="Copy as Markdown"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy as Markdown</span></button>
+  <div class="sumi-menu sumi-actions-menu">
+    <button class="sumi-icon-btn sumi-chip-icon" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Page actions" title="Page actions"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <ul class="sumi-menu-list sumi-menu-right" role="menu">
+      <li role="none"><button role="menuitem" type="button" data-sumi-copy-rich><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12v-1h6v1"/><path d="M11 17h2"/><path d="M12 11v6"/></svg>Copy with formatting</button></li>
+      <li role="none"><a role="menuitem" href="index.md" target="_blank"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>View as Markdown</a></li><li role="none" class="sumi-width-item"><button role="menuitem" type="button" data-sumi-width><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 8 4 4-4 4"/><path d="M2 12h20"/><path d="m6 8-4 4 4 4"/></svg>Reading width<span class="sumi-menu-note" data-sumi-width-value>Standard</span></button></li>
+      <li role="none" hidden><button role="menuitem" type="button" data-sumi-collapse><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg><span>Collapse all</span><kbd class="sumi-menu-note">o</kbd></button></li>
+      <li role="none"><button role="menuitem" type="button" data-sumi-print><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>Print</button></li>
+      <li role="none"><a role="menuitem" href="print/"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg>Printable edition · Whole site</a></li>
+    </ul>
+  </div>
+</div>
+        </div>
+        <details class="sumi-toc-inline">
+          <summary><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg><span>On this page</span><svg class="sumi-icon sumi-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <nav class="sumi-toc"><ul>
+  <li><a href="#contents" data-level="2">Contents</a>
+  </li>
+  <li><a href="#suggested-citation" data-level="2">Suggested citation</a>
+  </li>
+</ul></nav>
+        </details>
+        <div class="sumi-content sumi-prose" data-pagefind-body><h1 id="life-cycle-assessment-quantitative-approaches-for-decisions-that-matter">Life Cycle Assessment: Quantitative Approaches for Decisions That Matter<a class="headerlink" href="#life-cycle-assessment-quantitative-approaches-for-decisions-that-matter" title="Permanent link">&para;</a></h1>
+<p>An open-access textbook by <strong>H. Scott Matthews</strong>, <strong>Chris T. Hendrickson</strong> and <strong>Deanna H. Matthews</strong>, released under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="external">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+<p>This book is about life cycle thinking and about acquiring and generating the information needed to make sound decisions that improve environmental quality and sustainability. It overviews the ISO LCA framework and spends most of its time on the data and practices that support real assessments.</p>
+<div class="admonition info">
+<p class="admonition-title">Open access</p>
+<p>You are free to share and adapt this material, including commercially, provided you give appropriate credit and distribute your contributions under the same license.</p>
+</div>
+<h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="ch00/">About the book</a></li>
+<li><a href="ch02/">Chapter 2 — Quantitative and Qualitative Methods Supporting Life Cycle Assessment</a></li>
+<li><a href="ch03/">Chapter 3 — Life Cycle Cost Analysis</a></li>
+<li><a href="ch04/">Chapter 4 — The ISO LCA Standard: Goal and Scope</a></li>
+<li><a href="ch05/">Chapter 5 — Data Acquisition and Management for Life Cycle Inventory Analysis</a></li>
+<li><a href="ch06/">Chapter 6 — Analyzing Multifunctional Product Systems</a></li>
+<li><a href="ch07/">Chapter 7 — Modeling and Communicating Uncertainty and Variability</a></li>
+<li><a href="ch08/">Chapter 8 — Classroom Exercise to Motivate Input-Output and Matrix Based Methods</a></li>
+<li><a href="ch09/">Chapter 9 — Learning Suggestions for Readers Who Skipped Chapter 8</a></li>
+<li><a href="ch10/">Chapter 10 — Life Cycle Impact Assessment</a></li>
+<li><a href="ch12/">Chapter 12 — Advanced Hybrid Hotspot and Path Analysis</a></li>
+</ul>
+<h2 id="suggested-citation">Suggested citation<a class="headerlink" href="#suggested-citation" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>H. Scott Matthews, Chris T. Hendrickson, and Deanna Matthews, <strong>Life Cycle Assessment: Quantitative Approaches for Decisions that Matter</strong>, 2014. Open access textbook, retrieved from <a href="https://www.lcatextbook.com/" rel="external">https://www.lcatextbook.com/</a>.</p>
+</blockquote>
+        </div>
+<footer class="sumi-article-footer">
+  <nav class="sumi-pager" aria-label="Previous / Next"><span></span>
+    <a class="sumi-pager-next" href="ch00/" rel="next"><span class="sumi-pager-label">Next<svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="sumi-pager-title">About the book</span></a>
+  </nav>
+</footer>
+      </article>
+    </main>
+    <aside class="sumi-rail" aria-label="On this page">
+      <div class="sumi-rail-inner">
+        <div class="sumi-rail-title">On this page</div>
+        <nav class="sumi-toc"><ul>
+  <li><a href="#contents" data-level="2">Contents</a>
+  </li>
+  <li><a href="#suggested-citation" data-level="2">Suggested citation</a>
+  </li>
+</ul></nav>
+        <a class="sumi-rail-top" href="#"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>Back to top</a>
+      </div>
+    </aside>
+  </div><footer class="sumi-footer">
+  <div class="sumi-footer-inner">
+    <div class="sumi-footer-left">
+      <div class="sumi-credit">Built with <a href="https://github.com/mkdocs-ng/mkdocs" rel="noopener">MkDocs NG</a> and <a href="https://github.com/mkdocs-ng/mkdocs-sumi" rel="noopener">Sumi</a></div>
+    </div>
+    <div class="sumi-footer-right">
+      <button class="sumi-icon-btn" type="button" data-sumi-help aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg></button>
+    </div>
+  </div>
+</footer>
+  <dialog class="sumi-palette" aria-label="Search">
+  <div class="sumi-palette-box">
+    <div class="sumi-palette-input">
+      <svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+      <input type="search" autocomplete="off" spellcheck="false" placeholder="Search docs or run a command…" aria-label="Search" aria-controls="sumi-palette-results">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="sumi-palette-results" id="sumi-palette-results" role="listbox"></div>
+    <div class="sumi-palette-foot">
+      <span><kbd>↵</kbd> to open</span>
+      <span><kbd>↑</kbd><kbd>↓</kbd> to move</span>
+      <span><kbd>Esc</kbd> to close</span>
+    </div>
+  </div>
+</dialog>
+<dialog class="sumi-help" aria-label="Keyboard shortcuts">
+  <div class="sumi-help-box">
+    <div class="sumi-help-head"><strong>Keyboard shortcuts</strong><button class="sumi-icon-btn" type="button" data-close aria-label="Close"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <dl>
+      <dt><kbd data-mod>Ctrl K</kbd> <kbd>/</kbd></dt><dd>Open search and commands</dd>
+      <dt><kbd>t</kbd></dt><dd>Toggle dark mode</dd>
+      <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Previous / next page</dd>
+      <dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Previous / next heading</dd>
+      <dt class="sumi-width-item"><kbd>-</kbd> <kbd>=</kbd></dt><dd class="sumi-width-item">Narrower / wider text</dd>
+      <dt><kbd>o</kbd></dt><dd>Collapse or expand all</dd>
+      <dt><kbd>?</kbd></dt><dd>Show this help</dd>
+    </dl>
+  </div>
+</dialog>
+<dialog class="sumi-zoom" aria-label="Zoom image"></dialog>
+<div class="sumi-toast" role="status" aria-live="polite"></div><button class="sumi-to-top" type="button" aria-label="Back to top" title="Back to top" hidden><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+  <script>
+    window.sumi = {
+      base: ".",
+      page: "",
+      features: [],
+      markdown: "index.md",
+      search: "search/search_index.json",
+      keyboard: true,
+      prefetch: true,
+      versions: null,
+      prev: null,
+      next: "ch00/",
+      edit: null,
+      nav: [{"t":"Home","u":"","s":""},{"t":"About the book","u":"ch00/","s":"Book"},{"t":"01 ","u":"ch01/","s":"Book"},{"t":"02 Quantitative and Qualitative Methods Supporting Life Cycle Assessment","u":"ch02/","s":"Book"},{"t":"03 Life Cycle Cost Analysis","u":"ch03/","s":"Book"},{"t":"04 The ISO LCA Standard: Goal and Scope","u":"ch04/","s":"Book"},{"t":"05 Data Acquisition and Management for Life Cycle Inventory Analysis","u":"ch05/","s":"Book"},{"t":"06 Analyzing Multifunctional Product Systems","u":"ch06/","s":"Book"},{"t":"07 Modeling and Communicating Uncertainty and Variability","u":"ch07/","s":"Book"},{"t":"08 Classroom Exercise to Motivate Input-Output and Matrix Based Methods","u":"ch08/","s":"Book"},{"t":"09 Learning Suggestions for Readers Who Skipped Chapter 8","u":"ch09/","s":"Book"},{"t":"10 Life Cycle Impact Assessment","u":"ch10/","s":"Book"},{"t":"11 ","u":"ch11/","s":"Book"},{"t":"12 Advanced Hybrid Hotspot and Path Analysis","u":"ch12/","s":"Book"}],
+      alternate: [],
+      suggest: [],
+      translations: [],
+      t: {"field_link":"Link to this entry","reading_width":"Reading width","width_standard":"Standard","width_wide":"Wide","width_full":"Full width","collapse_all":"Collapse all","shortcut_width":"Narrower / wider text","shortcut_collapse":"Collapse or expand all","search":"Search","search_placeholder":"Search docs or run a command…","search_no_results":"No results for","search_loading":"Loading index…","search_hint_open":"to open","search_hint_move":"to move","search_hint_close":"to close","pages":"Pages","commands":"Commands","on_this_page":"On this page","back_to_top":"Back to top","previous":"Previous","next":"Next","edit_page":"Edit this page","view_source":"View source","copy_markdown":"Copy as Markdown","copied":"Copied","view_markdown":"View as Markdown","open_in":"Open in {name}","print":"Print","page_actions":"Page actions","copy":"Copy","copy_code":"Copy code","toggle_theme":"Toggle dark mode","theme_light":"Light","theme_dark":"Dark","theme_auto":"System","menu":"Menu","close":"Close","navigation":"Navigation","skip_to_content":"Skip to content","last_updated":"Last updated","reading_time":"{n} min read","language":"Language","untranslated":"This page has not been translated yet, so it is shown in {language}.","version":"Version","repository":"Repository","keyboard_shortcuts":"Keyboard shortcuts","shortcut_search":"Open search and commands","shortcut_theme":"Toggle dark mode","shortcut_prev_next":"Previous / next page","shortcut_toc":"Previous / next heading","shortcut_help":"Show this help","built_with":"Built with {mkdocs} and {sumi}","not_found_title":"Page not found","not_found_text":"The page you are looking for does not exist or has moved.","go_home":"Go to the home page","blog":"Blog","all_posts":"All posts","tags":"Tags","posted_on":"Posted on","older_post":"Older post","newer_post":"Newer post","subscribe_rss":"Subscribe via RSS","releases":"Releases","latest":"Latest","prerelease":"Pre-release","archived":"Archived","download":"Download","asset":"Asset","size":"Size","checksum":"SHA-256","release_notes":"Release notes","old_version":"You are reading the documentation for an older version.","go_latest":"Go to the latest version","expand_all":"Expand all","zoom_image":"Zoom image","diagram_expand":"Expand diagram","blog_view":"Layout","blog_view_list":"List view","blog_view_cards":"Card view","diagram_source":"Copy diagram source","diagram_download":"Download SVG","cmd_toggle_theme":"Toggle light / dark","cmd_copy_markdown":"Copy this page as Markdown","copy_formatted":"Copy with formatting","cmd_copy_formatted":"Copy this page with formatting","cmd_view_markdown":"Open this page as Markdown","cmd_edit":"Edit this page","cmd_print":"Print this page","cmd_top":"Scroll to top","cmd_home":"Go to the home page","cmd_language":"Switch language: {name}","cmd_version":"Switch version: {name}","cmd_llms":"Open llms.txt","whole_site":"Whole site","print_title":"Printable edition","contents":"Contents","compare":"Bilingual view","compare_open":"Open bilingual view","compare_sync":"Sync scrolling","compare_failed":"This translation could not be loaded.","compare_approx":"Sections differ between the two pages, so they line up approximately.","feedback_title":"Was this page helpful?","feedback_yes":"Yes","feedback_no":"No","feedback_thanks":"Thanks for your feedback!","comments":"Comments","table_expand":"Expand table","zoom_in":"Zoom in","zoom_out":"Zoom out","zoom_reset":"Fit to window","share":"Share","copy_link":"Copy link","share_email":"Email","share_weibo":"Weibo","share_more":"More","share_wechat":"WeChat","share_wechat_hint":"Scan with WeChat to read or share it on your phone","share_qr":"QR code","share_qr_hint":"Scan to open this page on your phone","lang_suggest":"This page is also available in {name}.","lang_switch":"Switch to {name}","not_found_guess":"Perhaps you were looking for","status_new":"New","status_updated":"Updated","status_beta":"Beta","status_experimental":"Experimental","status_deprecated":"Deprecated"}
+    };
+  </script>
+  <script src="assets/js/sumi.js" defer></script>
+</body>
+</html>

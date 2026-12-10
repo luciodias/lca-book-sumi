@@ -2,7 +2,7 @@ site_name: "Life Cycle Assessment: Quantitative Approaches for Decisions That Ma
 site_description: Documentação do projeto LCA Book com MkDocs NG e Sumi
 site_url: https://example.com/
 
-docs_dir: docs/docs
+docs_dir: docs
 
 theme:
   name: sumi
@@ -29,10 +29,11 @@ markdown_extensions:
   - pymdownx.superfences
 
 nav:
-  - Home: 
-    - index.md
+  # - Home: 
+  #   - index.md
   - Book:
     - About the book: ch00.md
+    - "01 ": ch01.md
     - "02 Quantitative and Qualitative Methods Supporting Life Cycle Assessment": ch02.md
     - "03 Life Cycle Cost Analysis": ch03.md
     - "04 The ISO LCA Standard: Goal and Scope": ch04.md
@@ -42,4 +43,5 @@ nav:
     - "08 Classroom Exercise to Motivate Input-Output and Matrix Based Methods": ch08.md
     - "09 Learning Suggestions for Readers Who Skipped Chapter 8": ch09.md
     - "10 Life Cycle Impact Assessment": ch10.md
+    - "11 ": ch11.md
     - "12 Advanced Hybrid Hotspot and Path Analysis": ch12.md

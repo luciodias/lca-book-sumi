@@ -20,6 +20,6 @@ dev = [
 ]
 
 [tool.poe.tasks]
-serve = "mkdocs serve"
+serve = "mkdocs serve --livereload --watch docs"
 build = "mkdocs build --strict"
 deploy = "mkdocs gh-deploy"

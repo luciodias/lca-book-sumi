@@ -10,6 +10,11 @@ theme:
 extra_css:
   - stylesheets/extra.css
 
+extra:
+  analytics:
+    provider: google
+    property: G-VY4RDYYYPJ
+
 plugins:
   - search
   - llms_txt

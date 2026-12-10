@@ -1,0 +1,5 @@
+.sumi-prose p,
+.sumi-prose li,
+.sumi-prose dd {
+  text-align: justify;
+}

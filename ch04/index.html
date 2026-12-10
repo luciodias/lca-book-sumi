@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en" data-palette="auto" data-layout="docs" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Documentação do projeto LCA Book com MkDocs NG e Sumi"><link rel="canonical" href="https://example.com/ch04/"><link rel="prev" href="../ch03/"><link rel="next" href="../ch05/"><link rel="alternate" type="text/markdown" href="../ch04.md" title="Markdown"><link rel="alternate" type="text/plain" href="../llms.txt" title="llms.txt">
+  <link rel="icon" href="../assets/images/favicon.svg">
+  <meta name="generator" content="mkdocs-1.11.4, sumi">
+  <meta name="theme-color" content="#f8f7f4">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="04 The ISO LCA Standard: Goal and Scope"><meta property="og:description" content="Documentação do projeto LCA Book com MkDocs NG e Sumi">
+  <meta property="og:site_name" content="Life Cycle Assessment: Quantitative Approaches for Decisions That Matter">
+  <meta property="og:locale" content="en_US"><meta property="og:url" content="https://example.com/ch04/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="04 The ISO LCA Standard: Goal and Scope"><meta name="twitter:description" content="Documentação do projeto LCA Book com MkDocs NG e Sumi">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://example.com/#website","url":"https://example.com/","name":"Life Cycle Assessment: Quantitative Approaches for Decisions That Matter","description":"Documentação do projeto LCA Book com MkDocs NG e Sumi"},{"@type":"TechArticle","@id":"https://example.com/ch04/#article","headline":"04 The ISO LCA Standard: Goal and Scope","url":"https://example.com/ch04/","inLanguage":"en","isPartOf":{"@id":"https://example.com/#website"},"mainEntityOfPage":"https://example.com/ch04/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Life Cycle Assessment: Quantitative Approaches for Decisions That Matter","item":"https://example.com/"},{"@type":"ListItem","position":2,"name":"04 The ISO LCA Standard: Goal and Scope","item":"https://example.com/ch04/"}]}]}</script>
+  <title>04 The ISO LCA Standard: Goal and Scope · Life Cycle Assessment: Quantitative Approaches for Decisions That Matter</title>
+  <script>
+    (function () {
+      var d = document.documentElement, p = d.dataset.palette, s = null;
+      try { s = localStorage.getItem('sumi.palette'); } catch (e) {}
+      var mode = s || p;
+      if (mode === 'auto' || !mode) mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.dataset.theme = mode;
+      if (mode === 'dark') document.querySelector('meta[name="theme-color"]').content = '#141413';
+      d.dataset.mdColorScheme = mode === 'dark' ? 'slate' : 'default';
+      d.classList.replace('no-js', 'js');
+      // The reader's own reading width, from an earlier visit.
+      try { var w = localStorage.getItem('sumi.width'); if (w === 'wide' || w === 'full') d.dataset.width = w; } catch (e) {}
+      // A page opened inside the bilingual view shows its content only.
+      if (window.name === 'sumi-pane') d.classList.add('sumi-pane');
+      // Material's `document$`, for scripts written as `document$.subscribe(fn)`:
+      // Sumi loads whole pages, so it calls `fn` once the page is ready.
+      if (!window.document$) window.document$ = { subscribe: function (fn) {
+        var f = typeof fn === 'function' ? fn : fn && fn.next;
+        if (f) {
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { f(document); });
+          else f(document);
+        }
+        return { unsubscribe: function () {} };
+      } };
+      // Material's storage helpers, used by its giscus and palette recipes; Sumi keeps no such state.
+      if (!window.__md_get) window.__md_get = function () { return null; };
+      if (!window.__md_set) window.__md_set = function () {};
+    })();
+  </script><style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style><script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/*\\.(zip|gz|tgz|xz|pdf|epub|whl|tar|dmg|exe|msi|apk|mp4|webm|mp3|png|jpe?g|gif|svg|webp|avif|json|xml|txt|md)"}}, {"not": {"selector_matches": "[download], [target], [rel~=nofollow], [data-no-prefetch]"}}]}, "eagerness": "moderate"}]}</script>
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/sumi.css"><link rel="stylesheet" href="../stylesheets/extra.css">
+</head>
+<body>
+  <a class="sumi-skip" href="#content">Skip to content</a><header class="sumi-header">
+  <div class="sumi-header-inner">
+    <button class="sumi-icon-btn sumi-menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+    <a class="sumi-brand" href="../" aria-label="Life Cycle Assessment: Quantitative Approaches for Decisions That Matter">
+      <svg class="sumi-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--sumi-accent)"/><path d="M22.6 10.2a9 9 0 1 0 1.9 7.6" fill="none" stroke="#fff" stroke-width="3.1" stroke-linecap="round"/><circle cx="23.7" cy="13.2" r="1.7" fill="#fff"/></svg>
+      <span class="sumi-brand-name">Life Cycle Assessment: Quantitative Approaches for Decisions That Matter</span>
+    </a>
+    <nav class="sumi-tabs-nav" aria-label="Navigation">
+      <a class="sumi-tab-link is-active" href="../ch00/" aria-current="page">Book</a>
+    </nav>
+    <div class="sumi-header-tools">
+      <button class="sumi-search-btn" type="button" data-sumi-palette aria-label="Search">
+        <svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><span class="sumi-search-label">Search</span><kbd class="sumi-search-kbd" data-mod>Ctrl K</kbd>
+      </button>
+      <button class="sumi-icon-btn sumi-theme-btn" type="button" data-sumi-theme aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="sumi-icon sumi-when-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="sumi-icon sumi-when-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+  </div>
+</header><div class="sumi-version-banner" hidden></div>
+  <div class="sumi-shell">
+<aside class="sumi-sidebar" id="sumi-sidebar" aria-label="Navigation">
+  <div class="sumi-sidebar-inner">
+    <ul class="sumi-nav-list sumi-sidebar-tabs">
+      <li class="sumi-nav-page"><a class="is-active" href="../ch00/">Book</a></li>
+    </ul>
+    <div class="sumi-sidebar-title">Book</div>
+    <nav class="sumi-nav"><ul class="sumi-nav-list" data-depth="1">
+    <li class="sumi-nav-page"><a href="../ch00/">About the book</a></li>
+    <li class="sumi-nav-page"><a href="../ch01/">01 </a></li>
+    <li class="sumi-nav-page"><a href="../ch02/">02 Quantitative and Qualitative Methods Supporting Life Cycle Assessment</a></li>
+    <li class="sumi-nav-page"><a href="../ch03/">03 Life Cycle Cost Analysis</a></li>
+    <li class="sumi-nav-page"><a href="./" aria-current="page" class="is-current">04 The ISO LCA Standard: Goal and Scope</a></li>
+    <li class="sumi-nav-page"><a href="../ch05/">05 Data Acquisition and Management for Life Cycle Inventory Analysis</a></li>
+    <li class="sumi-nav-page"><a href="../ch06/">06 Analyzing Multifunctional Product Systems</a></li>
+    <li class="sumi-nav-page"><a href="../ch07/">07 Modeling and Communicating Uncertainty and Variability</a></li>
+    <li class="sumi-nav-page"><a href="../ch08/">08 Classroom Exercise to Motivate Input-Output and Matrix Based Methods</a></li>
+    <li class="sumi-nav-page"><a href="../ch09/">09 Learning Suggestions for Readers Who Skipped Chapter 8</a></li>
+    <li class="sumi-nav-page"><a href="../ch10/">10 Life Cycle Impact Assessment</a></li>
+    <li class="sumi-nav-page"><a href="../ch11/">11 </a></li>
+    <li class="sumi-nav-page"><a href="../ch12/">12 Advanced Hybrid Hotspot and Path Analysis</a></li>
+</ul></nav>
+  </div>
+</aside>
+    <main class="sumi-main" id="content">
+      <article class="sumi-article">
+        <div class="sumi-article-top">
+<nav class="sumi-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><span>Book</span><svg class="sumi-icon sumi-crumb-sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li>
+    <li aria-current="page"><span>04 The ISO LCA Standard: Goal and Scope</span></li>
+  </ol>
+</nav><div class="sumi-actions">
+  <button class="sumi-chip-btn sumi-copy-page" type="button" data-sumi-copy-page aria-label="Copy as Markdown" title="Copy as Markdown"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy as Markdown</span></button>
+  <div class="sumi-menu sumi-actions-menu">
+    <button class="sumi-icon-btn sumi-chip-icon" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Page actions" title="Page actions"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <ul class="sumi-menu-list sumi-menu-right" role="menu">
+      <li role="none"><button role="menuitem" type="button" data-sumi-copy-rich><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12v-1h6v1"/><path d="M11 17h2"/><path d="M12 11v6"/></svg>Copy with formatting</button></li>
+      <li role="none"><a role="menuitem" href="../ch04.md" target="_blank"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>View as Markdown</a></li><li role="none" class="sumi-width-item"><button role="menuitem" type="button" data-sumi-width><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 8 4 4-4 4"/><path d="M2 12h20"/><path d="m6 8-4 4 4 4"/></svg>Reading width<span class="sumi-menu-note" data-sumi-width-value>Standard</span></button></li>
+      <li role="none" hidden><button role="menuitem" type="button" data-sumi-collapse><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg><span>Collapse all</span><kbd class="sumi-menu-note">o</kbd></button></li>
+      <li role="none"><button role="menuitem" type="button" data-sumi-print><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>Print</button></li>
+      <li role="none"><a role="menuitem" href="../print/"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg>Printable edition · Whole site</a></li>
+    </ul>
+  </div>
+</div>
+        </div>
+        <details class="sumi-toc-inline">
+          <summary><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg><span>On this page</span><svg class="sumi-icon sumi-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <nav class="sumi-toc"><ul>
+  <li><a href="#learning-objectives-for-the-chapter" data-level="2">Learning Objectives for the Chapter</a>
+  </li>
+  <li><a href="#introduction-to-standards" data-level="2">Introduction to Standards</a>
+  </li>
+  <li><a href="#the-life-cycle-assessment-standard" data-level="2">The Life Cycle Assessment Standard</a>
+  </li>
+  <li><a href="#iso-lca-study-design-parameters" data-level="2">ISO LCA Study Design Parameters</a>
+  </li>
+  <li><a href="#sdp-1-goal" data-level="2">SDP 1. Goal</a>
+  </li>
+  <li><a href="#scope" data-level="2">Scope</a>
+  </li>
+  <li><a href="#sdp-2-functional-unit" data-level="2">SDP 2. Functional Unit</a>
+  </li>
+  <li><a href="#sdps-3-and-4-product-system-and-system-boundary" data-level="2">SDPs 3 and 4. Product System and System Boundary</a>
+  </li>
+  <li><a href="#process-flows" data-level="2">Process Flows</a>
+  </li>
+  <li><a href="#sdp-5-inventory-inputs-and-outputs" data-level="2">SDP 5. Inventory Inputs and Outputs</a>
+  </li>
+  <li><a href="#sdp-6-impact-assessment" data-level="2">SDP 6. Impact Assessment</a>
+  </li>
+  <li><a href="#comparative-assertions-and-public-studies" data-level="2">Comparative Assertions and Public Studies</a>
+  </li>
+  <li><a href="#chapter-summary" data-level="2">Chapter Summary</a>
+  </li>
+  <li><a href="#references-for-this-chapter" data-level="2">References for this Chapter</a>
+  </li>
+  <li><a href="#end-of-chapter-questions" data-level="2">End of Chapter Questions</a>
+  </li>
+  <li><a href="#objective-1-describe-standards-and-the-steps-in-creating-them" data-level="2">Objective 1: Describe standards and the steps in creating them</a>
+  </li>
+  <li><a href="#objective-2-describe-the-four-major-phases-of-the-iso-lca-standard" data-level="2">Objective 2: Describe the four major phases of the ISO LCA Standard</a>
+  </li>
+  <li><a href="#objective-3-list-all-the-iso-lca-standard-study-design-parameters-sdps" data-level="2">Objective 3: List all the ISO LCA Standard study design parameters (SDPs)</a>
+  </li>
+  <li><a href="#objective-4-review-sdps-given-for-an-lca-study-and-assess-their-appropriateness-and-anticipate-potential-challenges-in-using-them" data-level="2">Objective 4: Review SDPs given for an LCA study and assess their appropriateness and anticipate potential challenges in using them</a>
+  </li>
+  <li><a href="#objective-5-generate-specific-sdps-for-an-lca-study-of-your-choosing" data-level="2">Objective 5: Generate specific SDPs for an LCA study of your choosing</a>
+  </li>
+</ul></nav>
+        </details>
+        <div class="sumi-content sumi-prose" data-pagefind-body><h1 id="chapter-4-the-iso-lca-standard-goal-and-scope">Chapter 4 : The ISO LCA Standard – Goal and Scope<a class="headerlink" href="#chapter-4-the-iso-lca-standard-goal-and-scope" title="Permanent link">&para;</a></h1>
+<p>We have discussed many of the skills necessary to complete an LCA. Now we present the framework for planning and organizing such a study. In this chapter, we introduce and discuss standards (specifically environmental standards), and supplement information found in the official ISO Standard for LCA. We only summarize and expand on the most critical components; thus, this chapter is not intended to be a substitute for reading and studying the entire ISO Standard (likely more than once to gain sufficient understanding). The rationale for studying the ISO Standard is to build a solid foundation on which to understand the specific terminology used in the LCA community and to learn directly from the Standard what is required in an LCA, and what is optional. We use excerpts and examples from completed LCA studies to highlight key considerations since examples are generally lacking in the Standard. As such, the purpose of this chapter is not to re-define the terminology used but to help you understand what the terms mean from a practical perspective.</p>
+<h2 id="learning-objectives-for-the-chapter">Learning Objectives for the Chapter<a class="headerlink" href="#learning-objectives-for-the-chapter" title="Permanent link">&para;</a></h2>
+<p>At the end of this chapter, you should be able to:</p>
+<ol>
+<li>
+<p>Describe types of standards, and the entities and processes that create them.</p>
+</li>
+<li>
+<p>Describe the four major phases of the ISO LCA Standard</p>
+</li>
+<li>
+<p>List all the ISO LCA Standard study design parameters (SDPs)</p>
+</li>
+<li>
+<p>Review SDPs given for an LCA study and assess both their appropriateness and potential challenges in using them</p>
+</li>
+<li>
+<p>Generate specific SDPs for an LCA study of your choosing</p>
+</li>
+</ol>
+<h2 id="introduction-to-standards">Introduction to Standards<a class="headerlink" href="#introduction-to-standards" title="Permanent link">&para;</a></h2>
+<p>Before we specifically discuss the LCA Standard, we review standards in general. <strong>Standards</strong> are an agreed way of doing something and may be created to make a specific activity or process consistent, or to be done using common guidelines or methods. They might also be created to generally level the playing field in a particular market by ensuring that everyone produces or operates the same way, such as with the same management systems. Standards are made for a variety of reasons, and exist at many levels, from local (e.g., building codes) up to global levels. They are often backed by significant research effort. Figure 4-1 shows a summary of the kinds of standards produced.</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_1_image_2.jpg" /></p>
+<details>
+<summary>image content</summary>
+
+Type of Standard    Description        Example Application
+Specifications        A prescriptive set of absolute requirements   Product Safety
+Codes of practice     Recommendations of practices        Construction
+Methods        A prescriptive way of measuring or testing    Materials testing
+Terminology or
+Vocabulary        A set of terms and definitions        Conformity
+Product or Process    A set of qualities or requirements to ensure
+effective function or level of service        Medical devices
+</details>
+
+<p>Figure 4-1: Types of Standards and Example Applications (BSI 2017)</p>
+<p>There are many entities around the world that work on developing and promoting the use of standards. These entities may represent groups of producers, consumers, retailers, industry associations, or regulators. ASTM International has been developing standards for specific tests and materials for more than 100 years. In the civil engineering and construction sector, there are standards for concrete; for example, a project request for proposals could require that all material used meet ‘ASTM C94 concrete’. This means that any concrete used in the project must meet the testing standard defined in ASTM C94, developed by ASTM. ISO (the International Organization for Standardization – the acronym is really the Greek word ‘iso’ meaning ‘same’ or ‘equal’) creates standards geared towards safety, quality, and management standards, and various companies and entities around the world follow these standards. Professional societies like the Institute for Electrical and Electronics Engineers (IEEE) have affiliated standards associations that create standards related to information and communication technology devices, such as the IEEE networking standards for wireless networking (802.11). National entities, such as the US National Institute for Standards and Technology (NIST) or others around the world, initiate or support work on standards of national interest, and perform conformity assessment, which is activities to ensure adherence to standards. Without standards, different companies could make products with limited interoperability or use materials with unknown or highly uncertain performance.</p>
+<p>The ISO standard development process has the following components: it (1) responds to a market need; (2) is based on expert opinion; (3) is developed by a multi-stakeholder team; and (4) is ratified by consensus. The actual standard is drafted, edited, and revised by a technical committee of global experts based on comments until consensus (75% agreement) is reached (ISO 2012). Standards developed by other organizations follow a similar process flow but may vary in terms of ratification requirements, time in review, etc.</p>
+<p>Two prominent examples of global management standards are the ISO 9000 and ISO 14000 families. The ISO 9000 family developed quality management systems for organizations to improve their consistency. The ISO 9000 standards were first formalized in 1987 via participation by industry associations, manufacturers, and national entities, and have been updated several times (most recently in 2008). This family of standards has led to significant improvements around the world in managing the production of high-value manufactured products and services by innovative processes and tracking of quality indicators. In the 1990s, entities around the world began to work on an analogous set of standards to promote highvalue environmental management systems through improved management frameworks and indicators (ISO 14000), with the first version in 1996 and the most recent in 2015. ISO 14000 is more than just a management framework. Specific standards under the ISO 14000 umbrella provide standards for environmental auditing and labeling, environmental communication, and greenhouse gas reporting. These two examples of standards inspire how multiple groups come together to create a standard, and that they can evolve over time.</p>
+<h2 id="the-life-cycle-assessment-standard">The Life Cycle Assessment Standard<a class="headerlink" href="#the-life-cycle-assessment-standard" title="Permanent link">&para;</a></h2>
+<p>There are various frameworks for performing life cycle assessment (LCA) but the primary and globally accepted way of doing it follows the <strong>ISO LCA Standard</strong> (which is comprised primarily of two related standards, 14040:2006 and 14044:2006), which we assume you have access to and have read separately. We will refer to both underlying standards as the ISO Standard. The notation “14040:2006” means that the ISO LCA Standard is in the “ISO 14000” family of standards. The version current as of the time of writing this book was most recently updated in 2006. The first version of the ISO LCA Standard was published in 1997.</p>
+<p>One thing that you may now realize is that many of the foundational life cycle analyses mentioned in Chapter 1 (e.g., by Hocking, Lave, etc.) were completed before the LCA Standard was formalized. That does not mean they were not legitimate life cycle studies – it just means that today these could not be referred to as <strong>ISO compliant</strong>, i.e., that the study conforms to the LCA Standard as published. While it may seem trivial, compliance with the many ISO standards is typically a goal of an entity looking for global acceptance and recognition. This is not just in the LCA domain – firms in the automotive supply chain seek “ISO 9000 compliance” to prove they have quality programs in place at their companies that meet the standard set by ISO, so they are able to do business in that very large global market.</p>
+<p>It should be obvious why an LCA standard is desirable. Without a formal set of requirements and/or guidelines, anyone could do an LCA according to her own views of how a study should be done and what methods would be appropriate to use. In the end, 10 different parties could each perform an LCA on the same product and generate 10 different answers. The LCA Standard helps to normalize these efforts. However, as we will see below, its rules and guidelines are not overly restrictive. Simply having 10 parties conforming to the Standard does not guarantee you would not still generate 10 different answers! One could alternatively argue that in a field like LCA, a diversity of thoughts and approaches is desirable, and thus, that having a prescriptive standard stifles development of methods or findings.</p>
+<p>As you have read separately, the ISO LCA Standard formalizes the quantitative modeling and accounting needs to implement life cycle thinking to support decisions. ISO 14040:2006 is the current ‘principles and framework’ of the Standard and is written for a managerial audience while ISO 14044:2006 gives the ‘requirements and guidelines’ as for a practitioner. Given that you have already read the Standard (and have their glossaries of defined terms to help guide you), you are already familiar with the basic ideas of inputs, outputs, and flows.</p>
+<p>At a high level, Figure 4-2 summarizes the ISO LCA Standard’s 4 phases: goal and scope definition, inventory analysis, impact assessment, and interpretation. The <strong>goal and scope</strong> are statements of intent for your study, and part of what we will refer to as the <strong>study design parameters</strong> (discussed below). They explicitly note the reason why you are doing the study, as well as the study reach. In the <strong>inventory analysis</strong> phase, you collect and document the data needed (e.g., energy use and emissions of greenhouse gases) to meet the stated goal and scope. In <strong>the impact assessment</strong> phase, you transition from tracking simple inventory results like greenhouse gas emissions to impacts such as climate change. Finally, the <strong>interpretation phase</strong> looks at the results of your study, puts them into perspective, and may recommend improvements or other changes to reduce the impacts.</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_3_image_5.jpg" /></p>
+<p>Figure 4-2: Overview of ISO LCA Framework (Source: ISO 14040:2006)</p>
+<p>It is important to recognize that the double arrows mean that the four phases are iterative, i.e., you might adjust the goal and scope after trying to collect inventory data and realizing there are challenges in doing so. You may get to the interpretation phase and realize the data collected does not help answer the questions you wanted and then revise the earlier parts. You may get unexpected results that make reaching a conclusion difficult and need to add additional impact assessments. Thus, none of the phases are truly complete until the entire study is complete. From experience, every study you do will be modified as you go through it. This is not a sign of weakness or failure; it is the prescribed way of improving the study as you learn more about the system being studied.</p>
+<p>As ISO mentions, it is common for a study following the Standard to exclude an impact assessment phase, but such a study is called a <strong>life cycle inventory</strong> (LCI). That is, its results are only the accounting-like exercise of quantifying total inputs and outputs without any consideration of impact. You could interpret this to mean that impact assessment is not a required component, but more correctly it is required of an LCA study but not an LCI. That said, we will generally use the phrase “LCA” to refer either to an LCA or an LCI, as is common in the field. It is also worth noting that LCA stands for life cycle assessment not life cycle analysis, which recognizes that an assessment is typically required for a comparative study to be useful. Finally, it may be impossible to produce an objective LCA, one where no value judgments have been made.</p>
+<p>The right-hand side of Figure 4-2 gives examples of how LCA might be used. The first two, for product improvement and strategic planning, are common. In this book we focus more on “big decisions” and refer to activities such as informing public policy (e.g., what types of incentives might make paper recycling more efficient?) and assessing marketing claims. In these domains the basis of the study might be in comparing between similar products or technologies.</p>
+<p>In the rest of this chapter, we focus on the goal and scope phases of LCA. Subsequent chapters discuss the inventory, interpretation, and impact assessment phases in greater detail.</p>
+<h2 id="iso-lca-study-design-parameters">ISO LCA Study Design Parameters<a class="headerlink" href="#iso-lca-study-design-parameters" title="Permanent link">&para;</a></h2>
+<p>As noted above, ISO requires a series of parameters to be qualitatively and quantitatively described for an LCA study, which in this text we refer to as the study design parameters (SDPs), listed in Figure 4-3. SDP is a phrase created by the authors to help teach the topic, and is not listed in the ISO Standard. We discuss some of the relevant components in this Chapter and save discussion of others for later in the book. In this section we provide added detail and discussion about the underlying needs of each of these parameters and discuss hypothetical parameter statements and values in terms of their ISO conformance.</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_5_image_2.jpg" /></p>
+<details>
+<summary>image content</summary>
+
+Scope Items:
+Goal        Product System
+System Boundary
+Functional Unit
+Inventory Inputs and Outputs
+LCIA Methods Used
+</details>
+
+<p>Figure 4-3: Study Design Parameters (SDPs) of ISO LCA Framework</p>
+<p>Think of the SDPs as a summary of the most important organizing aspects of an LCA. The SDPs are a subset of the required elements in an LCA study but are generally the most critical considerations and thus those that at a glance would tell you nearly everything you needed to know about what the study did and did not seek to do. Thus, these are items that need to be chosen and documented very well so there is no confusion. In documenting each in your studies, you should specifically use the keywords represented in the Standard (e.g., “the goal of this study is”, “the functional unit is”, etc.) Expanding on what is written in the ISO LCA Standard we discuss each of the items in the SDP below.</p>
+<h2 id="sdp-1-goal">SDP 1. Goal<a class="headerlink" href="#sdp-1-goal" title="Permanent link">&para;</a></h2>
+<p>The goal of an LCA must be clearly stated. ISO requires that the goal statement include unambiguous statements about four items: (1) the intended application, (2) the reasons for carrying out the study, (3) the audience, and (4) whether the results will be used in comparative assertions released publicly. An easy way to think about the goal statement of an LCA report is that it must fully answer two questions: “who might care about this and in what context?” (for points #3 and #4) and “why we did it and what will we do with it?” (#2 and #1). As noted above, the main components of an LCA are iterative. Thus, it is possible you start an LCA study with a goal, and by going through the effort needed to complete it, the goal is changed because more (or less) progress is possible than originally planned.</p>
+<p>Below are excerpts of the goal statement from an LCA study comparing artificial and natural Christmas trees bought in the US<sup>3</sup> (PE Americas 2010).</p>
+<p>“The findings of the study are intended to be used as a basis for educated external communication and marketing aimed at the American Christmas tree consumer.”</p>
+<p>“The goal of this LCA is to understand the environmental impacts of both the most common artificial Christmas tree and the most common natural Christmas tree, and to analyze how their environmental impacts compare.”</p>
+<p><small><span class="docvortex-page-footnote" data-block-type="page_footnote" style="color:#6b7280">3 In the interest of full disclosure, one of the authors of this book (HSM) was a paid reviewer of this study.</span></small></p>
+<p>“This comparative study is expected to be released to the public by the ACTA to refute myths and misconceptions about the relative difference in environmental impact by real and artificial trees.”</p>
+<p>From these sentences, we can understand all 4 of the ISO-required items of the goal statement. The intended application is external marketing. The reasons are to refute misconceptions. The audience is American tree consumers. Finally, the study was noted to be planned for public release (which was a vague statement at the time - but it was released and was made available on the web). We will discuss further implications of public studies later.</p>
+<p>The examples above help constitute a good goal statement. It should be clear that skipping any of the 4 required items or trying to streamline the goal for readability could lead to an inappropriate goal statement. For example, the sentence “This study seeks to find the energy use of a power plant” is clear and simple but only addresses one of the four required elements of a goal. It also never uses the word “goal” which could be perceived as stating no goal.</p>
+<p>Beyond the stated goals, we could consider what is not written in the goals. From the above statements, there would be no obvious use of the study by a retailer, e.g., to decide whether to stock one kind of tree over another. It is useful to consider what a reader or reviewer of the study would think when considering your goal statement. A reviewer would be sensitive to biases and conflicts, as well as creative use of assumptions in the SDP that might favor one alternative over others. Likewise, they may be sensitive to the types of conclusions that may arise from your study given your chosen goals. You want to write in order to avoid such interpretations.</p>
+<p>One of the primary reasons that analysts seek to use LCA is to make a <strong>comparative assertion</strong>, which is when you compare multiple products or systems, such as two different types of packaging, to be able to conclude and state (specifically, to make a claim) that one is better than the other (has lower impacts). As noted above, the ISO LCA Standard requires that such an intention be noted in the goal statement.</p>
+<h2 id="scope">Scope<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h2>
+<p>Although ISO simply lists “goal and scope”, a goal statement is just a few sentences while the scope may be several pages. The study scope is not a single statement but a collection of qualitative and quantitative information denoting what is included in the study, and key parameters that describe how it is done. Most of the SDPs are part of the scope. There are 12 separate elements listed in ISO’s scope requirements, but our focus is on five of them that are part of the SDPs: the product system studied, the functional unit(s), system boundaries, and the inventory and/or impact assessments to be tracked. The other ten are important (and required for ISO compliance) but are covered sufficiently either in the ISO Standard or elsewhere in this book.</p>
+<p>While these five individual scope SDPs are discussed separately below, they are highly dependent on each other and thus difficult to define separately. We acknowledge that this interdependency of terminology typically confuses most readers, as every definition of one of the scope SDPs contains another SDP term. However, a clear understanding of these terms is crucial to the development of a rigorous study, and we recommend you read the following section, along with the ISO Standard, multiple times until you are comfortable with the distinctions.</p>
+<h2 id="sdp-2-functional-unit">SDP 2. Functional Unit<a class="headerlink" href="#sdp-2-functional-unit" title="Permanent link">&para;</a></h2>
+<p>While we list only the functional unit as an SDP, the ISO Standard requires a discussion of the function of the product system as well. A <strong>product system</strong> (as defined in ISO 14040:2006 and expanded upon below) is a collection of processes that provide a certain function. The <strong>function</strong> represents the performance characteristics of the product system, or in layman’s terms, “what does it do?” A power plant is a product system that has a function of generating electricity. The function of a Christmas tree product system is presumably to provide Christmas joy and celebrate a holiday. The function of a restroom hand dryer is drying hands. The function of a light bulb is providing light. In short, describing the function is straightforward, but is done to clarify any possible confusions or assumptions that one might make from otherwise only discussing the product system itself.</p>
+<p>The <strong>functional unit</strong>, on the other hand, must be a clearly and quantitatively defined measure relating the function to the inputs and outputs to be studied. Unfortunately, that is all the description the ISO Standard provides. This ambiguity is perhaps the reason why the expressed functional units of studies are often inappropriate. A functional unit should quantify the function in a way that makes it possible to relate it to the relevant inputs and outputs (imagine a ratio representation). As discussed in Chapter 1, inputs are items like energy or resource use, and outputs are items like emissions or waste produced. You thus need a functional unit that bridges the function and the inputs or outputs. Your functional unit should explicitly state units (as discussed in Chapter 2) and the results of your study will be normalized by your functional unit.</p>
+<p>Building on the examples above, a functional unit for a coal-fired power plant might be “1 kilowatt-hour of electricity produced”. Then, the normalized input of coal could be described as “kilograms of coal per 1 kilowatt-hour of electricity produced (kg coal/kWh)” and a possible output could be stated as “kilograms of carbon dioxide emitted per kilowatt-hour of electricity produced (kg CO<sub>2</sub>/kWh).” For a Christmas tree the functional unit might be “providing joy for one holiday season” because while one family may leave a tree up for a month and another family for only a week, both trees fulfill the function of providing Christmas joy for the holiday season. For a hand dryer it might be “one pair of hands dried”. For a light bulb it might be “providing 100 lumens of light for one hour (a.k.a. 100 lumenhours)”. All of these are appropriate because they discuss the function quantitatively and can be linked to study results. Figure 4-4 summarizes the bridge between function, functional units, and possible LCI results for the four product systems discussed. While not explicit to function, you could have a study where your functional unit was “one widget produced” which would encompass the cradle to gate system of making a product.</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_8_image_3.jpg" /></p>
+<details>
+<summary>image content</summary>
+
+Product
+System        Function        Functional Unit      Example LCI Results
+Power Plant      Generating electricity   1 kWh of electricity
+kg CO2 per kWh
+generated
+Christmas Tree   Providing holiday joy   1 undecorated tree
+MJ energy per
+over 1 holiday season
+undecorated tree per
+holiday season
+Hand Dryer      Drying hands        1 pair of hands dried in
+MJ energy per pair of
+a restroom facility
+hands dried in restroom
+Light Bulb       Providing light        100 lumens light for 1
+g Mercury per 100 lumen-
+hour (100 lumen-hrs)
+hrs
+</details>
+
+<p>Figure 4-4: Linkages between Function, Functional Unit, and Example LCI Results for hypothetical LCA studies</p>
+<p>The functional unit should relate to the functions of the product rather than to the physical product. For example, “seating support for one person working at a computer for one year” is preferable to “one computer workstation chair”, “freezing capacity of 200 dm<sup>3</sup> at -18°C” is preferable to “one 200 dm<sup>3</sup> refrigerator”, and “annual lighting of a work area of 10 square meters with 30 lux” is preferable to “bulbs providing 30,000 lumens for one year”. In this way, it is ensured that all obligatory properties - as well as the duration of the product performance - are addressed. ISO 14049:2002 (Section 3) provides additional suggestions.</p>
+<p>Now that we have provided some explicit discussion of functional units, we discuss common problems with statements of functional units in studies. One common functional unit problem is failure to express the function quantitatively or without units. Often, suggested functional units sound more like a function description, e.g., for a power plant “the functional unit is generating electricity”. This cannot be a viable functional unit because it is not quantitative and also because no unit was stated. Note that the units do not need to be SI-type units. The unit can be a unique unit relevant only for a particular product system, as in “1 pair of hands dried”.</p>
+<p>Another common problem in defining a study’s functional unit is confusing it with the inputs and outputs to be studied. For example, “tons of CO<sub>2</sub>” may be what you intend to use in your inventory analysis but is not an appropriate functional unit because it is not measuring the function, it is measuring the greenhouse gas emission outputs of the product system. Likewise, it is not appropriate to have a functional unit of “kg CO<sub>2</sub>per kWh” because the CO<sub>2</sub> emissions, while a relevant output, have nothing to do with the expression of the function. Further, since results will be normalized to the functional unit, subsequent emissions of greenhouse gas emissions in such a study would be “kg CO<sub>2</sub> per kg CO<sub>2</sub> per kWh”, which makes no sense. Thus, product system inputs and outputs do not belong in a functional unit definition.</p>
+<p>For LCA studies that involve comparisons of product systems, choices of functional units are especially important because the functional unit of the study needs to be unique and consistent across the alternatives. For example, an LCA comparing fuels needs to compare functionally equivalent units. It would be misleading to compare a gallon of ethanol and a gallon of gasoline (i.e., a functional unit of gallon of fuel), because the energy content of the fuels is quite different (gasoline is about 115,000 BTU/gallon while ethanol (E100) is about 75,000 BTU/gallon). In terms of function or utility, you could drive much further with a gallon of gasoline than with ethanol. You could convert to gallons of gasoline equivalent (GGE) or perhaps use a functional unit based on energy content (such as BTU) of fuel or based on driving 1 mile. Likewise, if comparing coal and natural gas to make electricity, an appropriate functional unit would be per kWh or MWh, not per MJ of fuel, which ignores the differences in the energy content of these fuels and in the efficiencies of coal-fired and NG-fired boilers.</p>
+<p>In their detailed LCA guidance, Weidema et al. (2004) stress that for comparative studies the functional unit must be defined in terms of the obligatory product properties required by the customers in the market on which the product is sold. The obligatory product properties are those that the product must have to be considered as a relevant alternative by the customers. More details on market segmentation can be found in Weidema et al. (2004).</p>
+<p>Using an inappropriate function or functional unit will lead to lots of wasted effort if a study were later reviewed and found to be faulty. If you were to use functional units that, for example, had no actual units, you would create results that were not normalized to anything. Having to go back and correct that after a study is done is effectively an entirely new study.</p>
+<h2 id="sdps-3-and-4-product-system-and-system-boundary">SDPs 3 and 4. Product System and System Boundary<a class="headerlink" href="#sdps-3-and-4-product-system-and-system-boundary" title="Permanent link">&para;</a></h2>
+<p>Before discussing an ISO LCA product system, we first discuss <strong>products</strong>, which can be any kind of good or service. This could mean a physical object like a component part, or software or services. <strong>Processes</strong> are activities that transform inputs to outputs. As already mentioned, an ISO LCA product system is the definition of the relevant processes and flows related to the chosen product life cycle that lead to one or more functions. Even virtual products like software (or cloud services) have many processes needed to create them. Products are outputs of such systems, and a product flow represents the connection of a product between product systems (where it may be an output of one and an input of another). For example, the product output of a lumber mill process—wood planks—may be an input to a furniture manufacturing process. Similarly, petroleum is the product output of an oil extraction process and may be an input into a refinery process that has product outputs like gasoline and diesel fuels.</p>
+<p>A product system is comprised of various subcomponents as defined below but is generally comprised of various processes and flows. The <strong>system boundary</strong> notes which subset of the overall collection of processes and flows of the product system are part of the study, in accordance with the stated study goals.</p>
+<p>While not required, a diagram is crucial in helping the audience appreciate the complexity of the product system and its defined system boundary. The diagram is created by the study authors (although it may be generated by the LCA software used in the study). This diagram should identify the major processes in the system and then explicitly note the system boundary chosen, ideally with a named box “system boundary” around the processes included in the study. Alternatively, some color-coded representation could be used to identify the processes and flows contained within the boundary. Even with a great product system diagram, the study should still discuss in detailed text the various processes and flows. Figure 4-5 shows the generic product system and system boundary example provided in ISO 14040:2006. If your study encompasses or compares multiple products, then you must define several product systems.</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_10_image_4.jpg" /></p>
+<p>Figure 4-5: ISO 14040 Product System and System Boundary Example</p>
+<p>There are a few key components of a product system diagram (also called a <strong>process flow diagram</strong>). Boxes in these diagrams represent various forms of processes, and arrows represent flows like what might be seen in a mass balance or materials flow analysis. Boxes (or dashed lines) may represent system boundaries. At the highest level of generality (as in Figure 4-5) the representation of a product system may be such that the process boxes depicted correspond to entire aggregated life cycle stages (raw materials, production, use, etc.) as discussed in Chapter 1. In practice, each of these aggregated stages may be comprised of many more processes, as discussed below.</p>
+<p>In the Christmas tree LCA mentioned above, which compares artificial and natural trees, the following text was used (in addition to a diagram): “For the artificial tree the system boundary includes: (1) cradle-to-gate material environmental impacts; (2) the production of the artificial tree with tree stand in China; (3) transportation of the tree and stand to a US retailer, and subsequently a customer’s home; and (4) disposal of the tree and all packaging.”</p>
+<p>It is worth discussing the art of setting a system boundary in more detail. Doing an LCA that includes data on every specific process in the product system of a complicated product is impossible. An automobile has roughly 30,000 components. Tens of thousands of specific processes are involved in mining the ores, making the ships, trucks, and railcars used to transport the materials, refining the materials, making the components, and assembling the vehicle. However, a reasonably aggregated LCA could be done of the product system that incorporates all relevant aspects but sacrifices some level of process-specific detail.</p>
+<p>LCA models can encompass direct and indirect effects of systems. In general, <strong>direct effects</strong> are those that happen directly via activities in the process in question. <strong>Indirect effects</strong> are those that happen via the activities, but outside of the process in question. For example, steel making requires iron ore and oxygen directly, but also electricity, environmental consulting, natural gas exploration, production, and pipelines, real estate services, and lawyers. Directly or indirectly, making cars involves the entire economy, and getting specific mass and energy flows for the entire economy is impossible.</p>
+<p>Since conducting a complete LCA is impossible, what can we do? As we will see below, the ISO Standard provides for ways of simplifying our analyses so as not to require us to track every possible flow. But we still need to make key decisions (e.g., about stages to include) that can eventually lead to model simplifications. Focusing on the product itself while ignoring all other parts of the life cycle would lead to inaccurate and biased results, as shown in the example of the battery-powered car in Chapter 1.</p>
+<p>An LCA of a generic American passenger car was undertaken by the three major automobile manufacturing companies, aka the ‘big three’, in the US in the mid-1990s. This study looked carefully at the processes for extracting ore and petroleum and making steel, aluminum, and plastic for use in vehicles. It also looked carefully at making the major components of a car and assembling the vehicle. Given the complexity described above, the study was forced to compromise by selecting a few steel mills and plastics plants as ‘representative’ of all plants. Similarly, only a few component and assembly plants were analyzed. Whether the selected facilities were representative of all plants cannot be known. Finally, many aspects of a vehicle were not studied, such as much of the transportation of materials and fuels and ‘minor’ components. Nonetheless, the study was two years in duration (with more than 10 person years of effort) and is estimated to have cost millions of dollars.</p>
+<p>Thus, system boundaries need to be justified. Beyond the visual display and description of the boundary used in the study, the author should also explain choices and factors that led to the boundary as finally chosen and used. By justifying, you allow the audience to better appreciate some of the challenges faced and tradeoffs made in the study. Other justifications for system boundary choices may include statements about a process being assumed or found to have negligible impact, or in the case of a comparative study, that identical processes existed in both product systems and thus would not affect the comparison. As mentioned above, significant effort looking for data could fail, and data for a specific process may be unavailable. Proxy data from a similar alternative process could be used instead.</p>
+<h2 id="process-flows">Process Flows<a class="headerlink" href="#process-flows" title="Permanent link">&para;</a></h2>
+<p>Product systems have elementary flows into and out of them. As defined by ISO 14044, <strong>elementary flows</strong> are “material or energy entering the system being studied that has been drawn from the environment without previous human transformation, or material or energy leaving the system being studied that is released into the environment without subsequent human transformation.” Translating, that means pure flows that need no other process to represent them on the input or output side of the model.</p>
+<p>For the sake of discussion, assume that Figure 4-5 is the product system and boundary diagram for a mobile phone. The figure shows that the product system for the mobile phone as defined with its rectangular boundary has flows related to input products and elementary flows. The input product (on the left side of the figure) is associated with another product system and is outside of the system boundary. Likewise, on the right side of the figure, the mobile phone “product flow” is an input to another system. As an example, the left side of the figure product flow could represent that the mobile phone comes with paper instructions printed by a third party (but which are assumed to not be part of the study) and on the right side could be noting that the mobile phone as a device can be used in wireless voice and data network systems (the life cycles of such equipment also being outside the scope of the study). That’s not to say that no use of phones is modeled, as Figure 4-5 has a “use phase” process box inside the boundary, but which may only refer to recharging of the device. The study author may have chosen the boundary as such because they are the phone manufacturer and can only directly control the processes and flows within the described boundary. If their goal and scope elements are otherwise consistent with the boundary, there are no problems. However, if, for example, the study goal or scope motivated the idea of using phones to make Internet based purchases for home delivery, then the current system boundary may need to be modified to consider impacts in those other systems, for example, by including the product system box on the right.</p>
+<p>Figure 4-5 might be viewed as implying that the elementary flows are not part of the study since they are outside of the system boundary. This is incorrect, however, because these elementary flows while not part of the system are the inputs and outputs of interest that may have motivated the study, such as energy inputs or greenhouse gas emission outputs. They are represented this way because they directly enter the system from the technosphere. In short, they are in the study but outside of the system.</p>
+<p>Product system diagrams may be hierarchical. The high-level diagram (e.g., Figure 4-5) may have detailed sub-diagrams and explanations to describe how other lower-level processes interact. These hierarchies can span multiple levels of aggregation. At the lowest such level, a <strong>unit process</strong> is the smallest element considered in the analysis for which input and output data are quantified. Figure 4-6 shows a generic interacting series of 3 unit processes that may be a subcomponent of a product system.</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_13_image_3.jpg" /></p>
+<p>Figure 4-6: Unit Processes (Source: ISO 14040:2006)</p>
+<p>Figure 4-7 gives an example of how one might detail the high level “Waste Treatment” process from Figure 4-5 in the manner of Figure 4-6, where the unit processes are one of the three basic steps of collecting, disassembling, and sorting of e-waste. Additional unit processes (not shown) could exist for disposition of outputs.</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_13_image_6.jpg" /></p>
+<p>Figure 4-7: Process Diagram for E-waste Treatment</p>
+<p>It is at the unit process level, then, that inputs and outputs interact with the product system. While already defined in Chapter 1, ISO specifically considers them as follows. Inputs are “product, material or energy flows that enter a unit process” and may include raw materials, intermediate products and co-products. Outputs are “products, material or energy flows that leave a unit process” and may include raw materials, intermediate products, products, and releases e.g., emissions, and waste. Raw materials are “primary or secondary material that is used to produce a product” and waste is “substances or objects to be disposed of”. Intermediate products flow between unit processes (such as cumulatively assembled components). Co-products are two or more products of the same process or system.</p>
+<p>The overall inputs and outputs to be measured by the study should be elementary flows. This is why “electricity” is not typically viewed as an input, i.e., it has not been drawn from the environment without transformation. Electricity represents coal, natural gas, sunlight, or water that has been transformed by generation processes. “MJ of energy” on the other hand could represent untransformed energy inputs.</p>
+<h2 id="sdp-5-inventory-inputs-and-outputs">SDP 5. Inventory Inputs and Outputs<a class="headerlink" href="#sdp-5-inventory-inputs-and-outputs" title="Permanent link">&para;</a></h2>
+<p>The definition of your study should explicitly note the inputs and/or outputs you will be focusing on in your analysis. That is because your analysis does not (necessarily) need to consider the universe of all potential inputs and outputs. It could consider only inputs (e.g., an energy use inventory), only outputs (e.g., a carbon emissions inventory), or both. The input and output specification part of the scope is not explicitly defined in the ISO Standard. It is presumably intended to be encompassed by the full product system diagram with labeled input and output flows. Following the example above, your mobile phone study could choose to track inputs of water, energy, or both, but needs to specify them. By explicitly noting which inputs and/or outputs you will focus on, it helps the audience better understand why you might have chosen the selected system boundary, product system, functional unit, etc. If you fail to explicitly note which quantified inputs and outputs you will consider in your study (or, for example, draw a generic product system diagram with only the words “inputs” and “outputs”) then the audience is left to assume for themselves which are appropriate for your system, which could be different than your intended or actual inputs and outputs. Chapter 5 discusses the inventory analysis component of LCA in more detail.</p>
+<h2 id="sdp-6-impact-assessment">SDP 6. Impact Assessment<a class="headerlink" href="#sdp-6-impact-assessment" title="Permanent link">&para;</a></h2>
+<p>ISO 14040 requires you to explicitly list “the impact categories selected and methodology of impact assessment, and subsequent interpretation to be used”. While we save more detailed discussion of impact assessment for Chapter 12, we offer some brief discussion and examples here to help motivate how and why your choice of impact assessment could affect your other SDP choices.</p>
+<p>As we discussed in Chapter 1, there is a big difference between an inventory (accounting) of inputs and outputs and the types of impacts they can have. While we may track input and output use of energy and/or greenhouse gas emissions, the impacts of these activities across our life cycle could be resource depletion, global warming, or climate change. In impact assessment we focus on the latter issues. Doing so will require us to use other methods that have been developed in conjunction with LCA to help assess impacts. Specifically, there are impact assessment methods to consider cumulative energy demand (CED) and to assess the global warming potential (GWP) of emissions of various greenhouse gases. If we chose to consider these impacts in our study, then we explicitly state them and the underlying methods in the SDP. Again, the point of doing so explicitly is to ensure that at a glance a reader can appreciate decisions that you have made up front before having to see all of your study results.</p>
+<p>There are other required elements for the goal and scope, as noted above, but the SDPs are the most important and time consuming. They are the scope elements that need to be most carefully worded and evaluated.</p>
+<h2 id="comparative-assertions-and-public-studies">Comparative Assertions and Public Studies<a class="headerlink" href="#comparative-assertions-and-public-studies" title="Permanent link">&para;</a></h2>
+<p>Comparative studies can only be done if the life cycle models created for each compared product use the same study design parameters, such as the same goal and scope, functional unit, and system boundary. The ISO Standard in various places emphasizes what needs to be done if you are going to make comparative assertions. By making such assertions you are saying that applying the ISO Standard has allowed you to make the claim. For example, ISO requires that for comparative assertions, the study must be an LCA and not simply an LCI, and that a special sensitivity analysis is done. The additional rules related to when you intend to make comparative assertions are in place both to ensure high quality work and to protect the credibility of the Standard. If several high visibility studies were done without all of these special considerations, and the results were deemed to be suspicious, the Standard itself might be vulnerable to criticism.</p>
+<p>Similarly, ISO requires an LCA to be peer reviewed if the comparative results are intended for public release. This means that a team of experts (typically three) needs to review the study, write a report of its merits, and assess whether it is compliant with the ISO Standard (i.e., whether all of the goal, scope, etc., elements have been done in accordance with what is written in the Standard). A vast majority of completed LCAs are not seen by the public and therefore have not been peer-reviewed. That does not mean they are not ISO compliant, just that they have not been reviewed as such and designated as compliant.</p>
+<p><strong>E-resource:</strong> Via the <u>www.lcatextbook.com</u> website, in the Chapter 4 folder, is a spreadsheet listing publicly available LCA studies from around the world for many different products. Amongst other aspects, this spreadsheet shows whether studies were peer reviewed (which is interesting because they have all been “released to the public” but not all have been peer reviewed). PDF files of most of the studies listed are also available. The icon to the left will be used in the remainder of the book to designate resources available on the textbook website. Readers are urged to read one or more of these public studies that are of interest to them as a means of becoming familiar with LCA studies.</p>
+<p>This chapter has focused on reviewing the ISO 14040 and 14044 LCA Standards. However, various other standards, protocols, and frameworks exist that use, extend, or build upon the Standard that you may have heard of. These include the WRI/WBCSD Corporate, Product, and Scope 3 Standards, the British PAS 2050 Standard, and the Japanese EcoLeaf. There are also follow-on ISO Standards, such as ISO 14046 and 14067 which focus on water and carbon footprint of products, respectively, and ISO 14025 which defines product category rules and environmental product declarations. Learning about the LCA Standard is a great first step towards better understanding all these related frameworks.</p>
+<h2 id="chapter-summary">Chapter Summary<a class="headerlink" href="#chapter-summary" title="Permanent link">&para;</a></h2>
+<p>The ISO LCA Standard is an internationally recognized framework for performing life cycle assessment and has been developed and revised over time to guide practitioners towards making high-quality LCA studies. Any LCA practitioner should first read and know the requirements of the Standard. This chapter has focused on a subset of the Standard, namely the so-called study design parameters (SDPs) which comprise the main high-level variables for a study. When presented properly, SDPs allow the audience to quickly appreciate the goals and scope of the study. The chapter focused on practical examples of SDPs from actual studies and seeks to demonstrate the importance of the bridge between product systems and their functional units and LCI results. When the integrity of this bridge is maintained, and common mistakes avoided, high-quality results can be expected.</p>
+<h2 id="references-for-this-chapter">References for this Chapter<a class="headerlink" href="#references-for-this-chapter" title="Permanent link">&para;</a></h2>
+<p>British Standards Institute (BSI), <u>http://www.bsigroup.com/en-GB/standards/Information</u>-<u>about-standards/different-types-of-standards/</u>, last accessed January 15, 2017.</p>
+<p>ISO 2013 <u>http://www.iso.org/iso/home/standards_development.htm</u>, last accessed February 1, 2013.</p>
+<p>PE Americas, “Comparative Life Cycle Assessment of an Artificial Christmas Tree and a Natural Christmas Tree”, November 2010. http://www.christmastreeassociation.org/pdf/ACTA%20Christmas%20Tree%20LCA%20Final%20Report%20November%202010.pdf</p>
+<p>Life Cycle Assessment: Principles And Practice, United States Environmental Protection Agency, EPA/600/R-06/060, May 2006.</p>
+<p>Weidema, Bo, Wenzel, Henrik, Petersen, Claus, and Hansen Klaus, The Product, Functional Unit and Reference Flows in LCA, <u>Environmental News,</u> 70, 2004. http://lca-net.com/publications/show/product-functional-unit-reference-flows-lca/</p>
+<h2 id="end-of-chapter-questions">End of Chapter Questions<a class="headerlink" href="#end-of-chapter-questions" title="Permanent link">&para;</a></h2>
+<h2 id="objective-1-describe-standards-and-the-steps-in-creating-them">Objective 1: Describe standards and the steps in creating them<a class="headerlink" href="#objective-1-describe-standards-and-the-steps-in-creating-them" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Discuss where the LCA Standard fits within the ISO 14000 family of environmental management standards and the process used to formalize it.</li>
+</ol>
+<h2 id="objective-2-describe-the-four-major-phases-of-the-iso-lca-standard">Objective 2: Describe the four major phases of the ISO LCA Standard<a class="headerlink" href="#objective-2-describe-the-four-major-phases-of-the-iso-lca-standard" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Name and describe in a few sentences each of the four major phases found in the ISO LCA standard.</li>
+</ol>
+<h2 id="objective-3-list-all-the-iso-lca-standard-study-design-parameters-sdps">Objective 3: List all the ISO LCA Standard study design parameters (SDPs)<a class="headerlink" href="#objective-3-list-all-the-iso-lca-standard-study-design-parameters-sdps" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Compile a list of the SDPs listed in the chapter above. For each SDP, explain in a sentence or two how it relates to the major phases and overall LCA.</li>
+</ol>
+<h2 id="objective-4-review-sdps-given-for-an-lca-study-and-assess-their-appropriateness-and-anticipate-potential-challenges-in-using-them">Objective 4: Review SDPs given for an LCA study and assess their appropriateness and anticipate potential challenges in using them<a class="headerlink" href="#objective-4-review-sdps-given-for-an-lca-study-and-assess-their-appropriateness-and-anticipate-potential-challenges-in-using-them" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Consider the following examples of goal statements for three different hypothetical LCA studies. Answer the questions (a-b) for each goal statement below.</li>
+</ol>
+<p>• “The goal of this study is to find the energy use of making ice cream.”</p>
+<p>• “The goal of this study is to produce an LCA for internal purposes.”</p>
+<p>• “This study seeks to do a life cycle assessment of a computer to be used for future design efforts.”</p>
+<p>a. Briefly discuss the ISO compliance of the stated goal as written.</p>
+<p>b. Propose revisions if needed for the hypothetical goal statement to meet ISO requirements.</p>
+<ol>
+<li>Read one of the LCA studies found by using the E-resource link at the end of the chapter.</li>
+</ol>
+<p>Summarize the study design parameters of the chosen study, and discuss any discrepancies or problems found, and how they could be improved.</p>
+<h2 id="objective-5-generate-specific-sdps-for-an-lca-study-of-your-choosing">Objective 5: Generate specific SDPs for an LCA study of your choosing<a class="headerlink" href="#objective-5-generate-specific-sdps-for-an-lca-study-of-your-choosing" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p>Draw a product system diagram for a paper clip, labeling inputs, outputs, intermediate flows, etc., as in Figure 4-5.</p>
+</li>
+<li>
+<p>Draw a product system diagram for the purchase of an airplane ticket via an electronic commerce website, labeling inputs, outputs, intermediate flows, etc., as in Figure 4-5.</p>
+</li>
+<li>
+<p>For a hypothetical LCA topic of your choosing, describe how the inventory and impact sections would be compiled. Discuss the difference between impact and inventory with reference to examples from your hypothetical LCA.</p>
+</li>
+<li>
+<p>Consider the examples of study design parameters (SDPs) for four hypothetical LCA studies in the table below. Fill in the rest of the entries to complete the table. Also, correct any existing entries that appear wrong. Be sure that the SDPs bridge the various elements of the study using appropriate values and units.</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Printed book      Collect 100 pages of
+                  printed text
+Portable flash    Storing electronic                            energy per gigabyte
+memory drive      content
+E-book reader                                                   CO2 emissions per
+                                                                reader bought
+Automobile                               1 mile driven
+</code></pre></div>
+<p><strong>Product System</strong></p>
+<p><strong>Function</strong></p>
+<p><strong>Functional Unit</strong></p>
+<p><strong>LCI Results</strong></p>
+        </div>
+<footer class="sumi-article-footer">
+  <nav class="sumi-pager" aria-label="Previous / Next">
+    <a class="sumi-pager-prev" href="../ch03/" rel="prev"><span class="sumi-pager-label"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Previous</span><span class="sumi-pager-title">03 Life Cycle Cost Analysis</span></a>
+    <a class="sumi-pager-next" href="../ch05/" rel="next"><span class="sumi-pager-label">Next<svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="sumi-pager-title">05 Data Acquisition and Management for Life Cycle Inventory Analysis</span></a>
+  </nav>
+</footer>
+      </article>
+    </main>
+    <aside class="sumi-rail" aria-label="On this page">
+      <div class="sumi-rail-inner">
+        <div class="sumi-rail-title">On this page</div>
+        <nav class="sumi-toc"><ul>
+  <li><a href="#learning-objectives-for-the-chapter" data-level="2">Learning Objectives for the Chapter</a>
+  </li>
+  <li><a href="#introduction-to-standards" data-level="2">Introduction to Standards</a>
+  </li>
+  <li><a href="#the-life-cycle-assessment-standard" data-level="2">The Life Cycle Assessment Standard</a>
+  </li>
+  <li><a href="#iso-lca-study-design-parameters" data-level="2">ISO LCA Study Design Parameters</a>
+  </li>
+  <li><a href="#sdp-1-goal" data-level="2">SDP 1. Goal</a>
+  </li>
+  <li><a href="#scope" data-level="2">Scope</a>
+  </li>
+  <li><a href="#sdp-2-functional-unit" data-level="2">SDP 2. Functional Unit</a>
+  </li>
+  <li><a href="#sdps-3-and-4-product-system-and-system-boundary" data-level="2">SDPs 3 and 4. Product System and System Boundary</a>
+  </li>
+  <li><a href="#process-flows" data-level="2">Process Flows</a>
+  </li>
+  <li><a href="#sdp-5-inventory-inputs-and-outputs" data-level="2">SDP 5. Inventory Inputs and Outputs</a>
+  </li>
+  <li><a href="#sdp-6-impact-assessment" data-level="2">SDP 6. Impact Assessment</a>
+  </li>
+  <li><a href="#comparative-assertions-and-public-studies" data-level="2">Comparative Assertions and Public Studies</a>
+  </li>
+  <li><a href="#chapter-summary" data-level="2">Chapter Summary</a>
+  </li>
+  <li><a href="#references-for-this-chapter" data-level="2">References for this Chapter</a>
+  </li>
+  <li><a href="#end-of-chapter-questions" data-level="2">End of Chapter Questions</a>
+  </li>
+  <li><a href="#objective-1-describe-standards-and-the-steps-in-creating-them" data-level="2">Objective 1: Describe standards and the steps in creating them</a>
+  </li>
+  <li><a href="#objective-2-describe-the-four-major-phases-of-the-iso-lca-standard" data-level="2">Objective 2: Describe the four major phases of the ISO LCA Standard</a>
+  </li>
+  <li><a href="#objective-3-list-all-the-iso-lca-standard-study-design-parameters-sdps" data-level="2">Objective 3: List all the ISO LCA Standard study design parameters (SDPs)</a>
+  </li>
+  <li><a href="#objective-4-review-sdps-given-for-an-lca-study-and-assess-their-appropriateness-and-anticipate-potential-challenges-in-using-them" data-level="2">Objective 4: Review SDPs given for an LCA study and assess their appropriateness and anticipate potential challenges in using them</a>
+  </li>
+  <li><a href="#objective-5-generate-specific-sdps-for-an-lca-study-of-your-choosing" data-level="2">Objective 5: Generate specific SDPs for an LCA study of your choosing</a>
+  </li>
+</ul></nav>
+        <a class="sumi-rail-top" href="#"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>Back to top</a>
+      </div>
+    </aside>
+  </div><footer class="sumi-footer">
+  <div class="sumi-footer-inner">
+    <div class="sumi-footer-left">
+      <div class="sumi-credit">Built with <a href="https://github.com/mkdocs-ng/mkdocs" rel="noopener">MkDocs NG</a> and <a href="https://github.com/mkdocs-ng/mkdocs-sumi" rel="noopener">Sumi</a></div>
+    </div>
+    <div class="sumi-footer-right">
+      <button class="sumi-icon-btn" type="button" data-sumi-help aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg></button>
+    </div>
+  </div>
+</footer>
+  <dialog class="sumi-palette" aria-label="Search">
+  <div class="sumi-palette-box">
+    <div class="sumi-palette-input">
+      <svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+      <input type="search" autocomplete="off" spellcheck="false" placeholder="Search docs or run a command…" aria-label="Search" aria-controls="sumi-palette-results">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="sumi-palette-results" id="sumi-palette-results" role="listbox"></div>
+    <div class="sumi-palette-foot">
+      <span><kbd>↵</kbd> to open</span>
+      <span><kbd>↑</kbd><kbd>↓</kbd> to move</span>
+      <span><kbd>Esc</kbd> to close</span>
+    </div>
+  </div>
+</dialog>
+<dialog class="sumi-help" aria-label="Keyboard shortcuts">
+  <div class="sumi-help-box">
+    <div class="sumi-help-head"><strong>Keyboard shortcuts</strong><button class="sumi-icon-btn" type="button" data-close aria-label="Close"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <dl>
+      <dt><kbd data-mod>Ctrl K</kbd> <kbd>/</kbd></dt><dd>Open search and commands</dd>
+      <dt><kbd>t</kbd></dt><dd>Toggle dark mode</dd>
+      <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Previous / next page</dd>
+      <dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Previous / next heading</dd>
+      <dt class="sumi-width-item"><kbd>-</kbd> <kbd>=</kbd></dt><dd class="sumi-width-item">Narrower / wider text</dd>
+      <dt><kbd>o</kbd></dt><dd>Collapse or expand all</dd>
+      <dt><kbd>?</kbd></dt><dd>Show this help</dd>
+    </dl>
+  </div>
+</dialog>
+<dialog class="sumi-zoom" aria-label="Zoom image"></dialog>
+<div class="sumi-toast" role="status" aria-live="polite"></div><button class="sumi-to-top" type="button" aria-label="Back to top" title="Back to top" hidden><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+  <script>
+    window.sumi = {
+      base: "..",
+      page: "ch04/",
+      features: [],
+      markdown: "../ch04.md",
+      search: "../search/search_index.json",
+      keyboard: true,
+      prefetch: true,
+      versions: null,
+      prev: "../ch03/",
+      next: "../ch05/",
+      edit: null,
+      nav: [{"t":"About the book","u":"ch00/","s":"Book"},{"t":"01 ","u":"ch01/","s":"Book"},{"t":"02 Quantitative and Qualitative Methods Supporting Life Cycle Assessment","u":"ch02/","s":"Book"},{"t":"03 Life Cycle Cost Analysis","u":"ch03/","s":"Book"},{"t":"04 The ISO LCA Standard: Goal and Scope","u":"ch04/","s":"Book"},{"t":"05 Data Acquisition and Management for Life Cycle Inventory Analysis","u":"ch05/","s":"Book"},{"t":"06 Analyzing Multifunctional Product Systems","u":"ch06/","s":"Book"},{"t":"07 Modeling and Communicating Uncertainty and Variability","u":"ch07/","s":"Book"},{"t":"08 Classroom Exercise to Motivate Input-Output and Matrix Based Methods","u":"ch08/","s":"Book"},{"t":"09 Learning Suggestions for Readers Who Skipped Chapter 8","u":"ch09/","s":"Book"},{"t":"10 Life Cycle Impact Assessment","u":"ch10/","s":"Book"},{"t":"11 ","u":"ch11/","s":"Book"},{"t":"12 Advanced Hybrid Hotspot and Path Analysis","u":"ch12/","s":"Book"}],
+      alternate: [],
+      suggest: [],
+      translations: [],
+      t: {"field_link":"Link to this entry","reading_width":"Reading width","width_standard":"Standard","width_wide":"Wide","width_full":"Full width","collapse_all":"Collapse all","shortcut_width":"Narrower / wider text","shortcut_collapse":"Collapse or expand all","search":"Search","search_placeholder":"Search docs or run a command…","search_no_results":"No results for","search_loading":"Loading index…","search_hint_open":"to open","search_hint_move":"to move","search_hint_close":"to close","pages":"Pages","commands":"Commands","on_this_page":"On this page","back_to_top":"Back to top","previous":"Previous","next":"Next","edit_page":"Edit this page","view_source":"View source","copy_markdown":"Copy as Markdown","copied":"Copied","view_markdown":"View as Markdown","open_in":"Open in {name}","print":"Print","page_actions":"Page actions","copy":"Copy","copy_code":"Copy code","toggle_theme":"Toggle dark mode","theme_light":"Light","theme_dark":"Dark","theme_auto":"System","menu":"Menu","close":"Close","navigation":"Navigation","skip_to_content":"Skip to content","last_updated":"Last updated","reading_time":"{n} min read","language":"Language","untranslated":"This page has not been translated yet, so it is shown in {language}.","version":"Version","repository":"Repository","keyboard_shortcuts":"Keyboard shortcuts","shortcut_search":"Open search and commands","shortcut_theme":"Toggle dark mode","shortcut_prev_next":"Previous / next page","shortcut_toc":"Previous / next heading","shortcut_help":"Show this help","built_with":"Built with {mkdocs} and {sumi}","not_found_title":"Page not found","not_found_text":"The page you are looking for does not exist or has moved.","go_home":"Go to the home page","blog":"Blog","all_posts":"All posts","tags":"Tags","posted_on":"Posted on","older_post":"Older post","newer_post":"Newer post","subscribe_rss":"Subscribe via RSS","releases":"Releases","latest":"Latest","prerelease":"Pre-release","archived":"Archived","download":"Download","asset":"Asset","size":"Size","checksum":"SHA-256","release_notes":"Release notes","old_version":"You are reading the documentation for an older version.","go_latest":"Go to the latest version","expand_all":"Expand all","zoom_image":"Zoom image","diagram_expand":"Expand diagram","blog_view":"Layout","blog_view_list":"List view","blog_view_cards":"Card view","diagram_source":"Copy diagram source","diagram_download":"Download SVG","cmd_toggle_theme":"Toggle light / dark","cmd_copy_markdown":"Copy this page as Markdown","copy_formatted":"Copy with formatting","cmd_copy_formatted":"Copy this page with formatting","cmd_view_markdown":"Open this page as Markdown","cmd_edit":"Edit this page","cmd_print":"Print this page","cmd_top":"Scroll to top","cmd_home":"Go to the home page","cmd_language":"Switch language: {name}","cmd_version":"Switch version: {name}","cmd_llms":"Open llms.txt","whole_site":"Whole site","print_title":"Printable edition","contents":"Contents","compare":"Bilingual view","compare_open":"Open bilingual view","compare_sync":"Sync scrolling","compare_failed":"This translation could not be loaded.","compare_approx":"Sections differ between the two pages, so they line up approximately.","feedback_title":"Was this page helpful?","feedback_yes":"Yes","feedback_no":"No","feedback_thanks":"Thanks for your feedback!","comments":"Comments","table_expand":"Expand table","zoom_in":"Zoom in","zoom_out":"Zoom out","zoom_reset":"Fit to window","share":"Share","copy_link":"Copy link","share_email":"Email","share_weibo":"Weibo","share_more":"More","share_wechat":"WeChat","share_wechat_hint":"Scan with WeChat to read or share it on your phone","share_qr":"QR code","share_qr_hint":"Scan to open this page on your phone","lang_suggest":"This page is also available in {name}.","lang_switch":"Switch to {name}","not_found_guess":"Perhaps you were looking for","status_new":"New","status_updated":"Updated","status_beta":"Beta","status_experimental":"Experimental","status_deprecated":"Deprecated"}
+    };
+  </script>
+  <script src="../assets/js/sumi.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en" data-palette="auto" data-layout="docs" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Documentação do projeto LCA Book com MkDocs NG e Sumi"><link rel="canonical" href="https://example.com/ch07/"><link rel="prev" href="../ch06/"><link rel="next" href="../ch08/"><link rel="alternate" type="text/markdown" href="../ch07.md" title="Markdown"><link rel="alternate" type="text/plain" href="../llms.txt" title="llms.txt">
+  <link rel="icon" href="../assets/images/favicon.svg">
+  <meta name="generator" content="mkdocs-1.11.4, sumi">
+  <meta name="theme-color" content="#f8f7f4">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="07 Modeling and Communicating Uncertainty and Variability"><meta property="og:description" content="Documentação do projeto LCA Book com MkDocs NG e Sumi">
+  <meta property="og:site_name" content="Life Cycle Assessment: Quantitative Approaches for Decisions That Matter">
+  <meta property="og:locale" content="en_US"><meta property="og:url" content="https://example.com/ch07/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="07 Modeling and Communicating Uncertainty and Variability"><meta name="twitter:description" content="Documentação do projeto LCA Book com MkDocs NG e Sumi">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://example.com/#website","url":"https://example.com/","name":"Life Cycle Assessment: Quantitative Approaches for Decisions That Matter","description":"Documentação do projeto LCA Book com MkDocs NG e Sumi"},{"@type":"TechArticle","@id":"https://example.com/ch07/#article","headline":"07 Modeling and Communicating Uncertainty and Variability","url":"https://example.com/ch07/","inLanguage":"en","isPartOf":{"@id":"https://example.com/#website"},"mainEntityOfPage":"https://example.com/ch07/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Life Cycle Assessment: Quantitative Approaches for Decisions That Matter","item":"https://example.com/"},{"@type":"ListItem","position":2,"name":"07 Modeling and Communicating Uncertainty and Variability","item":"https://example.com/ch07/"}]}]}</script>
+  <title>07 Modeling and Communicating Uncertainty and Variability · Life Cycle Assessment: Quantitative Approaches for Decisions That Matter</title>
+  <script>
+    (function () {
+      var d = document.documentElement, p = d.dataset.palette, s = null;
+      try { s = localStorage.getItem('sumi.palette'); } catch (e) {}
+      var mode = s || p;
+      if (mode === 'auto' || !mode) mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.dataset.theme = mode;
+      if (mode === 'dark') document.querySelector('meta[name="theme-color"]').content = '#141413';
+      d.dataset.mdColorScheme = mode === 'dark' ? 'slate' : 'default';
+      d.classList.replace('no-js', 'js');
+      // The reader's own reading width, from an earlier visit.
+      try { var w = localStorage.getItem('sumi.width'); if (w === 'wide' || w === 'full') d.dataset.width = w; } catch (e) {}
+      // A page opened inside the bilingual view shows its content only.
+      if (window.name === 'sumi-pane') d.classList.add('sumi-pane');
+      // Material's `document$`, for scripts written as `document$.subscribe(fn)`:
+      // Sumi loads whole pages, so it calls `fn` once the page is ready.
+      if (!window.document$) window.document$ = { subscribe: function (fn) {
+        var f = typeof fn === 'function' ? fn : fn && fn.next;
+        if (f) {
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { f(document); });
+          else f(document);
+        }
+        return { unsubscribe: function () {} };
+      } };
+      // Material's storage helpers, used by its giscus and palette recipes; Sumi keeps no such state.
+      if (!window.__md_get) window.__md_get = function () { return null; };
+      if (!window.__md_set) window.__md_set = function () {};
+    })();
+  </script><style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style><script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/*\\.(zip|gz|tgz|xz|pdf|epub|whl|tar|dmg|exe|msi|apk|mp4|webm|mp3|png|jpe?g|gif|svg|webp|avif|json|xml|txt|md)"}}, {"not": {"selector_matches": "[download], [target], [rel~=nofollow], [data-no-prefetch]"}}]}, "eagerness": "moderate"}]}</script>
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/sumi.css"><link rel="stylesheet" href="../stylesheets/extra.css">
+</head>
+<body>
+  <a class="sumi-skip" href="#content">Skip to content</a><header class="sumi-header">
+  <div class="sumi-header-inner">
+    <button class="sumi-icon-btn sumi-menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+    <a class="sumi-brand" href="../" aria-label="Life Cycle Assessment: Quantitative Approaches for Decisions That Matter">
+      <svg class="sumi-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--sumi-accent)"/><path d="M22.6 10.2a9 9 0 1 0 1.9 7.6" fill="none" stroke="#fff" stroke-width="3.1" stroke-linecap="round"/><circle cx="23.7" cy="13.2" r="1.7" fill="#fff"/></svg>
+      <span class="sumi-brand-name">Life Cycle Assessment: Quantitative Approaches for Decisions That Matter</span>
+    </a>
+    <nav class="sumi-tabs-nav" aria-label="Navigation">
+      <a class="sumi-tab-link is-active" href="../ch00/" aria-current="page">Book</a>
+    </nav>
+    <div class="sumi-header-tools">
+      <button class="sumi-search-btn" type="button" data-sumi-palette aria-label="Search">
+        <svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><span class="sumi-search-label">Search</span><kbd class="sumi-search-kbd" data-mod>Ctrl K</kbd>
+      </button>
+      <button class="sumi-icon-btn sumi-theme-btn" type="button" data-sumi-theme aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="sumi-icon sumi-when-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="sumi-icon sumi-when-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+  </div>
+</header><div class="sumi-version-banner" hidden></div>
+  <div class="sumi-shell">
+<aside class="sumi-sidebar" id="sumi-sidebar" aria-label="Navigation">
+  <div class="sumi-sidebar-inner">
+    <ul class="sumi-nav-list sumi-sidebar-tabs">
+      <li class="sumi-nav-page"><a class="is-active" href="../ch00/">Book</a></li>
+    </ul>
+    <div class="sumi-sidebar-title">Book</div>
+    <nav class="sumi-nav"><ul class="sumi-nav-list" data-depth="1">
+    <li class="sumi-nav-page"><a href="../ch00/">About the book</a></li>
+    <li class="sumi-nav-page"><a href="../ch01/">01 </a></li>
+    <li class="sumi-nav-page"><a href="../ch02/">02 Quantitative and Qualitative Methods Supporting Life Cycle Assessment</a></li>
+    <li class="sumi-nav-page"><a href="../ch03/">03 Life Cycle Cost Analysis</a></li>
+    <li class="sumi-nav-page"><a href="../ch04/">04 The ISO LCA Standard: Goal and Scope</a></li>
+    <li class="sumi-nav-page"><a href="../ch05/">05 Data Acquisition and Management for Life Cycle Inventory Analysis</a></li>
+    <li class="sumi-nav-page"><a href="../ch06/">06 Analyzing Multifunctional Product Systems</a></li>
+    <li class="sumi-nav-page"><a href="./" aria-current="page" class="is-current">07 Modeling and Communicating Uncertainty and Variability</a></li>
+    <li class="sumi-nav-page"><a href="../ch08/">08 Classroom Exercise to Motivate Input-Output and Matrix Based Methods</a></li>
+    <li class="sumi-nav-page"><a href="../ch09/">09 Learning Suggestions for Readers Who Skipped Chapter 8</a></li>
+    <li class="sumi-nav-page"><a href="../ch10/">10 Life Cycle Impact Assessment</a></li>
+    <li class="sumi-nav-page"><a href="../ch11/">11 </a></li>
+    <li class="sumi-nav-page"><a href="../ch12/">12 Advanced Hybrid Hotspot and Path Analysis</a></li>
+</ul></nav>
+  </div>
+</aside>
+    <main class="sumi-main" id="content">
+      <article class="sumi-article">
+        <div class="sumi-article-top">
+<nav class="sumi-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><span>Book</span><svg class="sumi-icon sumi-crumb-sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li>
+    <li aria-current="page"><span>07 Modeling and Communicating Uncertainty and Variability</span></li>
+  </ol>
+</nav><div class="sumi-actions">
+  <button class="sumi-chip-btn sumi-copy-page" type="button" data-sumi-copy-page aria-label="Copy as Markdown" title="Copy as Markdown"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy as Markdown</span></button>
+  <div class="sumi-menu sumi-actions-menu">
+    <button class="sumi-icon-btn sumi-chip-icon" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Page actions" title="Page actions"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <ul class="sumi-menu-list sumi-menu-right" role="menu">
+      <li role="none"><button role="menuitem" type="button" data-sumi-copy-rich><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12v-1h6v1"/><path d="M11 17h2"/><path d="M12 11v6"/></svg>Copy with formatting</button></li>
+      <li role="none"><a role="menuitem" href="../ch07.md" target="_blank"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>View as Markdown</a></li><li role="none" class="sumi-width-item"><button role="menuitem" type="button" data-sumi-width><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 8 4 4-4 4"/><path d="M2 12h20"/><path d="m6 8-4 4 4 4"/></svg>Reading width<span class="sumi-menu-note" data-sumi-width-value>Standard</span></button></li>
+      <li role="none" hidden><button role="menuitem" type="button" data-sumi-collapse><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg><span>Collapse all</span><kbd class="sumi-menu-note">o</kbd></button></li>
+      <li role="none"><button role="menuitem" type="button" data-sumi-print><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>Print</button></li>
+      <li role="none"><a role="menuitem" href="../print/"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg>Printable edition · Whole site</a></li>
+    </ul>
+  </div>
+</div>
+        </div>
+        <details class="sumi-toc-inline">
+          <summary><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg><span>On this page</span><svg class="sumi-icon sumi-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <nav class="sumi-toc"><ul>
+  <li><a href="#learning-objectives-for-the-chapter" data-level="2">Learning Objectives for the Chapter</a>
+  </li>
+  <li><a href="#why-uncertainty-matters" data-level="2">Why Uncertainty Matters</a>
+  </li>
+  <li><a href="#an-important-source-of-uncertainty-in-current-lca-studies-of-bioresources" data-level="2">An important source of uncertainty in current LCA studies of bioresources</a>
+  </li>
+  <li><a href="#sources-of-uncertainty-and-variability-relevant-to-lca" data-level="2">Sources of Uncertainty and Variability Relevant to LCA</a>
+  </li>
+  <li><a href="#data-or-input-uncertainty" data-level="2">Data or Input Uncertainty</a>
+  </li>
+  <li><a href="#model-or-method-uncertainty" data-level="2">Model or Method Uncertainty</a>
+  </li>
+  <li><a href="#uncertainties-in-results" data-level="2">Uncertainties in Results</a>
+  </li>
+  <li><a href="#methods-to-address-uncertainty-and-variability" data-level="2">Methods to Address Uncertainty and Variability</a>
+  </li>
+  <li><a href="#qualitative-and-semi-quantitative-methods" data-level="2">Qualitative and Semi-Quantitative Methods</a>
+  </li>
+  <li><a href="#qualitative-discussion-of-sources-of-uncertainty-relevant-to-a-study" data-level="2">Qualitative: Discussion of Sources of Uncertainty Relevant to a Study</a>
+  </li>
+  <li><a href="#semi-quantitative-significance-heuristics" data-level="2">Semi-Quantitative: Significance Heuristics</a>
+  </li>
+  <li><a href="#communicating-results-through-effective-visualizations" data-level="2">Communicating Results through Effective Visualizations</a>
+  </li>
+  <li><a href="#quantitative-methods-to-address-uncertainty-and-variability" data-level="2">Quantitative Methods to Address Uncertainty and Variability</a>
+  </li>
+  <li><a href="#ranges" data-level="2">Ranges</a>
+  </li>
+  <li><a href="#process-flow-diagram-based-example-with-ranges" data-level="2">Process Flow Diagram-based Example with Ranges</a>
+  </li>
+  <li><a href="#sensitivity-analysis" data-level="2">Sensitivity Analysis</a>
+  </li>
+  <li><a href="#case-study-effects-of-shipping-distance-assumptions" data-level="2">Case Study: Effects of Shipping Distance Assumptions</a>
+  </li>
+  <li><a href="#chapter-summary" data-level="2">Chapter Summary</a>
+  </li>
+  <li><a href="#references-for-this-chapter" data-level="2">References for this Chapter</a>
+  </li>
+  <li><a href="#objective-1-describe-the-various-sources-and-types-of-uncertainty-and-variability-for-data-model-inputs-and-methods" data-level="2">Objective 1. Describe the various sources and types of uncertainty and variability for data, model inputs, and methods</a>
+  </li>
+  <li><a href="#objective-4-interpret-uncertain-results-to-support-study-conclusions" data-level="2">Objective 4. Interpret uncertain results to support study conclusions</a>
+  </li>
+  <li><a href="#objective-3-apply-sensitivity-analysis-to-help-frame-uncertainty-in-an-lca-model" data-level="2">Objective 3. Apply sensitivity analysis to help frame uncertainty in an LCA model</a>
+  </li>
+</ul></nav>
+        </details>
+        <div class="sumi-content sumi-prose" data-pagefind-body><p><strong>Chapter 7 : Modeling and Communicating Uncertainty and Variability</strong></p>
+<p>“A decision made without taking uncertainty into account is barely worth calling a decision.” Wilson (1985).</p>
+<p>Every value we model, measure or estimate is uncertain. Prior chapters provided brief introductions to the concepts of uncertainty and variability. This chapter discusses these concepts more substantively related to data and modeling for LCI and LCA studies.<sup>17</sup> We also discuss the implications of uncertainty and variability in terms of interpreting study results. These issues are perhaps most critical when performing comparative assessments where our qualitative conclusions may be dependent upon the quantitative strength of our data and results. The overall goal is to be able to express relevant effects of uncertainty and variability in LCA, either in qualitative or quantitative form. Chapter 11 will build on this chapter and present advanced methods for modeling uncertainty.</p>
+<h2 id="learning-objectives-for-the-chapter">Learning Objectives for the Chapter<a class="headerlink" href="#learning-objectives-for-the-chapter" title="Permanent link">&para;</a></h2>
+<p>At the end of this chapter, you should be able to:</p>
+<ol>
+<li>
+<p>Describe the various sources and types of uncertainty and variability for data, model inputs, and methods</p>
+</li>
+<li>
+<p>Describe and apply qualitative, semi-quantitative, and quantitative methods to address uncertainty in LCA</p>
+</li>
+<li>
+<p>Apply a sensitivity analysis to help frame uncertainty in an LCA model</p>
+</li>
+<li>
+<p>Interpret uncertain results to support study conclusions</p>
+</li>
+</ol>
+<h2 id="why-uncertainty-matters">Why Uncertainty Matters<a class="headerlink" href="#why-uncertainty-matters" title="Permanent link">&para;</a></h2>
+<p>In Chapter 2, variability was generally defined as related to the diversity and heterogeneity of systems, and uncertainty as resulting from a lack of information or an inability to measure.</p>
+<p><small><span class="docvortex-page-footnote" data-block-type="page_footnote" style="color:#6b7280">17 Thanks to Jeremy Gregory, Randy Kirchain, and Elsa Olivetti of MIT, Gwen DiPietro of CMU, and Pascal Lesage of CIRAIG for their critical insights into organizing the content of this chapter. Also, much of the conceptual treatment of uncertainty in this chapter is based on Morgan and Henrion (1992).</span></small></p>
+<p>But, having seen several examples of data and methods, we can now define these terms in the specific context of life cycle inventories and assessment.</p>
+<p>In LCA, <strong>uncertainty</strong>, also called epistemic uncertainty, exists because of using inputs or methods that imperfectly capture the characteristics of the product system. The data itself could be unavailable, or of questionable quality. The methods may similarly be imperfect. Note that in many domains, uncertainties are also referred to as sources of error, which (while an imperfect descriptor) implies that with effort we could generate a result with less error, i.e., more certainty. <strong>Variability</strong>, also called aleatory uncertainty, in LCA occurs because of randomness in the data (or potentially the methods). Variable results lead to different values of data, even from technically identical processes.</p>
+<p>As noted in Chapter 2, uncertainty can generally be reduced by performing more research, while variability cannot be similarly reduced. These statements remain true in LCA, but we can seek ways to either better manage or represent uncertainty and variability in our work.</p>
+<p>In LCA studies, and in most examples so far in this book, a sequence of assumptions and data inputs into a model lead to results that can be expressed either in table or figure form. Such results are typically the total LCI (or LCIA) results expressed as point estimate (deterministic) values. Such single results fail to convey the inherent uncertainty in LCA data and modeling.</p>
+<p>Two general rationales for performing LCA have been suggested previously: (1) hot spot identification, or (2) supporting a comparison of multiple product systems. In the case of hot spots, the general goal is to conclude where the highest LCI values exist across the system, and thus which are most worthy of our attention for impact assessment (and potentially making design changes to mitigate them). The hot spot test (or algorithm) is to find all distinct activities, and sort or rank them based on their contribution to the overall LCI in the total system. Those with the highest LCI values or ranks are the biggest contributors meriting our interest. In the case of a comparison (as shown in Figure 7-1), the goal is to conclude which alternative, e.g., A or B, has the lower LCI value, and thus, is preferable. So far, the test for making such a conclusion has been a simple ‘less than’ comparison, i.e., if ‘A is less than B’ for a particular LCI flow, then A meets the test and is concluded to have better performance than B. These two prototypical LCA cases will be revisited throughout this chapter.</p>
+<p>The two rationales discussed thus far have not accounted for uncertainty and variability. That is, it hasn’t mattered whether a comparison or ranking was only different in the third or fourth significant digit. If one activity or alternative differs by 0.001% compared to another, then it is ranked higher or lower in the hotspot ranking, or in the comparison. Whether that difference is significantly different has not yet been addressed.</p>
+<p>The ISO Standard specifies several points related to uncertainty. ISO 14040 notes that amongst the key features of an LCA study, “LCA addresses potential environmental impacts; LCA does not predict absolute or precise environmental impacts due to:</p>
+<p>• the relative expression of potential environmental impacts to a reference unit,</p>
+<p>• the integration of environmental data over space and time,</p>
+<p>• the inherent uncertainty in modelling of environmental impacts, and</p>
+<p>• the fact that some possible environmental impacts are clearly future impacts” While not discussed in Chapters 4 or 5, ISO 14044 suggests that “data quality requirements should address the uncertainty of the information, e.g., data, models, and assumptions” and that uncertainty analysis and sensitivity analysis shall be done for comparative studies intended for public release.</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_2_image_6.jpg" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_2_image_7.jpg" /></p>
+<details>
+<summary>image content</summary>
+
+Figure 7-1: Deterministic Comparison of LCI Results for Two Options
+</details>
+
+<p>In the broader sense of using LCA to support comparative decisions, such basic methods can lead to challenging situations because using the data and methods available to LCA, nothing can be known with certainty. It is difficult to identify a relatively larger or smaller value with confidence. Uncertainty and variability affect LCA studies in many ways, and recognition of the associated issues should be addressed when using data, creating models, and interpreting results. When considering uncertainty and variability, the results will generally no longer be point estimates. Thus, the simple ‘A is less than B’ test must be strengthened to interpret results and make robust conclusions.</p>
+<p>The types of decisions where LCA is being used to provide information have grown in importance in the last 25 years. Chapter 1 introduced some of the landmark studies in the field. Notable amongst these were those associated with the ‘paper versus plastic’ debate of the 1990s. These debates raged in terms of trying to promote paper or plastic as the material of choice for items such as cups and shopping bags. The general answer back then (and for many years since) in relation to a question of “which is better for the environment, paper or plastic?” has been a resounding “it depends,” i.e., the results have been inconclusive. Similar “it depends” conclusions have arisen in comparisons of cloth and disposable diapers and traditional versus online retail shopping.</p>
+<p>But even the relatively important question of paper vs. plastic, while important from a scale perspective given the massive quantities of each material used in the technosphere, pales in comparison to some of the more important and timely decisions for which LCA has been recently sought to offer advice. These decisions have been related to issues like biofuels (i.e., gasoline vs. ethanol), alternative vehicles (internal combustion engines vs. battery and hybrid electrics), and others whose motivations lie beyond merely the environmental issues. These latter examples are policy questions for which society needs answers to more effectively decide how to allocate billions of dollars of resources to stimulate investments that we believe will have far-reaching benefits. At these levels, the importance is far greater than just promoting an eco-friendly drinking cup, and these are the decisions that matter, as motivated in the title of this book. Unfortunately, some LCA studies for policy decisions (and many others) have still produced “it depends” conclusions.</p>
+<h2 id="an-important-source-of-uncertainty-in-current-lca-studies-of-bioresources">An important source of uncertainty in current LCA studies of bioresources<a class="headerlink" href="#an-important-source-of-uncertainty-in-current-lca-studies-of-bioresources" title="Permanent link">&para;</a></h2>
+<p>One of the most recent and relevant big issues that could have been better informed through more attention to uncertainty relates to indirect land use change (ILUC) as related to biofuels (see Chapter 6). While a complex issue, simply put, growing crops for food or fuel requires land. Converting land from one use to another, such as from forests to farm, leads to significant greenhouse gas emissions from biomass decomposition, disturbance of soils and other activities. Finally, and most importantly, a likely result of promoting biofuels is an increase in price of the crops, which incentivizes increased production and conversion of land. It is thus possible that more GHG emissions result in a biofuel system than without it. Various studies have considered ILUC emissions, and the results vary. Critically, there is no way to measure ILUC directly, and there is thus no objective way to tell which estimate (if any) is correct. In modeling biofuel systems, various researchers, including the US EPA, have conservatively considered ILUC effects, leading to conclusions that biofuels can reduce GHG emissions. However, using some of the higher estimates of ILUC effects on GHG emissions would reverse this conclusion. Thus, the conclusion in this case ‘depends’ highly on which ILUC values are considered, and the use of any one of the ILUC estimates creates a very narrow (and perhaps misleading) conclusion. Clearly, uncertainty matters.</p>
+<p>LCA conclusions often ‘depend’ on many things, often directly related to uncertainties in the results, e.g., because the quantitative results were close or could have swung in a different direction with a different assumption. In comparative studies, definitive ‘clear winner’ results more fairly should have been deemed inconclusive after accounting for uncertainty. In a field that seeks to perform accounting of impacts, inconclusive results can be seen as a failure of a method. Put bluntly, the fact that the answer presented in LCA studies continues to be “it depends” in so many cases has led some to suggest that the domain of LCA is either unable to answer significant questions, or when faced with significant questions, the methods of LCA are not powerful enough to help inform these important decisions.</p>
+<p>It is rarely a failure of the LCA Standard when studies cannot produce conclusive answers. The underlying failure is more often a lack of substantive and quantitative effort in the data and methods.</p>
+<p>Thus, the main goal of this chapter is to better understand how we can leverage existing practices and methods to best inform decisions that matter – whether that decision is one you care about personally, or one your country needs to know before investing large sums of money. We seek more robust methods where we can feel comfortable with our stated conclusions regarding the performance of product systems, whether for identifying hot spots or comparing systems. Doing so will require that we reopen our introductions of uncertainty and variability from earlier in the book and look at the wealth of available data so that our results can be informed by ‘all of the data’ rather than just data from a single known source that we choose for our study. We seek methods to show specifically what our conclusions might depend on, and how to interpret uncertain results.</p>
+<p>A guiding framework for this chapter with respect to uncertainty is to define it, characterize it, and to conduct an uncertainty analysis, via qualitative or quantitative approaches. These methods range from qualitative identification of uncertainty and variability to quantitative methods like sensitivity and uncertainty analysis and use of ranges, as well as (later in the book) probabilistic and statistical methods.</p>
+<h2 id="sources-of-uncertainty-and-variability-relevant-to-lca">Sources of Uncertainty and Variability Relevant to LCA<a class="headerlink" href="#sources-of-uncertainty-and-variability-relevant-to-lca" title="Permanent link">&para;</a></h2>
+<p>Figure 7-2 shows a generic model representation and its three main components (not just for LCA). Data and inputs are used in methods, and the combination of data, inputs, and methods produce results (a.k.a., outputs). All three of these components can be uncertain or variable, and the forms of uncertainty can be similar across the three. Data and inputs have a dashed line coming into the model boundary as they typically come from sources outside the model.</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_4_image_8.jpg" /></p>
+<p>Figure 7-2: Generic Model Flow Diagram</p>
+<p><strong>Note</strong>: In the remainder of this chapter, ‘uncertainty’ will be used as shorthand pertaining to both uncertainty and variability (which, don’t forget is a type of uncertainty). Some issues specific to variability will be noted.</p>
+<p>Uncertainty and variability are always relevant in LCA studies, but uncertainty and variability are perhaps most important when building comparative models (especially those that will lead to comparative assertions). Heijungs and Huijbregts (2004), Williams, et al (2009) and Lloyd and Ries (2007) provide excellent descriptions of the various uncertainties relevant to LCA. These sources inspired the generalized types of uncertainty summarized below. Most of these types of uncertainty are inherent in any LCA study, whether using process-based or other methods. The next few sections describe the uncertainty types shown in Figure 7-3 in more detail, as organized by the three model components stated above.</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_5_image_4.jpg" /></p>
+<details>
+<summary>image content</summary>
+
+Uncertainty
+Source of Uncertainty        Potential Remedies
+Type
+Data        Errors or imperfections in sources for
+Additional collection of data, e.g., from
+model inputs
+multiple sources or measurements.
+Treatment of values as ranges instead of
+point estimates.
+Cutoff        Choices in modeled product system
+Expansion of boundaries to include
+boundaries
+additional effects, use of methods that
+include comprehensive boundaries to
+assess degree of cutoff errors. Also
+hybrid LCA methods (see Chapter 9).
+Aggregation     Similar higher- or lower-level process
+Disaggregation of data to lower levels,
+data being used as a proxy for desired
+hybrid LCA methods.
+process.
+Geospatial       Variations in the locations of
+Incorporating location-specific data for
+processes as related to (potentially
+key processes or known hot spots.
+uncertain) data
+Temporal       Technological progress not being fully
+Performing time series analysis and
+represented in (potentially old) data
+forecasting.
+Model or
+Due to structural or conceptual
+Comparison of results from multiple
+Method
+aspects of chosen methods.
+methods.
+</details>
+
+<p>Figure 7-3: Categorization of Sources of Uncertainty in LCA (Modified from Williams et al 2009)</p>
+<h2 id="data-or-input-uncertainty">Data or Input Uncertainty<a class="headerlink" href="#data-or-input-uncertainty" title="Permanent link">&para;</a></h2>
+<p>Our discussion begins with uncertainty related to the first model component, data and inputs. As discussed in previous chapters, and earlier in this chapter, LCA data sources can vary widely in quality and applicability for a particular study. Inputs (i.e., to models) can be based on data or may be known parameters or assumptions. There are several relevant general definitions regarding data uncertainty described below, all of which inherently consider that a particular underlying ‘value’ of a quantity used is uncertain. As such, data/input uncertainty is perhaps the easiest to comprehend.</p>
+<p><strong>Measurement uncertainty</strong> generally refers to the case where a ‘ground truth’ or perfect measurement is possible using a particular technology, and measurement using an alternative technology will lead to differing degrees of imperfect results. This is analogous to the graduated cylinder example in Chapter 2 – if it were possible to produce a cylinder with more gradual lines on it, we would expect to be able to produce measurements that were less uncertain. But measurement uncertainty may be more than just determining the appropriate number of significant figures to report. In LCA terms, this could refer to the previous description of LCA as an accounting method vs. measurement method, or the lack of a carbon metrometer, as discussed in Chapter 5. However, some LCA data is based on measured data, and these data sources are still uncertain due to the use of imperfect measurement technologies. Thus, reported flows of emissions or releases, or quantities of energy and resource use, should be considered as having various levels of uncertainty. Such levels may or may not be quantified.</p>
+<p><strong>Parameter uncertainty</strong> is when the parameters (i.e., inputs) used in a model are uncertain. Typically, all parameters in a model have some degree of uncertainty, except for physical constants. In LCA, the parameters can be the various data sources for LCI, but also unit conversions, assumptions about number of uses over the life cycle, etc. A few specific <strong>sources of parameter uncertainty</strong> are:</p>
+<p>Survey issues: Uncertainties in survey-based source data can result from sampling, reporting, and other issues. Data sources in government reports (which are used to populate process data modules and other LCA datasets) often come from surveys of individual firms or facilities. The parameter derived from the survey could be transport distance or mode for getting fuel to make electricity. Surveys are not sent to (and responses are not required of) all relevant firms or facilities in an industry – statistical sampling methods are used. These sampling methods may lead to unrepresentative sets of facilities asked. In addition, survey questions can be misinterpreted, and thus, data can be incorrectly provided. The result is that surveys report incorrect values, which if used, lead to irrelevant models. Minimizing survey errors depends upon the actions of survey designers, the firms surveyed and the data compilers in the government. Thus, LCA practitioners cannot reduce this uncertainty.</p>
+<p>Incomplete and missing data: As noted in Chapter 5, process data modules often have information for a limited number of flows. This means that there potentially exist flows that are not tracked. Public data sources, which may be the original source for LCI data, are limited by their accuracy and completeness of coverage. For example, US EPA’s Toxic Release Inventory is not collected for some industrial sectors or for plants below a specified size or threshold level of releases. As a result, estimates of toxic emissions from processes (the parameter of interest) tend to be underestimated. The largest problem with missing data comes from data that are not collected. Correcting data sources for incomplete or missing data could require a level of effort that can’t be afforded or justified for a given LCA study.</p>
+<p>Quantity conversions: As discussed in Chapter 2, physical unit-based flow data often arise from conversions, such as transforming fuel expenditure data via assumed unit prices. Even unit price and expense data taken from the same year could vary daily. In addition, price assumptions for aggregated products could vary at a sub-product level. As an example, the input flow of ‘gasoline use per kg’ for a plastic process could be uncertain based on using an annual average industrial fuel price (or even average petrochemical production) from a DOE report.</p>
+<p><strong>Geospatial uncertainty</strong> refers to variations in natural or technical processes in different places around the world. This could refer to ways in which a particular process is done in different countries or regions (compared to others), different degrees of biogenic effects, etc. As such, there could be geospatial differences in impacts from releasing a particular pollutant to the environment (e.g., higher damages from emitting particulates in urban vs. rural areas).</p>
+<p><strong>Temporal uncertainty</strong> refers to changes in processes or assumptions over time. For example, consider modeling a current product using data from the year 2000. One would expect some change in the efficiency of the process over such a long period. Finding data that matches the current year may be difficult unless a substantial amount of primary data is obtained.</p>
+<p>Old data: Databases can have data that is generally quite old. This could be problematic because there may be technological change in sectors or processes, as new production techniques are introduced, and these changes would not be represented in old data;</p>
+<p>replacing human labor with machines is a typical example. There may be changes in the demand for certain inputs, resulting in capacity constraints and changes in the production mix. Newer products may be invented and introduced. Relative price changes may occur which lead manufacturers to change their production process.</p>
+<p>In considering how temporal factors could affect data and models, consider the age of data in the US LCI database, started in the mid-2000s. As a general example, Figure 7-4 shows a graph of the distribution of the basis years as of 2013, but it is no longer simple to extract such information. In short, there is a substantial amount of relatively old data, and a substantial amount of data where the basis year was not recorded (value given as ‘9999’). Half of the 200 data modules updated in 2010 were from an update to the freight transportation datasets. The presence of all of this ‘old data’ suggests that process data is not always going to be new, regardless of the year in which you download the data. All these factors could be important when considering the suitability of data from a particular database, and the user should be aware of the underlying years for which the unit process data was created.</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_8_image_2.jpg" /></p>
+<p>Figure 7-4: Frequency Distribution of Data Basis Years in US LCI Database (as of August 15, 2013)</p>
+<p>Forecasting: LCA analysts compound the problems of change over time by extrapolating into the future. LCA users are often interested in impacts in the future, after the introduction of new designs and products. Models based on older data may or may not be useful in support of these forecasted effects. Undoubtedly, such models introduce uncertainty.</p>
+<h2 id="model-or-method-uncertainty">Model or Method Uncertainty<a class="headerlink" href="#model-or-method-uncertainty" title="Permanent link">&para;</a></h2>
+<p>Beyond issues associated with uncertainty in data and inputs, the choice and type of methods, as well as the underlying activities, lead to uncertainty. Compared to data uncertainty, which generally relates to different quantitative values, uncertainty about model or method is harder to think about.</p>
+<p>Fundamental to this discussion about models is the premise that “all models are wrong; the practical question is how wrong do they have to be to not be useful” (Box &amp; Draper, 1987).</p>
+<p><strong>Process-based model uncertainties</strong>: While process-based models are often viewed as preferable given their connection to specific technological descriptions and data, process models still have uncertainties. Process models are only as good as the process data available therein, both in terms of the resolution (number of processes in the model) as well as the number of input and output flows available. Process-based models are also typically linear.</p>
+<p><strong>Software tool uncertainty</strong>: While most major LCA software tools use advanced methods and thus largely depend on matrix multiplication of the same underlying data (as we will see in coming chapters), different tools using the same LCI data may generate different results. This is because there may be internal differences in how parameters, assumptions, etc., are used. Software tools may also have graphical user interfaces that blur the differences between data available, leading to differences in what we model.</p>
+<p><strong>Database uncertainty</strong>: The way in which LCI databases collect, record, interpret, or present data may be different. A default scope assumption in one database may be very different than another (e.g., one might include transportation of a product while another may not). While the underlying issue may be related to the models, when implemented, this difference may lead to parameter uncertainty!</p>
+<p><strong>Allocation uncertainty</strong>: As noted in Chapter 6, a study may choose a particular allocation method (either simply assuming a single method, or as the result of exploring various allocation methods and choosing the one with the most benign impact on the results). As noted in Chapter 6, an appropriate way of dealing with allocation uncertainty is performing a sensitivity analysis.</p>
+<p>This subsection should make clear that methods and tools, not just data and inputs, can contribute significant uncertainty to LCA results. Generally, the best means to compensate for method uncertainty is to use multiple methods and compare results.</p>
+<h2 id="uncertainties-in-results">Uncertainties in Results<a class="headerlink" href="#uncertainties-in-results" title="Permanent link">&para;</a></h2>
+<p>There is no unique type of result uncertainty. Results are uncertain because of the accumulated effect of uncertain data, inputs, assumptions, and methods. However, uncertainties in results are the most visible and tangible expressions of uncertainty to both the practitioner and to the audience – thus, it is this uncertainty that is the most visible. LCA study results are typically the most featured component of a study, with prominent graphics and references in the LCA summary. Much of the focus on managing uncertainty in LCA in this chapter is centered around interpreting and displaying the effects of uncertainty on study results.</p>
+<p>Most LCA studies will be completed in part by computers. However, computers know nothing inherently about uncertainty and will display results to as many significant figures as allowed, which will give a false sense of accuracy or precision. This is risky when the results are provided to users who are generally ignorant of uncertainty, often leading to a false impression of greater certainty than is appropriate, and summary tables or graphics that support this ignorance.</p>
+<p>Uncertainty in results may not be obvious from its underlying components; it can be greater or smaller than the sum of its parts. As a result, we need methods to characterize such uncertainty. The final column of Figure 7-3 suggests typical remedies from Williams et al (2009) to deal with the various types of uncertainties in LCA.</p>
+<p>The following section further describes various qualitative and quantitative approaches to addressing uncertainty across the various uncertainty types described previously. A guiding framework for this chapter with respect to uncertainty, and which forms a good basis for any analyst, is to define uncertainty, characterize uncertainty, and to conduct uncertainty analysis.</p>
+<h2 id="methods-to-address-uncertainty-and-variability">Methods to Address Uncertainty and Variability<a class="headerlink" href="#methods-to-address-uncertainty-and-variability" title="Permanent link">&para;</a></h2>
+<p>As discussed throughout this chapter, our primary reason for caring about uncertainty is that we need to be aware of how uncertainties affect our results, and more specifically, whether they affect the conclusions arising out of our interpretation of the results. Two popular goals for LCA studies are 1) to identify the ‘hot spots’ of a single product system in support of improvements, and 2) to compare alternate technologies, processes, or approaches. These two prominent types of studies are also critically connected to considerations of uncertainty and are the focus of the discussions below. We want to ensure our interpretation of hot spots is focused on the appropriate components, or that we can confidently assess which of multiple systems we expect to have the lowest impact. If uncertainty is substantial, a particular process could be wrongly tagged as a hot spot (or not tagged when it should be). Likewise, in comparative studies, we care about our model’s robustness; that is, we seek the ability to conclude whether A is better than B (given the uncertainty).</p>
+<p>Figure 7-5 summarizes alternative approaches, ranging from qualitative to quantitative, that are used in studies and are described in more detail below. These approaches may be the specific remedies needed to address the uncertainties mentioned in Figure 7-3.</p>
+<table><tbody><tr><td>Type</td><td>Uncertainty Assessment Approach</td><td>Brief Description</td></tr><tr><td>Qualitative</td><td>Discussion of sources</td><td>Textual summary (without quantitifaction) of uncertainties</td></tr><tr><td rowspan="2">Semi-quantitative</td><td>Significance heuristics</td><td>Use of pre-set thresholds in comparing alternatives</td></tr><tr><td>Pedigree matrix</td><td>Subjective assessment of data quality to generate parametric uncertainty factors</td></tr><tr><td rowspan="2">Quantitative</td><td>Sensitivity analysis</td><td>Use of different values of parameters to see effect on results</td></tr><tr><td>Uncertainty propagation via ranges</td><td>Tracking and use of various data and inputs to see ranges of results possible</td></tr></tbody></table>
+
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_11_image_3.jpg" /></p>
+<details>
+<summary>image content</summary>
+
+Quantitative
+Uncertainty
+Use of probability distributions to generate probabilistic
+propagation via
+results (not just ranges)
+distributions
+</details>
+
+<p>Figure 7-5: Summary of Qualitative and Quantitative Approaches to Managing Uncertainty</p>
+<h2 id="qualitative-and-semi-quantitative-methods">Qualitative and Semi-Quantitative Methods<a class="headerlink" href="#qualitative-and-semi-quantitative-methods" title="Permanent link">&para;</a></h2>
+<p>As defined in Chapter 2, qualitative methods are those that qualify, rather than quantify, results. Qualitative methods, in general, do not use numerical values as part of the uncertainty analysis but instead focus on discussion and textual representations of uncertainty. Semi-quantitative methods use partially quantitative methods – in the case of uncertainty assessment, they may use indirect or proxy methods rather than direct measurement of uncertainty. These methods might not incorporate uncertainty into the model results.</p>
+<h2 id="qualitative-discussion-of-sources-of-uncertainty-relevant-to-a-study">Qualitative: Discussion of Sources of Uncertainty Relevant to a Study<a class="headerlink" href="#qualitative-discussion-of-sources-of-uncertainty-relevant-to-a-study" title="Permanent link">&para;</a></h2>
+<p>As mentioned in Chapter 5, an LCA study should discuss data quality issues, including aspects of uncertainty and variability of data. An initial example of a qualitative assessment of uncertainty in an LCA study would be to describe in words the expected effect of the various kinds of uncertainty. This could include separate discussions pertaining to the various data quality categories.</p>
+<p>Interpretation: A hypothetical qualitative assessment that could be provided in a study is shown in Figure 7-6, which builds on the concept of data quality indicators from Chapter 5.</p>
+<table><tbody><tr><td rowspan="2">Data Quality Indicator Category</td><td rowspan="2">Uncertainty Assessment</td></tr><tr></tr><tr><td>Reliability</td><td>All data for key processes are based on measurements (primary data), so uncertainty is deemed to be relatively low for this category.</td></tr><tr><td>Completeness</td><td>Various processes include only effects of direct production, leading to some cutoff uncertainty.</td></tr><tr><td>Temporal</td><td>All data is from the ecoinvent database, which generally has recent data, leading to relatively low uncertainty.</td></tr><tr><td>Geographical</td><td>All data sources were available from the same country of relevance to the study (USA), so uncertainty is deemed to be low for this category.</td></tr><tr><td>Further</td><td>All processes relevant to this study are traditional and long-studied</td></tr><tr><td>technological</td><td>processes, thus, there is little uncertainty with respect to representativeness</td></tr><tr><td>correlation</td><td>of data.</td></tr></tbody></table>
+
+<p>Figure 7-6: Example Qualitative Assessment of Uncertainty via Data Quality Categories</p>
+<p>While a mere description cannot give specific quantitative support to uncertainty assessment, it is useful in ensuring that the reader is aware that the study was done with knowledge of the stated uncertainties, as opposed to being ignorant of them. Such text, as described in Chapter 5, would be the minimum expected in an LCA study. You may be wondering whether it is possible to form a quantitative measure of uncertainty from the various data quality categories and how uncertain they are – such a method is described in Chapter 11.</p>
+<h2 id="semi-quantitative-significance-heuristics">Semi-Quantitative: Significance Heuristics<a class="headerlink" href="#semi-quantitative-significance-heuristics" title="Permanent link">&para;</a></h2>
+<p>Now that we have come this far in our discussions about uncertainty in LCA, hopefully you now realize that a simple deterministic ‘A is less than B test’ can be short-sighted in terms of a comparison criterion. Many LCA consulting firms who perform LCA work under contract for sponsors have adopted semi-quantitative approaches to support comparisons of results. A <strong>heuristic</strong> is a simplistic problem-solving approach that is deemed sufficient, often referred to as a ‘rule of thumb’. <strong>Significance heuristics</strong> are pre-defined thresholds of uncertainty such that comparative results are presumed equal unless surpassing the threshold. In other words, in lieu of a study being able to fully assess the effect of uncertainty, its authors note that they will require results to be different by a preset level before concluding that one is better. Note that ‘pre-defined’ is important, in that the thresholds need to be set before data is collected so authors cannot manipulate conclusions (i.e., later change the threshold to be a lower value).</p>
+<p>In advance of conducting the study, authors create internally consistent definitions of ‘significance’ in the context of comparing alternatives. These rules of thumb are rooted in the types of significance testing performed in statistical analyses (e.g., confidence intervals) but which are generally not usable given the small number of data points used in such studies. Thresholds adopted in practice, such as for energy and carbon emissions, are at least 20%, with even higher percentages for other LCI categories. This means that LCI values to be compared for Alternatives A and B would need to be at least 20% different to consider the difference as meaningful or significant. Importantly, comparative results less than the 20% threshold would be considered inconclusive, as the alternatives would be deemed equivalent. Comparative differences surpassing 20% support a conclusion of one alternative being less than another. Note that there is not a solid science behind the choice of a threshold of 20%, versus 15% or 30%. This choice is subjective, and it will be revisited in a later section. Setting such a threshold is a useful practice and is in line with the goals we have in this chapter of making sure that we are sufficiently aware of the uncertainties in our work when preparing our results.</p>
+<p>As stated in Chapter 2, management of significant digits is a related issue. While good practice involves reporting only a small number of digits – generally 2 or 3 at most, even if we are skeptical that the data quality can support them – using too few digits will simultaneously constrain the identification of differences for comparisons. Consider, for example, LCI results for a specific inventory flow are found to be 0.6 units and 1.4 units. The underlying difference is about 50%. However, if the results are rounded to only one digit, each would be rounded to 1 unit, meaning that the results are equivalent. In such cases it may be more useful to present 2 significant digits to maintain the underlying data but still be careful in assessing the difference qualitatively, such as by noting that the results are still quite similar.</p>
+<p>An additional aspect of significance heuristics involves systems where flows can be net positive or negative (for example, those associated with biogenic carbon emissions containing carbon sinks that reduce carbon). In these cases, significance heuristics may be explicitly stated to conclude comparative differences in sign as significant. Thus, if alternative A has a positive flow of GHGs, and B has a negative flow of GHGs, the negative flow would be concluded as being significantly lower. Once again, though, the relative difference should still be assessed via a comparative difference – would you really want to conclude that a system with -0.001 kg CO<sub>2</sub> is lower than a system with +0.001 kg CO<sub>2</sub>? The general 20% difference threshold may still be useful in such cases!</p>
+<p>Interpretation: In visually implementing a 20% significance heuristic, Figure 7-7 shows a hypothetical summary of results for three products, and a horizontal 20% reduction line from alternative B. Here, A is below the 20% threshold and can be concluded to be lower than B. However, alternative C does not meet the threshold, so the comparison with B is inconclusive. Given that significance heuristics are subjectively set based on perceptions of uncertainty or lack of data quality, an inconclusive result translates to: “the uncertainty or variability in the underlying model or data is too great so as to prevent a clear conclusion regarding which is better.”</p>
+<p>The use of such heuristics is only needed when other quantitative assessment methods of uncertainty are not possible, i.e., quantitative approaches (as described below) are preferable.</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_14_image_2.jpg" /></p>
+<p>Figure 7-7: Graphical Illustration of 20% Difference as Significance Heuristic</p>
+<p>Generally, the qualitative and semi-quantitative methods are not sufficiently robust for the quantitative support we need or want when using LCA to assess big decisions, or decisions that matter. While the approaches above can help convey considerations of uncertainty, fully quantitative methods are needed to fully represent the uncertainty in studies.</p>
+<h2 id="communicating-results-through-effective-visualizations">Communicating Results through Effective Visualizations<a class="headerlink" href="#communicating-results-through-effective-visualizations" title="Permanent link">&para;</a></h2>
+<p>Since what is done in the Interpretation phase is up to the practitioner, it is critical to translate the quantitative results into a meaningful and effective solution for the user. While thinking about the best ways of showing results, it is important to carefully consider the types of visual aids produced that support LCA results. Fortunately, there is an # excellent guidance document (Konnovitch and Guglielmi 2023) that has been created that discusses general goals of communicating information, as well as effective ways to visualize LCA results for different types of results as well as the many types of graphs or charts that might be available in Excel or other software.</p>
+<p>The presentation of results helps to bridge the gap between the practitioner and the decision-maker (or user) of the results. If not done properly, there is a risk of misunderstanding of the results which can hinder the credibility of the study as a whole.</p>
+<h2 id="quantitative-methods-to-address-uncertainty-and-variability">Quantitative Methods to Address Uncertainty and Variability<a class="headerlink" href="#quantitative-methods-to-address-uncertainty-and-variability" title="Permanent link">&para;</a></h2>
+<p>In each of the approaches discussed in this section, attention is given to developing visual aids that serve to express the quantified uncertainty, so that the audience is better able to quickly appreciate it. As before, the rationale for applying quantitative methods is to answer the qualitative goal of determining how robust the results are and determining whether conclusions or interpretation change when uncertainty is considered.</p>
+<h2 id="ranges">Ranges<a class="headerlink" href="#ranges" title="Permanent link">&para;</a></h2>
+<p>Figure 7-8 shows the general flow for a model with ranges, which is otherwise like Figure 7-2 except that the inputs and results are expressed with ranges, here shown with a box-whisker plot like representation.</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_15_image_4.jpg" /></p>
+<p>Figure 7-8: General Flow for Model with Parameter Ranges</p>
+<p>When introduced in Chapter 2, ranges were suggested as a simple way of representing multiple estimates or sources instead of reporting only a single value. Ranges can also be used in the LCA context to express values from different sources or data modules. In cases where multiple data points or value exist, ranges can be useful. They can pertain to inputs or outputs of LCA models.</p>
+<p>Note that results of using alternative data sources are often presented as different rows or columns of results in a table. However, a graphical solution involves use of uncertainty bars (or, in the terminology of software like Microsoft Excel, ‘error bars’). We note that the term error bars is problematic because it suggests the range of values are due to errors, as opposed to due to variability or uncertainty, as we need in our work, since we rarely have a good sense of the actual underlying error in measurement, etc., of our data.</p>
+<p>Interpretation: With ranges, an analyst should not be comfortable making a conclusion about the LCI values of A and B if any part of the error bars overlap. A comparison of two alternatives A and B may look generally like Figure 7-9. In this example, the top-end range of A seems to overlap the low-end range of B, thus the analyst should specify this outcome and avoid making a firm conclusion pertaining to the comparison.</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_16_image_2.jpg" /></p>
+<p>Figure 7-9: Comparison of LCI Results with Ranges</p>
+<h2 id="process-flow-diagram-based-example-with-ranges">Process Flow Diagram-based Example with Ranges<a class="headerlink" href="#process-flow-diagram-based-example-with-ranges" title="Permanent link">&para;</a></h2>
+<p>The discussion above presumed multiple independently available inventories for the same processes, so that you could build a more robust quantitative model of the LCI results. The use of multiple sources could quantitatively represent the effects of different assumptions and boundaries, helping to show when they matter.</p>
+<p>We often are making generic assertions of ‘coal-fired electricity’ that don’t specify the specific fuel, transportation mode, or generation technology. In this section, we return to Chapter 5’s main process flow diagram example for coal-fired electricity (repeated Figure 5-6 below).</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_16_image_7.jpg" /></p>
+<p>Figure 5-6 (repeated): Product System Diagram for Coal-Fired Electricity LCI Example</p>
+<p>However, we now consider that our study was interested in a more generic consideration of the generation of coal-fired electricity. That means that our focus isn’t exclusively on bituminous coal-fired electricity and includes other types of coal as well. While there are many possibilities, the US LCI database has information on only three types of coal to be used in power plants: Electricity, anthracite coal, at power plant<sup>18</sup>, Electricity, lignite coal, at power plant, and, of course, Electricity, bituminous coal, at power plant. If we want to consider all three types of coalfired generation in our study, then we will want to generate inventories for all three and to somehow represent the results. A great way to do this is to use ranges.</p>
+<p>As a refresher of the model in Chapter 5, the study boundary included process data from mining the coal, transporting it, and burning it at a coal-fired power plant. However to keep the initial example simple, only carbon dioxide flows were assessed. Figure 7-10 shows an initial high-level comparison of the three coal-fired electricity generation processes from the US LCI database, similar to the scope of Figure 5-6.<sup>19</sup> The summary includes several commonly tracked elementary flows for electric power production as well as the main physical inputs needed for the associated upstream mining and transport processes, but show only the effects from the generation processes.</p>
+<p>Before proceeding, we stipulate that this example is imperfect. While the US LCI database provides data on these three types of coal for producing electricity, anthracite coal is not typically a primary fuel source for such an application. If anything, anthracite might be used to spike the energy content in an existing bituminous or lignite plant, but it would not typically be used as the main fuel due to high cost. Nonetheless, to demonstrate ways in which ranges can be generated from LCI data, we believe the comparison is useful.</p>
+<p><small><span class="docvortex-page-footnote" data-block-type="page_footnote" style="color:#6b7280">18 As said in Chapter 5, this process is no longer available in US LCI database but is archived here to demonstrate the value of ranges.</span></small></p>
+<p><small><span class="docvortex-page-footnote" data-block-type="page_footnote" style="color:#6b7280">19 In the original bituminous coal-fired electricity example in Chapter 5, only transport of coal by train was included since it was the largest in ton-km. In this updated analysis, all transport modes used to get coal to the power plant in each process are included.</span></small></p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_18_image_2.jpg" /></p>
+<details>
+<summary>image content</summary>
+
+Flow (unit / kWh electricity
+Anthracite
+Bituminous
+Lignite
+generated)
+coal
+coal
+coal
+Outputs
+Carbon dioxide (kg / kWh)        1.011        0.994        1.088
+Methane (kg / kWh)        7.12 E-06     8.31 E-06     1.56 E-05
+Nitrogen oxides (kg / kWh)        1.6 E-03      2.7 E-03      3.47 E-03
+Nitrous oxide (kg / kWh)        6.34 E-06     2.42 E-05     2.50 E-05
+Sulfur dioxide (kg / kWh)        1.2 E-02      6.8 E-03      5.63 E-03
+Sulfur oxides (kg / kWh)        2.09 E-02      N/A      4.32 E-03
+Inputs
+Coal (kg / kWh)        0.356        0.442        0.782
+Barge transport (ton-km / kWh)      N/A      5.59 E-02      N/A
+Rail transport (ton-km / kWh)        N/A       0.461       8.06 E-04
+Truck transport (ton-km / kWh)      9.17E-02      2.99 E-03     8.61 E-03
+</details>
+
+<p>Figure 7-10: Excerpted Inputs and Outputs (air) for Electricity Generation (Source: US LCI)</p>
+<p>This initial summary already previews some of the relevant uncertainties associated with a more generic view of coal-fired electricity generation in the US. While the CO<sub>2</sub> emissions per kWh for generating electricity are relatively certain, varying only a few percentage points from 0.994 to 1.09 kg/kWh, the methane emissions factors, coal heat rate, and use of transportation services vary more widely – up to an order of magnitude!</p>
+<p>And don’t forget, the three US LCI unit processes for coal-fired generation are based on a series of rigid assumptions, and the LCI of power generation would of course vary at the plant level – we just do not have sufficient information yet to represent that variability. For example, the unit process for anthracite coal generation assumes that all transport from mine to power plant is done via truck, with no use of rail or barge modes, which generally have lower emissions intensities than truck transportation. The other coal generation processes also assume static mixes of transportation modes. Finally, don’t forget that ‘N/A’ values in the table simply represent that no information was provided in the inventory, and that they do not necessarily report zero emissions of a species for the process. The ‘N/A’ values could just be the result of data gaps, and likely are in this example.</p>
+<p>Likewise, Figure 7-11 shows the analogous flows for the three coal mining processes in US LCI that connect with the electricity generation processes.20 Again, these are only the effects from the mines and not from any upstream processes. As a range, we could summarize the methane emissions from mining as 1 to 4 E-3 kg per kg of coal mined. Notable is that the US LCI database has no information regarding several of the flows identified above at any of the three types of mines, including CO<sub>2</sub> emissions, despite a robust fuel mix for operating equipment needed to extract and move coal in the mine and on site. This is clearly a data gap that in a real-world study should be overcome by using other data sources. There are other data sources for coal mining available on the Commons website (e.g., from NETL), but they are not added to this example model to remain consistent for the single US LCI data source.</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_19_image_3.jpg" /></p>
+<details>
+<summary>image content</summary>
+
+Flow (kg / kg of coal mined)    Anthracite
+Bituminous
+Lignite coal
+coal
+coal
+Carbon dioxide        N/A      N/A      N/A
+Methane        1.59 E-03     3.99 E-03     1.13 E-03
+Nitrogen oxides        N/A      N/A      N/A
+Nitrous oxide        N/A      N/A      N/A
+Sulfur dioxide        N/A      N/A      N/A
+Sulfur oxides        N/A      N/A      N/A
+</details>
+
+<p>Figure 7-11: Outputs of Coal Mining Data Modules in US LCI (abridged)</p>
+<p>Finally, Figure 7-12 summarizes the inventory flows for the barge, truck and train transport processes,21 again with no upstream processes included. Note several processes were added for completeness even though not explicitly stated as inputs in the electricity generation unit processes of US LCI.</p>
+<p><small><span class="docvortex-page-footnote" data-block-type="page_footnote" style="color:#6b7280">20 The processes are: Anthracite coal, at mine, Bituminous coal, at mine, and Lignite coal, at surface mine. Note also that the methane flow for anthracite coal is generically listed as ‘methane’ and not ‘methane, fossil’ but is assumed to be fossil in this table.</span></small></p>
+<p><small><span class="docvortex-page-footnote" data-block-type="page_footnote" style="color:#6b7280">21 The processes are: Transport, barge, average fuel mix, Transport, barge, diesel powered, Transport, barge, residual fuel oil powered, Transport, combination truck, diesel powered, and Transport, train, diesel powered. Note average combination truck transport process assumes 100% diesel fueled, so the average truck process is unnecessary. The average barge mix process assumes a weighted average of 22% diesel and 78% residual-fueled barge transport as calculated in the table.</span></small></p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_20_image_2.jpg" /></p>
+<details>
+<summary>image content</summary>
+
+Flow (kg / ton-km)      Barge
+Barge
+Barge
+Train
+Comb.
+(diesel)
+(residual)
+(average)
+(diesel)
+Truck
+(diesel))
+Carbon dioxide        1.14 E-02     1.34 E-02      1.3 E-02      1.46 E-02     6.95 E-02
+Methane        1.12 E-07      1.2 E-07      1.18 E-07     1.28 E-06     8.29 E-07
+Nitrogen oxides        9.93 E-05     1.07 E-04     1.05 E-04     7.79 E-05     1.49 E-04
+Nitrous oxide        2.93 E-07     3.17 E-07     3.12 E-07     3.98 E-07     8.74 E-06
+Sulfur dioxide        N/A      N/A      N/A      N/A      N/A
+Sulfur oxides        7.97 E-08     4.24 E-05     3.31 E-05     1.01 E-07      N/A
+</details>
+
+<p>Figure 7-12: Outputs of Transportation Data Modules in US LCI (abridged)</p>
+<p>Here, again, it is clear there is some significant variability across the transport processes, although there are inventory values for all six flows we have been tracking. All flows but carbon dioxide have an order of magnitude difference in the intensity factors per ton-km.</p>
+<p>Like our model in Chapter 5, we need to scale the results by the functional unit so that we produce results across all three types of coal on a ‘per kWh’ basis. These scaling factors come from the ‘Inputs’ section of Figure 7-10, and are summarized in the top section of Figure 7-13. For example, the process input for coal mining for anthracite coal is 0.356 kg/kWh, from the anthracite column in Figure 7-10. The bottom half of Figure 7-13 summarizes the six emissions outputs we have been tracking and shows specific detail on how the CO<sub>2</sub> emissions would be calculated from data shown in the previous figures (the results for the other outputs could be found similarly). Note that our suggestions of significant figures are slightly abused here to ensure you can replicate the results shown.</p>
+<p>We again see that there is a relatively small range of results across the three electricity generation types for carbon dioxide (only about 9% from highest to lowest), but orders of magnitude differences for the non-CO<sub>2</sub> flows. This demonstrates the substantial variations when more generally considering the effects of coal-fired electricity across different potential sources of coal to be used.</p>
+<p><strong>Anthracite</strong></p>
+<p><strong>Bituminous</strong></p>
+<p><strong>Lignite</strong></p>
+<table><tbody><tr><td colspan="4">Process Input Summary (and relevant unit comparison to kWh)</td></tr><tr><td>Coal-fired electricity generation (kWh)</td><td>1 kWh / kWh</td><td>1 kWh / kWh</td><td>1 kWh / kWh</td></tr><tr><td>Coal mining (kg / kWh)</td><td>0.356</td><td>0.442</td><td>0.782</td></tr><tr><td>Barge transport (ton-km / kWh)</td><td>N/A</td><td>5.59 E-02</td><td>N/A</td></tr><tr><td>Train transport (ton-km / kWh)</td><td>N/A</td><td>0.461</td><td>8.06 E-04</td></tr><tr><td>Truck transport (ton-km / kWh)</td><td>9.17E-02</td><td>2.99 E-03</td><td>8.6 E-03</td></tr></tbody></table>
+
+<p><strong>Calculated Outputs (kg per kWh), with details shown for carbon dioxide</strong></p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_21_image_7.jpg" /></p>
+<details>
+<summary>image content</summary>
+
+Carbon dioxide        1.011 + (0.356 * 0) +
+0.994 + (0.442 * 0) +
+1.088 + (0.782 * 0) +
+0 + (9.17 E-02 * 6.95
+(5.59 E-02 * 1.3 E-
+0 + (8.06 E-04 * 1.46
+E-02)
+02) +
+E-02) +
+(0.461 * 1.46 E-02)
+(8.6 E-03 * 6.95 E-
+= 1.017
++ (2.99 E-03 * 6.95
+02)
+E-02)
+= 1.089
+= 1.002
+Methane        5.73 E-04        1.77 E-03        8.99 E-04
+Nitrogen oxides        1.61 E-03        2.74 E-03        3.47 E-03
+Nitrous oxide        7.14 E-06        2.44 E-05        2.51 E-05
+Sulfur dioxide        0.012        6.80 E-03        5.63 E-03
+Sulfur oxides        2.09 E-02        1.90 E-06        4.32 E-03
+</details>
+
+<p>Figure 7-13: Variation in Outputs of Coal-Fired Electricity in US LCI (abridged)</p>
+<p><strong>E-resource</strong>: The file ‘Chapter 7 Electricity Example with US LCI Data’ in the Chapter 7 folder shows the underlying math and cell formulas needed to create the results shown in Figure 7-13, using each of the unit process summary tables shown above.</p>
+<p>In the analysis so far, we have focused only on six specific airborne emissions. However, we can leverage the spreadsheet models developed in Chapter 5 to show the variations in flows for all the nearly 3,500 inventory flows in the US LCI model.</p>
+<p><strong>E-resource</strong>: The file ‘Complex Models from US LCI with Uncertainty’ in the Chapter 7 folder demonstrates how to adapt the cell formulas and worksheets introduced in the ‘Simple and Complex’ spreadsheets of Chapter 5 for the coal-fired electricity via three processes example discussed above. It adds a chart comparing the total inventories of each flow via error bars. This file can be modified as a template for other comparisons.</p>
+<p>Figure 7-14 is an example of the uncertainty chart provided by this new spreadsheet model. It summarizes ranges of results for all non-zero flows in the US LCI database for the three types of coal-fired electricity generation. Note that the graph is on a log-scale (meaning each unit on the y-axis is a difference of an order of magnitude, not a single unit) and only shows results for the first 700 of the 3,500 flows in the model. The E-resource spreadsheet shows results for all 3,500 flows, but there are few results from our selected example beyond the first 700 flows..</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_22_image_4.jpg" /></p>
+<details>
+<summary>image content</summary>
+
+Carbon dioxide
+Sulfur dioxide
+Sulfur oxides
+Methane
+Nitrous oxide
+</details>
+
+<p>Figure 7-14: Graphical Summary of Variation in Flows per kWh in the Three Coal-Fired Electricity Models from US LCI</p>
+<p>Interpretation: The relatively large error bars visible on this graph highlight flows where the three models differ in estimated results by one or more orders of magnitude. In the graph, the xaxis represents the ‘flow numbers’ that are ordered alphabetically in the model by compartment (adding text labels of each flow name makes the graph unreadable). The range results for several of the flows tracked through this chapter are annotated on the graph, with each label above and to the left of the graphed range. The result for emissions of CO<sub>2</sub> to air, US LCI flow #193, is consistent with our earlier discussion of its negligible variation in results (the error bars are effectively invisible on a log-scale graph), while the other four flows noted have very large variability. In the E-resource spreadsheet, a user can hover over the graphed blue points and error bars to identify each flow shown.</p>
+<p>Hopefully, these results strongly reinforce the motivations in this chapter about appreciating the effects of uncertainty and variability when making conclusions from LCA data and models.</p>
+<h2 id="sensitivity-analysis">Sensitivity Analysis<a class="headerlink" href="#sensitivity-analysis" title="Permanent link">&para;</a></h2>
+<p>As stated in Chapter 2, sensitivity analysis is a means of assessing the effect on model outputs (results) from a specified change in a single input variable. Chapter 4 noted that the LCA Standard explicitly calls for sensitivity analysis. It is thus a key concept for uncertainty assessment in LCA. Sensitivity analysis is a quantitative way of determining to what extent results change when an input is varied. It is done partially, i.e., by changing one input or assumption at a time while holding all others constant. This allows a specific description of how much variation in results would be expected from changing just that one input.<sup>22</sup> Sensitivity analysis is often done in software models, such as spreadsheets or MATLAB environments, given the availability of free or commercial code that streamlines the sensitivity analysis procedure. LCA models may or may not be implemented in software; thus, the workflow for completing a sensitivity analysis in this context may be unclear. Beyond just input data, a sensitivity analysis can also be done for different assumptions, such as a parameter or rate used in the study. These assumptions could also relate to choices among alternative allocation or system expansion schemes, assumptions about the use or availability of renewable electricity in a process, etc.</p>
+<p>Note that most sensitivity analysis software tools have default sensitivity ranges, e.g., to consider + or - 50% changes in inputs. While defaults are convenient, ranges for sensitivity analyses should always be justified. For example, for a percentage-based model input, the full range is 0 to 100%, but parts of this range may be infeasible and thus not relevant.</p>
+<p>Beyond LCA models, sensitivity analyses are generally used (and automated by software) to automatically check the sensitivity of model outputs on all modeled input variables. Software such as DecisionTools Suite has Microsoft Excel plug-ins to automate sensitivity analyses in spreadsheet-based models. Unfortunately, the software tools for LCA do not make it easy to practice uncertainty assessment for students. The course license version of SimaPro does not include uncertainty analysis features, although a research version of the program does. openLCA, however, includes uncertainty assessment tools in all versions.</p>
+<p><small><span class="docvortex-page-footnote" data-block-type="page_footnote" style="color:#6b7280">22 Other methods, such as multi-way sensitivity analysis and simulation, can show the effects of changing more than one variable at a time.</span></small></p>
+<h2 id="case-study-effects-of-shipping-distance-assumptions">Case Study: Effects of Shipping Distance Assumptions<a class="headerlink" href="#case-study-effects-of-shipping-distance-assumptions" title="Permanent link">&para;</a></h2>
+<p>As an illustration of a sensitivity analysis that builds on the examples above, we consider the importance and effects of shipping the coal from mine to power plant. Before doing so, it is useful to consider the initial assumption of shipping distances inherent in the US LCI inventories. For example, the anthracite coal-fired electricity process notes 0.092 ton-km of truck transport of coal per kWh of electricity. Considering that it also notes 0.356 kg (3.56 E-4 tons) of coal is needed per kWh, then that means the average shipping distance by truck of that coal is 0.092 ton-km / 3.56 E-4 tons, or about 250 km (about 150 miles). Likewise, the bituminous coal power plant is shipping its coal 125 km (5.59 E-02/4.42 E-4) by barge, and 7 km (2.99 E-03/4.42 E-4) by truck, and 1,050 km (0.461 /4.42 E-4) by train. Lignite is shipping its coal, on average, only 10 km (8.6 E-03/7.82 E-4) by truck, and 1 km (8.06 E-04/7.82 E-4) by train.</p>
+<p>The shipping distance results for lignite may seem suspicious, as it implies that the lignite power plants are all sited extremely close to the lignite mines, and further that the most inefficient mode (truck) would be used to deliver the coal. However, lignite plants, unlike other types of coal, are often sited very close to known deposits, called minemouth plants, so the relatively small distances are in line with reality (see lignite.com for maps and data on lignite mines and power plants). Real-world examples can be found where lignite power plants are further from the mines, such as the Beulah Mine and the R.M. Heskitt generating station in North Dakota, where lignite is shipped about 70 miles (110 km) by train.</p>
+<p>A sensitivity analysis can consider the effects on the lignite-fired electricity LCI results by varying the initial assumption of 10 km truck / 1 km train shipment. Four scenarios are created: (1) a minemouth power plant which is assumed to be located next to the mine and thus has no transportation inputs, (2) the base average case that uses the built-in assumptions of the US LCI data, (3) a nearby plant that ships lignite 110 km by train, and (4) a remote plant that ships lignite 1,000 km by train. Figure 7-15 summarizes the values, analogous to Figure 7-13, mostly with updated intensity factors for the transportation modes. Note that the train intensity for the nearby case is found by scaling the 0.782 kg of coal needed per kWh (7.82 E-4 tons) up by the 110 km distance, i.e., 7.82E-4*110 = 0.086 ton-km / kWh. Similarly, the remote is found by scaling up by 1000 km, or 7.82E-4*1000 = 0.782 ton-km / kWh.</p>
+<p><strong>Minemouth</strong></p>
+<p><strong>Base</strong></p>
+<p><strong>Nearby</strong></p>
+<table><tbody><tr><td colspan="5">Process Input Summary (and relevant unit comparison to kWh)</td></tr><tr><td>Distance/mode (km)</td><td>0</td><td>10 by truck, 1 by rail</td><td>110 by rail</td><td>1,000 by rail</td></tr><tr><td>Coal mining (kg / kWh)</td><td>0.782</td><td>0.782</td><td>0.782</td><td>0.782</td></tr><tr><td>Train transport (ton-km / kWh)</td><td>0</td><td>8.06 E-04</td><td>0.086</td><td>0.782</td></tr><tr><td>Truck transport (ton-km / kWh)</td><td>0</td><td>8.6 E-03</td><td>0</td><td>0</td></tr></tbody></table>
+
+<p><strong>(min)</strong></p>
+<p><strong>(avg)</strong></p>
+<p><strong>Remote (max)</strong></p>
+<p><strong>Calculated Outputs (kg per kWh), with details shown for carbon dioxide</strong></p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_25_image_10.jpg" /></p>
+<details>
+<summary>image content</summary>
+
+Carbon dioxide        1.088 kg/kWh +
+1.088 + (0.782 * 0) +
+1.088 + (0.782 *
+1.088 + (0.782 * 0)
+(0.782 kg/kWh *
+(8.06 E-04 ton-
+0) +
++
+0 kg CO2/kg)
+km/kWh * 1.46 E-02
+(0.086* 1.46 E-
+(0.782 * 1.46 E-02)
+kg CO2/ton-km ) +
+02) +
++
+= 1.088
+(8.6 E-03 ton-
+0
+0
+km/kWh * 6.95 E-02
+kg CO2/ ton-km)
+= 1.09
+= 1.1
+= 1.089
+Methane        8.99 E-04        8.99 E-04        8.99 E-04        9.00 E-04
+Nitrous oxide        2.5 E-05        2.5 E-05        2.5 E-05        2.5 E-05
+Methane        1.56E-05+ (0.782
+1.56E-05 + (0.782 *
+1.56E-05 +
+1.56E-05 + (0.782 *
+* 1.13E-03)
+1.13E-03) + (8.06E-
+(0.782 * 1.13E-
+1.13E-03) + (.782 *
+04 * 1.28E-06 ) +
+03) + (.086 *
+1.28E-06)
+(8.6E-03 * 8.74E-06)
+1.28E-06 )
+= 8.99 E-04
+= 9.00 E-04
+= 8.99 E-04
+= 8.99 E-04
+Sulfur dioxide        5.63E-03        5.63E-03        5.63E-03        5.63E-03
+</details>
+
+<p>Figure 7-15: Variation in LCI Outputs of Lignite-Fired Electricity for Four Cases (abridged)</p>
+<p>Interpretation: The results show that a 100x increase in the shipping distance (and thus quantity of ton-km moved) has almost no effect on any of the life cycle emissions tracked. In other words, the model is not sensitive to the change in shipping distance. That’s not to say that there haven’t been 100x increases in the relative emissions from shipping – just that compared to the emissions from the combustion of the lignite at the power plant stage, they are negligible.</p>
+<p>While shipping distance was chosen as the subject of the sensitivity analysis presented, other relevant sensitivity analyses could be done with factors such as the size of the system boundary (i.e., including more upstream processes), different LCI database values like the amount of coal needed to generate a kWh of electricity or the intensity of air emissions, etc.</p>
+<h2 id="chapter-summary">Chapter Summary<a class="headerlink" href="#chapter-summary" title="Permanent link">&para;</a></h2>
+<p>The practice of Life Cycle Assessment inevitably involves considerable uncertainty. This uncertainty can be reduced with careful analysis of the underlying data and production processes. Many practitioners continue to ignore the effects of uncertainty or variability in their studies, considering all model inputs as single values and generating only a single result. Such efforts have limited usefulness in informing others or supporting important decisions, which can lead to poor (or at least, uninformed) decisions. In this chapter we demonstrated multiple ways in which you can qualitatively or quantitatively consider uncertainty so as to produce robust life cycle results. The use of significance heuristics, ranges, sensitivity analysis, and related tools can help to create better LCA studies that support more robust results.</p>
+<h2 id="references-for-this-chapter">References for this Chapter<a class="headerlink" href="#references-for-this-chapter" title="Permanent link">&para;</a></h2>
+<p>Box, G. E. P.; Draper, N. R. (1987), Empirical Model-Building and Response Surfaces, John Wiley &amp; Sons.</p>
+<p>Heijungs, R. and Huijbregts, M., A review of approaches to treat uncertainty in LCA, Proceedings of the IEMSS conference, Osnabruck 2004.</p>
+<p>Konnovitch, T. and Guglielmi, G., “Understanding Effective Ways to Visualize Life Cycle Assessment Results”, <u>https://earthshiftglobal.com/client_media/files/pdf/Guidance%20Document%20-%20How%20to%20Effectively%20Visualize%20LCA%20Results_FINAL4.23.pdf</u>, 2023.</p>
+<p>Lloyd, S. M., and Ries, R., Characterizing, Propagating, and Analyzing Uncertainty in Life-Cycle Assessment: A Survey of Quantitative Approaches, <u>Journal of Industrial Ecology</u>, 11 (1), 161-179, 2007.</p>
+<p>Morgan, M.G., and Henrion, M., Uncertainty: A Guide to Dealing with Uncertainty in Quantitative Risk and Policy Analysis, Cambridge University Press, 1992.</p>
+<p>Williams, E., Weber, C., and Hawkins, T., Hybrid Framework for Managing Uncertainty in Life Cycle Inventories, Journal of Industrial Ecology, Vol. 13, Issue 6, pp. 928-944, 2009. Wilson, R., E. Crouch, and L. Zeise, “Uncertainty in Risk Assessment”, Banbury Report 19: Risk Quantitation and Regulatory Policy, Cold Spring Harbor Laboratory, 1985.</p>
+<p><strong>End of Chapter Questions</strong></p>
+<h2 id="objective-1-describe-the-various-sources-and-types-of-uncertainty-and-variability-for-data-model-inputs-and-methods">Objective 1. Describe the various sources and types of uncertainty and variability for data, model inputs, and methods<a class="headerlink" href="#objective-1-describe-the-various-sources-and-types-of-uncertainty-and-variability-for-data-model-inputs-and-methods" title="Permanent link">&para;</a></h2>
+<p>Note: your instructor may suggest an alternate process to consider for the following questions other than the one specified.</p>
+<ol>
+<li>Using the LCI data and metadata for the US LCI process Electricity, bituminous coal, at power plant (e.g., as used in Chapter 5), describe in words the relevant sources and types of uncertainty that would be relevant to consider if using the process in an LCA study.</li>
+</ol>
+<p><strong>Objective 2. Describe and apply qualitative, semi-quantitative, and quantitative methods to address uncertainty in LCA</strong></p>
+<h2 id="objective-4-interpret-uncertain-results-to-support-study-conclusions">Objective 4. Interpret uncertain results to support study conclusions<a class="headerlink" href="#objective-4-interpret-uncertain-results-to-support-study-conclusions" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p>Considering the same US LCI process as in question 1, produce a <u>qualitative</u> uncertainty assessment using the LCI data quality categories summarized in Figure 7-6. Provide several relevant sentences for each of the five categories.</p>
+</li>
+<li>
+<p>Considering ONLY the US LCI processes Electricity, lignite coal, at power plant, and Electricity, bituminous coal, at power plant (and not the additional mining and transport stages considered in the chapter), perform a <u>semi-quantitative</u> uncertainty assessment of the following flows. For both of the compared flows, what kind of conclusion would you be comfortable making given the data? Write a specific one to two sentence interpretation that would be appropriate for inclusion in a report that is comparing the flows. a. Use a significance threshold of 20% on the flow of carbon dioxide to air b. Use a significance threshold of 30% on the flow of chromium to air</p>
+</li>
+</ol>
+<h2 id="objective-3-apply-sensitivity-analysis-to-help-frame-uncertainty-in-an-lca-model">Objective 3. Apply sensitivity analysis to help frame uncertainty in an LCA model<a class="headerlink" href="#objective-3-apply-sensitivity-analysis-to-help-frame-uncertainty-in-an-lca-model" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Using the lignite-fired electricity model from the chapter (e.g., as shown in Figure 7-15), find the rail shipping distance needed such that a remote plant would have carbon dioxide emissions that were 20% different than a minemouth plant. Comment on the distance you solved for. Separately, what about if the coal is shipped mostly by barge instead?</li>
+</ol>
+        </div>
+<footer class="sumi-article-footer">
+  <nav class="sumi-pager" aria-label="Previous / Next">
+    <a class="sumi-pager-prev" href="../ch06/" rel="prev"><span class="sumi-pager-label"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Previous</span><span class="sumi-pager-title">06 Analyzing Multifunctional Product Systems</span></a>
+    <a class="sumi-pager-next" href="../ch08/" rel="next"><span class="sumi-pager-label">Next<svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="sumi-pager-title">08 Classroom Exercise to Motivate Input-Output and Matrix Based Methods</span></a>
+  </nav>
+</footer>
+      </article>
+    </main>
+    <aside class="sumi-rail" aria-label="On this page">
+      <div class="sumi-rail-inner">
+        <div class="sumi-rail-title">On this page</div>
+        <nav class="sumi-toc"><ul>
+  <li><a href="#learning-objectives-for-the-chapter" data-level="2">Learning Objectives for the Chapter</a>
+  </li>
+  <li><a href="#why-uncertainty-matters" data-level="2">Why Uncertainty Matters</a>
+  </li>
+  <li><a href="#an-important-source-of-uncertainty-in-current-lca-studies-of-bioresources" data-level="2">An important source of uncertainty in current LCA studies of bioresources</a>
+  </li>
+  <li><a href="#sources-of-uncertainty-and-variability-relevant-to-lca" data-level="2">Sources of Uncertainty and Variability Relevant to LCA</a>
+  </li>
+  <li><a href="#data-or-input-uncertainty" data-level="2">Data or Input Uncertainty</a>
+  </li>
+  <li><a href="#model-or-method-uncertainty" data-level="2">Model or Method Uncertainty</a>
+  </li>
+  <li><a href="#uncertainties-in-results" data-level="2">Uncertainties in Results</a>
+  </li>
+  <li><a href="#methods-to-address-uncertainty-and-variability" data-level="2">Methods to Address Uncertainty and Variability</a>
+  </li>
+  <li><a href="#qualitative-and-semi-quantitative-methods" data-level="2">Qualitative and Semi-Quantitative Methods</a>
+  </li>
+  <li><a href="#qualitative-discussion-of-sources-of-uncertainty-relevant-to-a-study" data-level="2">Qualitative: Discussion of Sources of Uncertainty Relevant to a Study</a>
+  </li>
+  <li><a href="#semi-quantitative-significance-heuristics" data-level="2">Semi-Quantitative: Significance Heuristics</a>
+  </li>
+  <li><a href="#communicating-results-through-effective-visualizations" data-level="2">Communicating Results through Effective Visualizations</a>
+  </li>
+  <li><a href="#quantitative-methods-to-address-uncertainty-and-variability" data-level="2">Quantitative Methods to Address Uncertainty and Variability</a>
+  </li>
+  <li><a href="#ranges" data-level="2">Ranges</a>
+  </li>
+  <li><a href="#process-flow-diagram-based-example-with-ranges" data-level="2">Process Flow Diagram-based Example with Ranges</a>
+  </li>
+  <li><a href="#sensitivity-analysis" data-level="2">Sensitivity Analysis</a>
+  </li>
+  <li><a href="#case-study-effects-of-shipping-distance-assumptions" data-level="2">Case Study: Effects of Shipping Distance Assumptions</a>
+  </li>
+  <li><a href="#chapter-summary" data-level="2">Chapter Summary</a>
+  </li>
+  <li><a href="#references-for-this-chapter" data-level="2">References for this Chapter</a>
+  </li>
+  <li><a href="#objective-1-describe-the-various-sources-and-types-of-uncertainty-and-variability-for-data-model-inputs-and-methods" data-level="2">Objective 1. Describe the various sources and types of uncertainty and variability for data, model inputs, and methods</a>
+  </li>
+  <li><a href="#objective-4-interpret-uncertain-results-to-support-study-conclusions" data-level="2">Objective 4. Interpret uncertain results to support study conclusions</a>
+  </li>
+  <li><a href="#objective-3-apply-sensitivity-analysis-to-help-frame-uncertainty-in-an-lca-model" data-level="2">Objective 3. Apply sensitivity analysis to help frame uncertainty in an LCA model</a>
+  </li>
+</ul></nav>
+        <a class="sumi-rail-top" href="#"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>Back to top</a>
+      </div>
+    </aside>
+  </div><footer class="sumi-footer">
+  <div class="sumi-footer-inner">
+    <div class="sumi-footer-left">
+      <div class="sumi-credit">Built with <a href="https://github.com/mkdocs-ng/mkdocs" rel="noopener">MkDocs NG</a> and <a href="https://github.com/mkdocs-ng/mkdocs-sumi" rel="noopener">Sumi</a></div>
+    </div>
+    <div class="sumi-footer-right">
+      <button class="sumi-icon-btn" type="button" data-sumi-help aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg></button>
+    </div>
+  </div>
+</footer>
+  <dialog class="sumi-palette" aria-label="Search">
+  <div class="sumi-palette-box">
+    <div class="sumi-palette-input">
+      <svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+      <input type="search" autocomplete="off" spellcheck="false" placeholder="Search docs or run a command…" aria-label="Search" aria-controls="sumi-palette-results">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="sumi-palette-results" id="sumi-palette-results" role="listbox"></div>
+    <div class="sumi-palette-foot">
+      <span><kbd>↵</kbd> to open</span>
+      <span><kbd>↑</kbd><kbd>↓</kbd> to move</span>
+      <span><kbd>Esc</kbd> to close</span>
+    </div>
+  </div>
+</dialog>
+<dialog class="sumi-help" aria-label="Keyboard shortcuts">
+  <div class="sumi-help-box">
+    <div class="sumi-help-head"><strong>Keyboard shortcuts</strong><button class="sumi-icon-btn" type="button" data-close aria-label="Close"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <dl>
+      <dt><kbd data-mod>Ctrl K</kbd> <kbd>/</kbd></dt><dd>Open search and commands</dd>
+      <dt><kbd>t</kbd></dt><dd>Toggle dark mode</dd>
+      <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Previous / next page</dd>
+      <dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Previous / next heading</dd>
+      <dt class="sumi-width-item"><kbd>-</kbd> <kbd>=</kbd></dt><dd class="sumi-width-item">Narrower / wider text</dd>
+      <dt><kbd>o</kbd></dt><dd>Collapse or expand all</dd>
+      <dt><kbd>?</kbd></dt><dd>Show this help</dd>
+    </dl>
+  </div>
+</dialog>
+<dialog class="sumi-zoom" aria-label="Zoom image"></dialog>
+<div class="sumi-toast" role="status" aria-live="polite"></div><button class="sumi-to-top" type="button" aria-label="Back to top" title="Back to top" hidden><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+  <script>
+    window.sumi = {
+      base: "..",
+      page: "ch07/",
+      features: [],
+      markdown: "../ch07.md",
+      search: "../search/search_index.json",
+      keyboard: true,
+      prefetch: true,
+      versions: null,
+      prev: "../ch06/",
+      next: "../ch08/",
+      edit: null,
+      nav: [{"t":"About the book","u":"ch00/","s":"Book"},{"t":"01 ","u":"ch01/","s":"Book"},{"t":"02 Quantitative and Qualitative Methods Supporting Life Cycle Assessment","u":"ch02/","s":"Book"},{"t":"03 Life Cycle Cost Analysis","u":"ch03/","s":"Book"},{"t":"04 The ISO LCA Standard: Goal and Scope","u":"ch04/","s":"Book"},{"t":"05 Data Acquisition and Management for Life Cycle Inventory Analysis","u":"ch05/","s":"Book"},{"t":"06 Analyzing Multifunctional Product Systems","u":"ch06/","s":"Book"},{"t":"07 Modeling and Communicating Uncertainty and Variability","u":"ch07/","s":"Book"},{"t":"08 Classroom Exercise to Motivate Input-Output and Matrix Based Methods","u":"ch08/","s":"Book"},{"t":"09 Learning Suggestions for Readers Who Skipped Chapter 8","u":"ch09/","s":"Book"},{"t":"10 Life Cycle Impact Assessment","u":"ch10/","s":"Book"},{"t":"11 ","u":"ch11/","s":"Book"},{"t":"12 Advanced Hybrid Hotspot and Path Analysis","u":"ch12/","s":"Book"}],
+      alternate: [],
+      suggest: [],
+      translations: [],
+      t: {"field_link":"Link to this entry","reading_width":"Reading width","width_standard":"Standard","width_wide":"Wide","width_full":"Full width","collapse_all":"Collapse all","shortcut_width":"Narrower / wider text","shortcut_collapse":"Collapse or expand all","search":"Search","search_placeholder":"Search docs or run a command…","search_no_results":"No results for","search_loading":"Loading index…","search_hint_open":"to open","search_hint_move":"to move","search_hint_close":"to close","pages":"Pages","commands":"Commands","on_this_page":"On this page","back_to_top":"Back to top","previous":"Previous","next":"Next","edit_page":"Edit this page","view_source":"View source","copy_markdown":"Copy as Markdown","copied":"Copied","view_markdown":"View as Markdown","open_in":"Open in {name}","print":"Print","page_actions":"Page actions","copy":"Copy","copy_code":"Copy code","toggle_theme":"Toggle dark mode","theme_light":"Light","theme_dark":"Dark","theme_auto":"System","menu":"Menu","close":"Close","navigation":"Navigation","skip_to_content":"Skip to content","last_updated":"Last updated","reading_time":"{n} min read","language":"Language","untranslated":"This page has not been translated yet, so it is shown in {language}.","version":"Version","repository":"Repository","keyboard_shortcuts":"Keyboard shortcuts","shortcut_search":"Open search and commands","shortcut_theme":"Toggle dark mode","shortcut_prev_next":"Previous / next page","shortcut_toc":"Previous / next heading","shortcut_help":"Show this help","built_with":"Built with {mkdocs} and {sumi}","not_found_title":"Page not found","not_found_text":"The page you are looking for does not exist or has moved.","go_home":"Go to the home page","blog":"Blog","all_posts":"All posts","tags":"Tags","posted_on":"Posted on","older_post":"Older post","newer_post":"Newer post","subscribe_rss":"Subscribe via RSS","releases":"Releases","latest":"Latest","prerelease":"Pre-release","archived":"Archived","download":"Download","asset":"Asset","size":"Size","checksum":"SHA-256","release_notes":"Release notes","old_version":"You are reading the documentation for an older version.","go_latest":"Go to the latest version","expand_all":"Expand all","zoom_image":"Zoom image","diagram_expand":"Expand diagram","blog_view":"Layout","blog_view_list":"List view","blog_view_cards":"Card view","diagram_source":"Copy diagram source","diagram_download":"Download SVG","cmd_toggle_theme":"Toggle light / dark","cmd_copy_markdown":"Copy this page as Markdown","copy_formatted":"Copy with formatting","cmd_copy_formatted":"Copy this page with formatting","cmd_view_markdown":"Open this page as Markdown","cmd_edit":"Edit this page","cmd_print":"Print this page","cmd_top":"Scroll to top","cmd_home":"Go to the home page","cmd_language":"Switch language: {name}","cmd_version":"Switch version: {name}","cmd_llms":"Open llms.txt","whole_site":"Whole site","print_title":"Printable edition","contents":"Contents","compare":"Bilingual view","compare_open":"Open bilingual view","compare_sync":"Sync scrolling","compare_failed":"This translation could not be loaded.","compare_approx":"Sections differ between the two pages, so they line up approximately.","feedback_title":"Was this page helpful?","feedback_yes":"Yes","feedback_no":"No","feedback_thanks":"Thanks for your feedback!","comments":"Comments","table_expand":"Expand table","zoom_in":"Zoom in","zoom_out":"Zoom out","zoom_reset":"Fit to window","share":"Share","copy_link":"Copy link","share_email":"Email","share_weibo":"Weibo","share_more":"More","share_wechat":"WeChat","share_wechat_hint":"Scan with WeChat to read or share it on your phone","share_qr":"QR code","share_qr_hint":"Scan to open this page on your phone","lang_suggest":"This page is also available in {name}.","lang_switch":"Switch to {name}","not_found_guess":"Perhaps you were looking for","status_new":"New","status_updated":"Updated","status_beta":"Beta","status_experimental":"Experimental","status_deprecated":"Deprecated"}
+    };
+  </script>
+  <script src="../assets/js/sumi.js" defer></script>
+</body>
+</html>

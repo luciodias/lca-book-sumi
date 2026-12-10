@@ -1,0 +1,19 @@
+# Life Cycle Assessment: Quantitative Approaches for Decisions That Matter
+
+> Documentação do projeto LCA Book com MkDocs NG e Sumi
+
+## Book
+
+- [About the book](https://example.com/ch00.md)
+- [01 ](https://example.com/ch01.md)
+- [02 Quantitative and Qualitative Methods Supporting Life Cycle Assessment](https://example.com/ch02.md)
+- [03 Life Cycle Cost Analysis](https://example.com/ch03.md)
+- [04 The ISO LCA Standard: Goal and Scope](https://example.com/ch04.md)
+- [05 Data Acquisition and Management for Life Cycle Inventory Analysis](https://example.com/ch05.md)
+- [06 Analyzing Multifunctional Product Systems](https://example.com/ch06.md)
+- [07 Modeling and Communicating Uncertainty and Variability](https://example.com/ch07.md)
+- [08 Classroom Exercise to Motivate Input-Output and Matrix Based Methods](https://example.com/ch08.md)
+- [09 Learning Suggestions for Readers Who Skipped Chapter 8](https://example.com/ch09.md)
+- [10 Life Cycle Impact Assessment](https://example.com/ch10.md)
+- [11 ](https://example.com/ch11.md)
+- [12 Advanced Hybrid Hotspot and Path Analysis](https://example.com/ch12.md)

@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en" data-palette="auto" data-layout="docs" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Documentação do projeto LCA Book com MkDocs NG e Sumi"><link rel="canonical" href="https://example.com/ch11/"><link rel="prev" href="../ch10/"><link rel="next" href="../ch12/"><link rel="alternate" type="text/markdown" href="../ch11.md" title="Markdown"><link rel="alternate" type="text/plain" href="../llms.txt" title="llms.txt">
+  <link rel="icon" href="../assets/images/favicon.svg">
+  <meta name="generator" content="mkdocs-1.11.4, sumi">
+  <meta name="theme-color" content="#f8f7f4">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="11"><meta property="og:description" content="Documentação do projeto LCA Book com MkDocs NG e Sumi">
+  <meta property="og:site_name" content="Life Cycle Assessment: Quantitative Approaches for Decisions That Matter">
+  <meta property="og:locale" content="en_US"><meta property="og:url" content="https://example.com/ch11/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="11"><meta name="twitter:description" content="Documentação do projeto LCA Book com MkDocs NG e Sumi">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://example.com/#website","url":"https://example.com/","name":"Life Cycle Assessment: Quantitative Approaches for Decisions That Matter","description":"Documentação do projeto LCA Book com MkDocs NG e Sumi"},{"@type":"TechArticle","@id":"https://example.com/ch11/#article","headline":"11","url":"https://example.com/ch11/","inLanguage":"en","isPartOf":{"@id":"https://example.com/#website"},"mainEntityOfPage":"https://example.com/ch11/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Life Cycle Assessment: Quantitative Approaches for Decisions That Matter","item":"https://example.com/"},{"@type":"ListItem","position":2,"name":"11","item":"https://example.com/ch11/"}]}]}</script>
+  <title>11 · Life Cycle Assessment: Quantitative Approaches for Decisions That Matter</title>
+  <script>
+    (function () {
+      var d = document.documentElement, p = d.dataset.palette, s = null;
+      try { s = localStorage.getItem('sumi.palette'); } catch (e) {}
+      var mode = s || p;
+      if (mode === 'auto' || !mode) mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.dataset.theme = mode;
+      if (mode === 'dark') document.querySelector('meta[name="theme-color"]').content = '#141413';
+      d.dataset.mdColorScheme = mode === 'dark' ? 'slate' : 'default';
+      d.classList.replace('no-js', 'js');
+      // The reader's own reading width, from an earlier visit.
+      try { var w = localStorage.getItem('sumi.width'); if (w === 'wide' || w === 'full') d.dataset.width = w; } catch (e) {}
+      // A page opened inside the bilingual view shows its content only.
+      if (window.name === 'sumi-pane') d.classList.add('sumi-pane');
+      // Material's `document$`, for scripts written as `document$.subscribe(fn)`:
+      // Sumi loads whole pages, so it calls `fn` once the page is ready.
+      if (!window.document$) window.document$ = { subscribe: function (fn) {
+        var f = typeof fn === 'function' ? fn : fn && fn.next;
+        if (f) {
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { f(document); });
+          else f(document);
+        }
+        return { unsubscribe: function () {} };
+      } };
+      // Material's storage helpers, used by its giscus and palette recipes; Sumi keeps no such state.
+      if (!window.__md_get) window.__md_get = function () { return null; };
+      if (!window.__md_set) window.__md_set = function () {};
+    })();
+  </script><style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style><script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/*\\.(zip|gz|tgz|xz|pdf|epub|whl|tar|dmg|exe|msi|apk|mp4|webm|mp3|png|jpe?g|gif|svg|webp|avif|json|xml|txt|md)"}}, {"not": {"selector_matches": "[download], [target], [rel~=nofollow], [data-no-prefetch]"}}]}, "eagerness": "moderate"}]}</script>
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/sumi.css"><link rel="stylesheet" href="../assets/sumi/vendor/katex/katex.min.css"><link rel="stylesheet" href="../stylesheets/extra.css">
+</head>
+<body>
+  <a class="sumi-skip" href="#content">Skip to content</a><header class="sumi-header">
+  <div class="sumi-header-inner">
+    <button class="sumi-icon-btn sumi-menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+    <a class="sumi-brand" href="../" aria-label="Life Cycle Assessment: Quantitative Approaches for Decisions That Matter">
+      <svg class="sumi-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--sumi-accent)"/><path d="M22.6 10.2a9 9 0 1 0 1.9 7.6" fill="none" stroke="#fff" stroke-width="3.1" stroke-linecap="round"/><circle cx="23.7" cy="13.2" r="1.7" fill="#fff"/></svg>
+      <span class="sumi-brand-name">Life Cycle Assessment: Quantitative Approaches for Decisions That Matter</span>
+    </a>
+    <nav class="sumi-tabs-nav" aria-label="Navigation">
+      <a class="sumi-tab-link is-active" href="../ch00/" aria-current="page">Book</a>
+    </nav>
+    <div class="sumi-header-tools">
+      <button class="sumi-search-btn" type="button" data-sumi-palette aria-label="Search">
+        <svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><span class="sumi-search-label">Search</span><kbd class="sumi-search-kbd" data-mod>Ctrl K</kbd>
+      </button>
+      <button class="sumi-icon-btn sumi-theme-btn" type="button" data-sumi-theme aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="sumi-icon sumi-when-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="sumi-icon sumi-when-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+  </div>
+</header><div class="sumi-version-banner" hidden></div>
+  <div class="sumi-shell">
+<aside class="sumi-sidebar" id="sumi-sidebar" aria-label="Navigation">
+  <div class="sumi-sidebar-inner">
+    <ul class="sumi-nav-list sumi-sidebar-tabs">
+      <li class="sumi-nav-page"><a class="is-active" href="../ch00/">Book</a></li>
+    </ul>
+    <div class="sumi-sidebar-title">Book</div>
+    <nav class="sumi-nav"><ul class="sumi-nav-list" data-depth="1">
+    <li class="sumi-nav-page"><a href="../ch00/">About the book</a></li>
+    <li class="sumi-nav-page"><a href="../ch01/">01 </a></li>
+    <li class="sumi-nav-page"><a href="../ch02/">02 Quantitative and Qualitative Methods Supporting Life Cycle Assessment</a></li>
+    <li class="sumi-nav-page"><a href="../ch03/">03 Life Cycle Cost Analysis</a></li>
+    <li class="sumi-nav-page"><a href="../ch04/">04 The ISO LCA Standard: Goal and Scope</a></li>
+    <li class="sumi-nav-page"><a href="../ch05/">05 Data Acquisition and Management for Life Cycle Inventory Analysis</a></li>
+    <li class="sumi-nav-page"><a href="../ch06/">06 Analyzing Multifunctional Product Systems</a></li>
+    <li class="sumi-nav-page"><a href="../ch07/">07 Modeling and Communicating Uncertainty and Variability</a></li>
+    <li class="sumi-nav-page"><a href="../ch08/">08 Classroom Exercise to Motivate Input-Output and Matrix Based Methods</a></li>
+    <li class="sumi-nav-page"><a href="../ch09/">09 Learning Suggestions for Readers Who Skipped Chapter 8</a></li>
+    <li class="sumi-nav-page"><a href="../ch10/">10 Life Cycle Impact Assessment</a></li>
+    <li class="sumi-nav-page"><a href="./" aria-current="page" class="is-current">11 </a></li>
+    <li class="sumi-nav-page"><a href="../ch12/">12 Advanced Hybrid Hotspot and Path Analysis</a></li>
+</ul></nav>
+  </div>
+</aside>
+    <main class="sumi-main" id="content">
+      <article class="sumi-article">
+        <div class="sumi-article-top">
+<nav class="sumi-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><span>Book</span><svg class="sumi-icon sumi-crumb-sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li>
+    <li aria-current="page"><span>11 </span></li>
+  </ol>
+</nav><div class="sumi-actions">
+  <button class="sumi-chip-btn sumi-copy-page" type="button" data-sumi-copy-page aria-label="Copy as Markdown" title="Copy as Markdown"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy as Markdown</span></button>
+  <div class="sumi-menu sumi-actions-menu">
+    <button class="sumi-icon-btn sumi-chip-icon" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Page actions" title="Page actions"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <ul class="sumi-menu-list sumi-menu-right" role="menu">
+      <li role="none"><button role="menuitem" type="button" data-sumi-copy-rich><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12v-1h6v1"/><path d="M11 17h2"/><path d="M12 11v6"/></svg>Copy with formatting</button></li>
+      <li role="none"><a role="menuitem" href="../ch11.md" target="_blank"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>View as Markdown</a></li><li role="none" class="sumi-width-item"><button role="menuitem" type="button" data-sumi-width><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 8 4 4-4 4"/><path d="M2 12h20"/><path d="m6 8-4 4 4 4"/></svg>Reading width<span class="sumi-menu-note" data-sumi-width-value>Standard</span></button></li>
+      <li role="none" hidden><button role="menuitem" type="button" data-sumi-collapse><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg><span>Collapse all</span><kbd class="sumi-menu-note">o</kbd></button></li>
+      <li role="none"><button role="menuitem" type="button" data-sumi-print><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>Print</button></li>
+      <li role="none"><a role="menuitem" href="../print/"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg>Printable edition · Whole site</a></li>
+    </ul>
+  </div>
+</div>
+        </div>
+        <details class="sumi-toc-inline">
+          <summary><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg><span>On this page</span><svg class="sumi-icon sumi-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <nav class="sumi-toc"><ul>
+  <li><a href="#whats-here-is-text-that-might-not-belong-in-the-flow-of-chapter-7-and-will-likely-get-moved-to-other-chapters-check-if-its-in-chap-7-or-not-before-deleting" data-level="2">whats here is text that might not belong in the flow of Chapter 7 – and will likely get moved to other chapters. Check if its in Chap 7 or not before deleting.</a>
+  </li>
+  <li><a href="#semi-quantitative-uncertainty-via-pedigree-matrix-using-data-quality-indicators" data-level="2">Semi-Quantitative: Uncertainty Via Pedigree Matrix Using Data Quality Indicators</a>
+  </li>
+  <li><a href="#pma-step-1-qualitative-assessment-of-lci-data" data-level="2">PMA Step 1: Qualitative Assessment of LCI Data</a>
+  </li>
+  <li><a href="#pma-step-2-parameterization-of-assessment-scores" data-level="2">PMA Step 2: Parameterization of Assessment Scores</a>
+  </li>
+  <li><a href="#pma-step-3-calculation-of-geometric-mean-for-uncertainty" data-level="2">PMA Step 3: Calculation of geometric mean for uncertainty</a>
+  </li>
+  <li><a href="#limitations-of-the-pedigree-matrix-approach" data-level="2">Limitations of the Pedigree Matrix Approach</a>
+  </li>
+  <li><a href="#copied-from-chapter-3-keep-here-where" data-level="2">Copied from Chapter 3.. keep here? Where?</a>
+  </li>
+  <li><a href="#deterministic-and-probabilistic-lcca-keep-in-chapter-3-or-here" data-level="2">Deterministic and Probabilistic LCCA – keep in chapter 3 or here?</a>
+  </li>
+  <li><a href="#process-matrix-based-example-with-ranges" data-level="2">Process Matrix-based Example with Ranges</a>
+  </li>
+  <li><a href="#references" data-level="2">References</a>
+  </li>
+  <li><a href="#advanced-material-for-chapter-11-probabilistic-methods-and-simulation" data-level="2">Advanced Material for Chapter 11: Probabilistic Methods and Simulation</a>
+  </li>
+  <li><a href="#for-case-2" data-level="2">for case 2)</a>
+  </li>
+  <li><a href="#from-cfl" data-level="2">From CFL:</a>
+  </li>
+  <li><a href="#1-brief-statement-of-the-issue-or-problem" data-level="2">1. Brief statement of the issue or problem</a>
+  </li>
+  <li><a href="#2-background" data-level="2">2. Background</a>
+  </li>
+  <li><a href="#3-applicable-tools-and-approaches" data-level="2">3. Applicable tools and approaches</a>
+  </li>
+  <li><a href="#4-how-have-tools-been-used-by-epa-how-have-outcomes-reflected-analytic-results" data-level="2">4. How have tools been used by EPA / how have outcomes reflected analytic results</a>
+  </li>
+  <li><a href="#5-how-has-uncertainty-been-treated" data-level="2">5. How has uncertainty been treated</a>
+  </li>
+  <li><a href="#6-how-have-tradeoffs-been-evaluated" data-level="2">6. How have tradeoffs been evaluated</a>
+  </li>
+  <li><a href="#7-what-tools-do-other-involved-agencies-use-europeothers" data-level="2">7. What tools do other involved agencies use? Europe/others?</a>
+  </li>
+  <li><a href="#8-how-could-tools-have-been-used-what-tools-are-needed" data-level="2">8. How could tools have been used / what tools are needed?</a>
+  </li>
+  <li><a href="#9-what-considerations-could-be-added-by-a-sustainability-approach-that-were-not-previously-included" data-level="2">9. What considerations could be added by a sustainability approach that were not previously included?</a>
+  </li>
+  <li><a href="#i-wasnt-sure-whether-we-were-going-to-have-in-line-recommendations-at-end-of-chapter-etc" data-level="2">(I wasn’t sure whether we were going to have in-line recommendations, at end of chapter, etc.)</a>
+  </li>
+  <li><a href="#references_1" data-level="2">References</a>
+  </li>
+</ul></nav>
+        </details>
+        <div class="sumi-content sumi-prose" data-pagefind-body><h1 id="chapter-11-placeholder">Chapter 11 : Placeholder<a class="headerlink" href="#chapter-11-placeholder" title="Permanent link">&para;</a></h1>
+<h2 id="whats-here-is-text-that-might-not-belong-in-the-flow-of-chapter-7-and-will-likely-get-moved-to-other-chapters-check-if-its-in-chap-7-or-not-before-deleting">whats here is text that might not belong in the flow of Chapter 7 – and will likely get moved to other chapters. Check if its in Chap 7 or not before deleting.<a class="headerlink" href="#whats-here-is-text-that-might-not-belong-in-the-flow-of-chapter-7-and-will-likely-get-moved-to-other-chapters-check-if-its-in-chap-7-or-not-before-deleting" title="Permanent link">&para;</a></h2>
+<p><strong>IO-based model uncertainties</strong>: While various IO-specific model issues were mentioned in Chapter 8, those leading to relevant uncertainties are summarized here. Recall that IO models are inherently linear in production (e.g., the effects of producing \$1,000 from a sector are exactly 10 times more than producing \$100 from the same sector), implying that there are no capacity constraints or scale economies. Likewise, the environmental impact vectors generally use average impacts per dollar of output across the entire sector, even though the effects of a production change might not be incremental or marginal. For example, increasing demand for a new product might be produced in a plant with advanced energy efficiency or pollution control equipment or with brand new technology. If production functions are changing rapidly, are discontinuous, or are not marginal, then the linear approximations will be relatively poor. Reducing errors of this kind requires more effort on the part of the LCA practitioner. A simple approach would be to alter the parameters of the IO-LCA model to reflect the user’s beliefs about their actual values. Thus, estimates of marginal changes in R vectors may be substituted for the average values provided in the standard model.</p>
+<p>As one indication of the degree of uncertainty, Lenzen (2000) estimates that the average total relative standard error of input–output coefficients is about 85%. However, because numerous individual errors in input–output coefficients cancel out in the process of calculating economic requirements and environmental impacts, the overall relative standard errors of economic requirements are only about 10–20%.</p>
+<p><strong>Process-based model uncertainties</strong>: While process-based models are often viewed as preferable given their connection to specific technological descriptions and data, process models also have uncertainties. As with IO models, they are only as good as the process data available within the model, both in terms of the resolution (number of processes in the model) as well as the number of input and output flows available. They are also typically linear.</p>
+<p><strong>(moved down from above)</strong> Foreign production: Process or IO-based models may assume that manufacture of inputs occurs in the same geographic region as the manufacture of the product. For example, IO-LCA models of a country represent typical production across the supply chain within each sector of the home country, even though some products and services might be produced outside the country and imported. The impacts of production in other regions may be the same, or substantially different. This variation could be the result of different levels of environmental regulation or protection. For example, leather shoes imported from China were probably produced with different processes, chemicals, and environmental discharges than leather shoes produced in the US.</p>
+<p><strong>Cutoff uncertainty</strong>: As originally mentioned in Chapter 9, the process flow diagram approach is particularly vulnerable to missing data resulting from choices of analytical boundaries, also called truncation error. Lenzen (2000) reports that truncation errors on the boundaries will vary with the type of product or process considered, but can be on the order of 50% (i.e., 50% of the effects may be truncated). To make process-oriented LCA possible at all, truncation of some sort is essential. From your observations of the components of process matrix models, you may have noticed that they are often dominated by manufacturing and energy production processes, with limited or no data associated with support services. This becomes less important for studies with narrow scopes that exclude such ancillary services, however, such studies become necessarily limited in value.</p>
+<p><strong>Aggregation uncertainty</strong>: Aggregation issues arise primarily in IO-based models and occur because of heterogeneous producers and products within any one input–output sector. However, similar issues may occur in process-based models, such as those that aggregate various production processes into a single average method, e.g., electricity ‘grid’ processes representing a weighted average of underlying processes.</p>
+<p>It is normal to want more detail than is available from a particular model’s sectors or processes, but such desires need to be balanced against the level of data available. Even the hundreds of sectors of large and detailed IO models do not give us detailed information on many particular products or processes. For example, we might seek data on lead-acid or nickel-metal hydride batteries, but the model may only have primary and secondary battery sectors. Likewise, a single battery production sector may contain tiny hearing aid batteries as well as massive cells used to protect against electricity blackouts in residential or commercial buildings. \$1 million spent on hearing aid batteries will use quite different materials and create different environmental discharges than \$1 million spent on huge batteries. But all production within an IO sector is assumed to be uniform (identical), and the economic and environmental effect values in the model are effectively averaged across all products within it.</p>
+<p><strong>Software tool uncertainty</strong>: While most major LCA software tools use matrix-based methods, and thus largely depend on matrix multiplication of the same underlying data, they may generate different results. This is because there may be internal differences on how parameters, assumptions, etc., are used. Software tools may also have graphical user interfaces that blur the differences between data available, leading to differences in what was actually modeled.</p>
+<p><strong>Impact assessment method uncertainty</strong>: Chapter 10 outlined the various components of LCIA. There are various uncertainties associated with LCIA, such as in the choice or use of a particular impact assessment method versus another (e.g., X vs. Y), use or choice of particular characterization factors (such as a 20 year versus 100-year GWP value, or an AR4 vs. AR5 value), effects from grouping, normalization, or weighting.</p>
+<p>This subsection should make clear that methods and tools (not just data and inputs) can contribute significant uncertainty to LCA results. Generally, the best means to compensate for method uncertainty is to use multiple methods and compare results. (see comment at top about setting these up as “problems/solution” sections)</p>
+<h2 id="semi-quantitative-uncertainty-via-pedigree-matrix-using-data-quality-indicators">Semi-Quantitative: Uncertainty Via Pedigree Matrix Using Data Quality Indicators<a class="headerlink" href="#semi-quantitative-uncertainty-via-pedigree-matrix-using-data-quality-indicators" title="Permanent link">&para;</a></h2>
+<p>Another motivation for using uncertainty assessment is when trying to use available data in broader applications than the context present when forming the original data. As an example, recall the truck transportation process introduced in Chapter 6 with the flow of 10 kg fossil CO<sub>2</sub> per one-way trip. Its context was delivery of fruit and vegetables from farm to market in a presumably small truck. This estimate could have been formalized as a generic public LCI process dataset for delivery by truck. Subsequent practitioners may require an estimate of the transportation-oriented GHG emissions of delivering an item in a product system by truck. Given no other data, this public fruit delivery dataset could be used. If the subject and scope of this new study is the same, then the LCI values could be used without modification. However, it is likely that the product being shipped, the age/size of truck, etc., would be different. In such cases, a method would be needed to derive a representative LCI value.</p>
+<p>The <strong>pedigree matrix approach</strong> for quantitatively representing uncertainty (which we will call PMA), originally developed by Weidema et al (1996), leverages data quality indicators (DQI, first introduced in Chapter 5) to derive an aggregate quantitative representation of uncertainty in LCI data to be reused in a subsequent model. This approach creates a mathematical relationship that can be used to consider ranges or distributions of raw LCI data for improved decision making associated with data reuse. A complete discussion of the approach is not possible in this chapter, but the key highlights are provided. The inspiration for PMA was the observation that an available LCI dataset, while true for a specific process or context, may have more limited applicability when applied to other contexts. The PMA approach is the quantitative basis behind the uncertainty assessment in software tools such as SimaPro (note that the uncertainty assessment features of SimaPro are not available in the general education/course version and are only available in advanced research versions).</p>
+<p>The 1996 version of PMA has been revisited and updated. The most recent PMA, currently used for ecoinvent v3, considers 5 categories of DQIs, and gives numerical scores (1-5) for each of the categories for a particular LCI dataset, as applied to another product system. PMA is classified in this semi-quantitative section of uncertainty assessment because while the mathematical techniques are quantitative, the DQI assessment is otherwise subjective. PMA also provides a rubric to aid in determining the appropriate numerical scores to assign for each category, as shown in Figure 11-1.</p>
+<div class="sumi-table">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5 (default)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reliability</td>
+<td>Verified data based on measurements</td>
+<td>Verified data partly based on assumptions or non-verified data based on measurements</td>
+<td>Non-verified data partly based on qualified estimates</td>
+<td>Qualified estimate (e.g. by industrial ex-pert)</td>
+<td>Non-qualified estimate</td>
+</tr>
+<tr>
+<td>Completeness</td>
+<td>Representative data from all sites relevant for the market considered, over an adequate period to even out normal fluctuations</td>
+<td>Representative data from &gt;50% of the sites relevant for the market considered, over an adequate period to even out normal fluctuations</td>
+<td>Representative data from only some sites(&lt;&lt;50%)relevant for the market considered or &gt;50% of sites but from shorter periods</td>
+<td>Representative data from only one site relevant for the market considered or some sites but from shorter periods</td>
+<td>Representativeness unknown or data from a small number of sites and from shorter periods</td>
+</tr>
+<tr>
+<td>Temporal Correlation</td>
+<td>Less than 3 years of difference to the time period of the dataset</td>
+<td>Less than 6 years of difference to the time period of the dataset</td>
+<td>Less than 10 years of difference to the time period of the dataset</td>
+<td>Less than 15 years of difference to the time period of the dataset</td>
+<td>Age of data unknown or more than 15 years of difference to the time period of the dataset</td>
+</tr>
+<tr>
+<td>Geographical Correlation</td>
+<td>Data from area under study</td>
+<td>Average data from larger area in which the area under study is included</td>
+<td>Data from area with similar production conditions</td>
+<td>Data from area with slightly similar production conditions</td>
+<td>Data from unknown or distinctly different area (North America in- stead of Middle East, OECD-Europe instead of Russia)</td>
+</tr>
+<tr>
+<td>Further Technological Correlation</td>
+<td>Data from enterprises, processes and materials under study</td>
+<td>Data from processes and materials under study (i.e., identical technology) but from different enterprises</td>
+<td>Data from processes and materials under study but from different technology</td>
+<td>Data on related processes or materials</td>
+<td>Data on related processes on laboratory scale or from different technology</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Figure 11-1: Pedigree matrix used in ecoinvent v3 (Source: Weidema 2013)</p>
+<p>In the approach, assessed DQI Scores of 1 are the best, indicating that the original LCI data very closely matches the needs of the product system being studied (i.e. the one in which the analyst is considering ‘reuse’ of the data), resulting in relatively low uncertainty around the reused values. DQI scores of 5, on the other hand, are relatively worst, indicating that the LCI data may be a poor match to the needs of the product system being studied. A benefit of the pedigree matrix approach is that the technique is simple to understand and easy to apply for practitioners with limited backgrounds in quantitative uncertainty assessment. A helpful reminder is Figure 7-4, which showed the age distribution of the various data in the US LCI database, which may help motivate why increased uncertainty might be associated with older data (related to assessed temporal scores). The following three steps comprise the pedigree matrix approach (PMA) introduced above.</p>
+<h2 id="pma-step-1-qualitative-assessment-of-lci-data">PMA Step 1: Qualitative Assessment of LCI Data<a class="headerlink" href="#pma-step-1-qualitative-assessment-of-lci-data" title="Permanent link">&para;</a></h2>
+<p>An LCI data module can be assessed using the DQI table above by looking at the metadata and other sources and determining how well it corresponds to the rubric. For example, a dataset that is from currently collected primary data would receive a ‘1’ score for temporal correlation. Once all 5 categories (rows) have been assessed with the rubric, the overall pedigree matrix score can be represented compactly as (2,3,1,4,2) for the scores in order as they appear in the matrix. While this score is simple to represent, a more detailed justification of the 5 values assessed should be provided.</p>
+<h2 id="pma-step-2-parameterization-of-assessment-scores">PMA Step 2: Parameterization of Assessment Scores<a class="headerlink" href="#pma-step-2-parameterization-of-assessment-scores" title="Permanent link">&para;</a></h2>
+<p>As shown below, PMA uses parameters in an equation to derive total uncertainty, based on the scores from Step 1. Specific parameters for each data quality category have been provided by the PMA authors to be used in assessing uncertainty<sup>32</sup>, as shown in Figure 11-2.</p>
+<div class="sumi-table">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reliability</td>
+<td>1</td>
+<td>1.54</td>
+<td>1.61</td>
+<td>1.69</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>Completeness</td>
+<td>1</td>
+<td>1.03</td>
+<td>1.04</td>
+<td>1.08</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>Temporal Correlation</td>
+<td>1</td>
+<td>1.03</td>
+<td>1.1</td>
+<td>1.19</td>
+<td>1.29</td>
+</tr>
+<tr>
+<td>Geographical Correlation</td>
+<td>1</td>
+<td>1.04</td>
+<td>1.08</td>
+<td>1.11</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>Further Technological Correlation</td>
+<td>1</td>
+<td>1.18</td>
+<td>1.65</td>
+<td>2.08</td>
+<td>2.8</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Figure 11-2: Data Quality Indicator Uncertainty Factors (Source: Ciroth, 2013)</p>
+<p>Another core insight incorporated into PMA is that the relative uncertainty of different inventory flows varies. It is likely intuitive that the inventory flow per functional unit for a given generic type of process (like electricity or transportation) is more certain for energy or GHG emissions than it is for other air pollutants or releases of toxics. Energy use is very firmly tied to the process, and GHG emissions are tied to fossil fuel combustion. However, quantities of conventional pollutants or toxic releases could depend on specific fuel formulations, specific engine optimization scenarios, pollution control technologies, etc. The pedigree matrix approach deals with this by also suggesting basic uncertainty factors (U<sub>b</sub>) for various categories of inventory flows, as summarized in Figure 11-3.</p>
+<p>The basic uncertainty factors are combined with the data quality factors to create a total representation of uncertainty.</p>
+<p><small><span class="docvortex-page-footnote" data-block-type="page_footnote" style="color:#6b7280">32 The 2013 updated version of the pedigree matrix and parameters results in significantly greater uncertainty than previous versions. As such, the original and updated approaches can not be used interchangeably.</span></small></p>
+<table><tr><td>Input / output group</td><td>C</td><td>P</td><td>A</td></tr><tr><td colspan="4">Demand of:</td></tr><tr><td>Thermal energy, electricity, semi-finished products, working material, waste treatment services</td><td>1.05</td><td>1.05</td><td>1.05</td></tr><tr><td>Transport services (tkm)</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Infrastructure</td><td>3</td><td>3</td><td>3</td></tr><tr><td colspan="4">Resources:</td></tr><tr><td>Primary energy carriers, metals, salts</td><td>1.05</td><td>1.05</td><td>1.05</td></tr><tr><td>Land use, occupation</td><td>1.5</td><td>1.5</td><td>1.5</td></tr><tr><td>Land use, transformation</td><td>2</td><td>2</td><td>2</td></tr><tr><td colspan="4">Pollutants emitted to air:</td></tr><tr><td> $CO_2$ </td><td>1.05</td><td>1.05</td><td></td></tr><tr><td> $SO_2$ </td><td>1.05</td><td></td><td></td></tr><tr><td>NMVOC total</td><td>1.5</td><td></td><td></td></tr><tr><td> $NO_X, N_2O$ </td><td>1.5</td><td></td><td>1.4</td></tr><tr><td> $CH_4, NH_3$ </td><td>1.5</td><td></td><td>1.2</td></tr><tr><td>Individual hydrocarbons</td><td>1.5</td><td>2</td><td></td></tr><tr><td>PM&gt;10</td><td>1.5</td><td>1.5</td><td></td></tr><tr><td> $PM_{10}$ </td><td>2</td><td>2</td><td></td></tr><tr><td> $PM_{2.5}$ </td><td>3.00</td><td>3</td><td></td></tr><tr><td>Polycyclic aromatic hydrocarbons (PAH)</td><td>3.00</td><td></td><td></td></tr><tr><td>CO, heavy metals</td><td>5.00</td><td></td><td></td></tr><tr><td>Inorganic emissions, others</td><td></td><td>1.5</td><td></td></tr><tr><td>Radionuclides (e.g. Radon-222)</td><td></td><td>3</td><td></td></tr><tr><td colspan="4">Pollutants emitted to water:</td></tr><tr><td>BOD, COD, DOC, TOC, inorganic compounds (NH4, PO4, NO3, Cl, Na, etc.)</td><td></td><td>1.5</td><td></td></tr><tr><td>Individual hydrocarbons, PAH</td><td></td><td>3</td><td></td></tr><tr><td>Heavy metals</td><td></td><td>5</td><td>1.8</td></tr><tr><td>Pesticides</td><td></td><td></td><td>1.5</td></tr><tr><td> $NO_3, PO_4$ </td><td></td><td></td><td>1.5</td></tr><tr><td colspan="4">Pollutants emitted to soil:</td></tr><tr><td>Oil, hydrocarbon total</td><td></td><td>1.5</td><td></td></tr><tr><td>Heavy metals</td><td></td><td>1.5</td><td>1.5</td></tr><tr><td>Pesticides</td><td></td><td></td><td>1.2</td></tr></table>
+
+<p>Figure 11-3: Basic uncertainty factors for categories of inventory flows C = combustion emissions, P = process emissions, A = agricultural emissions</p>
+<p>The basic uncertainty factors could also be used to inspire relevant values for significance heuristics mentioned above, e.g., the heuristic for energy or GHGs is 10% given the basic uncertainty factor of 1.05.</p>
+<h2 id="pma-step-3-calculation-of-geometric-mean-for-uncertainty">PMA Step 3: Calculation of geometric mean for uncertainty<a class="headerlink" href="#pma-step-3-calculation-of-geometric-mean-for-uncertainty" title="Permanent link">&para;</a></h2>
+<p>PMA calculates a total uncertainty (U<sub>T</sub>) equal to the square of the geometric mean standard deviation across the 5 DQI parameters and the basic factor using Equation 11-1:</p>
+<div class="sumi-math math-display">\mathrm{U} _ {\mathrm{T}} = \sigma_ {\mathrm{g}} ^ {2} = \exp \bigl (\sqrt (\ln (\mathrm{U} _ {\mathrm{b}})) ^ {2}) + \sum_ {\mathrm{i}} (\ln (\mathrm{U} _ {\mathrm{i}})) ^ {2}) \bigr)\tag{11-1}</div>
+<p>With this calculated value <span class="sumi-math math-inline">U_{T},</span> an existing deterministic LCI dataset could be transformed into one representing uncertainty. Typically, the pedigree matrix approach assumes that instead of being deterministic, the data is represented by a lognormal distribution with parameters <span class="sumi-math math-inline">(\mu_{\square},\sigma_{\square})</span> , where μ□ is the deterministic LCI value and the standard deviation <span class="sumi-math math-inline">\sigma_{\mathrm{g}}</span> (not <span class="sumi-math math-inline">\sigma_{\mathrm{g}}^{2}</span> is from Equation 11-1.</p>
+<p>For those uninterested in the probability distribution treatment of uncertainty, mere ranges can be estimated. As noted in Weidema (2013), in a lognormal distribution, 68% of the data lies in the range <span class="sumi-math math-inline">\mu_{\square} / \sigma_{\mathrm{g}}</span> to µ  <span class="sumi-math math-inline">\sigma_{\mathrm{g}},</span> 95% of the data lies in the interval <span class="sumi-math math-inline">\mu_{\square}/\sigma_{\mathrm{g}}^{2}</span> to µ  <span class="sumi-math math-inline">\sigma_{\mathrm{g}}^{2}</span> and 99.7% of the data lies in the interval µ  <span class="sumi-math math-inline">/ \sigma_{\mathrm{g}}^{3}</span> to µ  <span class="sumi-math math-inline">\sigma_{\mathrm{g}}^{3}</span> . Thus a 95% confidence interval for a lognormal distribution is the range <span class="sumi-math math-inline">[\mu_{\square} / \sigma_{\mathrm{g}}^{2},\mu_{\square}\sigma_{\mathrm{g}}^{2}]</span></p>
+<p><strong>Example 11-1:</strong> Assume that the transportation data example from earlier in the chapter is assessed with the pedigree matrix approach as <span class="sumi-math math-inline">(2,3,1,4,2)</span> Given the original deterministic value of 10 kg fossil <span class="sumi-math math-inline">\mathrm{CO}_{2},</span> what lognormal distribution parameters represent the data, and what would the range of values be for a 95% confidence interval around the LCI value?</p>
+<p><strong>Answer</strong>: Since the LCI inventory of interest is <span class="sumi-math math-inline">\mathrm{CO}_{2},</span> the basic uncertainty factor <span class="sumi-math math-inline">(\mathrm{U_b})</span> is 1.05 (from Figure 11-3). <span class="sumi-math math-inline">(2,3,1,4,2)</span> are the five uncertainty parameters, with <span class="sumi-math math-inline">U_{i}</span> values coming from Figure 11-2. Using these values in Equation 11-1 yields:</p>
+<div class="sumi-math math-display">\mathrm{U} _ {\mathrm{T}} = \sigma_ {\mathrm{g}} ^ {2} = \exp \left(\sqrt {(\ln (1 . 0 5)) ^ {2}) + (\ln (1 . 5 4)) ^ {2}) + (\ln (1 . 0 4)) ^ {2}) + (\ln (1)) ^ {2}) + (\ln (1 . 1 1)) ^ {2}) + (\ln (1 . 1 8)) ^ {2})}\right)</div>
+<p>so <span class="sumi-math math-inline">\mathrm{U_T} = \sigma_{\mathrm{g}}^2 = 1.61</span> . Since <span class="sumi-math math-inline">\mathrm{U_T}</span> is the square of the geometric standard deviation, the standard deviation parameter of the lognormal distribution is the square root of 1.61, or 1.27. The other parameter of the distribution is the raw value of 10 (kg CO₂/unit)</p>
+<p>Using the formula above, the 95% confidence interval is <span class="sumi-math math-inline">\left[\varepsilon /\sigma_{\mathrm{g}}^{2},\varepsilon \sigma_{\mathrm{g}}^{2}\right] = [10 / 1.61,10^{*}1.61] = [6.2,</span> 16.1] meaning we would have very high confidence that in this case the flow of <span class="sumi-math math-inline">\mathrm{CO}_{2}</span> would be in this range, or -40% to +60% of the original 10 kg.</p>
+<h2 id="limitations-of-the-pedigree-matrix-approach">Limitations of the Pedigree Matrix Approach<a class="headerlink" href="#limitations-of-the-pedigree-matrix-approach" title="Permanent link">&para;</a></h2>
+<p>Critics of the pedigree approach have noted that despite its broad and simple applicability, it sets arbitrary bounds on uncertainty based on the DQI scores and provides only implicit treatment of uncertainty. It does not use real data and effectively assumes the inventory data in the original process is certain. As such, using it as a basis for more advanced uncertainty assessment (such as simulation, shown below) creates the impression that the uncertainty assessment is more substantive than it really is. The method would yield the exact same representation of uncertainty for two processes with the same data quality (even if there was more variability for one of them). For practitioners with access to multiple data sources and/or the ability to perform direct uncertainty assessment, the pedigree matrix approach may be unnecessary.</p>
+<p>Software packages like SimaPro implement the PMA method for ecoinvent endogenously. For example, in advanced versions of SimaPro that include uncertainty assessment, each of the ecoinvent processes contains a data quality rating (i.e., the series of 5 values).</p>
+<p>However, these ratings may or may not be relevant when considering the re-use of an ecoinvent LCI dataset for a specific process for a particular study (you might want to otherwise modify the 5 values for your own purposes).</p>
+<h2 id="copied-from-chapter-3-keep-here-where">Copied from Chapter 3.. keep here? Where?<a class="headerlink" href="#copied-from-chapter-3-keep-here-where" title="Permanent link">&para;</a></h2>
+<h2 id="deterministic-and-probabilistic-lcca-keep-in-chapter-3-or-here">Deterministic and Probabilistic LCCA – keep in chapter 3 or here?<a class="headerlink" href="#deterministic-and-probabilistic-lcca-keep-in-chapter-3-or-here" title="Permanent link">&para;</a></h2>
+<p>Our examples so far, as well as many LCCAs (and LCAs, as we will see later) are <strong>deterministic</strong>. That means they are based on single, fixed values of assumptions and parameters but more importantly it suggests that there is no chance of risk or uncertainty that the result might be different. Of course it is very rare that there would be any big decision we might want to make that lacks risk or uncertainty. <strong>Probabilistic or stochastic</strong> models are built based on some expected uncertainty, variability, or chance.</p>
+<p>Let us first consider a hypothetical example of a deterministic LCCA as done in DOT (2002). The example considers two project alternatives (A and B) over a 35-year timeline. Included in the timeline are cost estimates for the life cycle stages of initial construction, rehabilitation, and end of use. An important difference between the two alternatives is that Alternative B has more work zones, which have a shorter duration but that cause inconvenience for users, leading to higher user costs as valued by their productive time lost. Following the five-step method outlined above, DOT showed these values:</p>
+<p>Without discounting, we could scan the data and see that Alternative A has fewer periods of disruption and fairly compact project costs in three time periods. Alternative B’s cost structure (for both agency and user costs) is distributed across the analysis period of 35 years. Given the time value of money, however, it is not obvious which might be preferred.</p>
+<p>At a 4% rate, the discounting factors using Equation 3-1 for years 12, 20, 28, and 35 are 0.6246, 0.4564, 0.3335, and 0.2534, respectively. Thus for Alternative A the discounted life cycle agency costs would be \$31.9 million and user costs would be \$22.8 million. For Alternative B they would be \$28.3 million and \$30.0 million, respectively. As DOT (2002) noted in their analysis, “Alternative A has the lowest combined agency and user costs, whereas Alternative B has the lowest initial construction and total agency costs. Based on this information alone, the decision-maker could lean toward either Alternative A (based on overall cost) or Alternative B (due to its lower initial and total agency costs). However, more analysis might prove beneficial. For instance, Alternative B might be revised to see if user costs could be reduced through improved traffic management during construction and rehabilitation.”</p>
+<p>For big decisions like that in the DOT example, one would want to consider the ranges of uncertainty possible to ensure against a poor decision. Building on DOT’s recommendation, we could consider various values of users’ time, the lengths of time of work zone closures, etc. If we had ranges of plausible values instead of simple deterministic values, that too could be useful. Construction costs and work zone closure times, for example, are rarely much below estimates (due to contracting issues) but in large projects have the potential to go significantly higher. Thus, an asymmetric range of input values may be relevant for a model.</p>
+<p>We could also use probability distributions to represent the various cost and other assumptions in our models. By doing this, and using tools like Monte Carlo simulation, we could create output distributions of expected life cycle cost for use in LCCA studies.</p>
+<p>The use of such methods to aid in uncertainty assessment are discussed in the Advanced Material at the end of this chapter.</p>
+<h2 id="process-matrix-based-example-with-ranges">Process Matrix-based Example with Ranges<a class="headerlink" href="#process-matrix-based-example-with-ranges" title="Permanent link">&para;</a></h2>
+<p>Despite demonstrating how to use ranges, the examples above have been limited by using only process flow diagrams as opposed to process matrix approaches, which were shown to be more comprehensive in Chapter 9.</p>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<p>Ciroth, A., Muller, S., Weidema, B. et al., Int J Life Cycle Assess (2013) 21: 1338. doi:10.1007/s11367-013-0670-5</p>
+<p>Weidema &amp; Wesnæs, Weidema, Bo Pedersen, and Marianne Suhr Wesnæs. “Data quality management for life cycle inventories—an example of using data quality indicators.” Journal of cleaner production 4.3 (1996): 167-174.</p>
+<p>Weidema B P, Bauer C, Hischier R, Mutel C, Nemecek T, Reinhard J, Vadenbo C O, Wernet G, Overview and methodology: Data quality guideline for the ecoinvent database version 3, ecoinvent report no. 1 (v3), St. Gallen, 2013.</p>
+<h2 id="advanced-material-for-chapter-11-probabilistic-methods-and-simulation">Advanced Material for Chapter 11: Probabilistic Methods and Simulation<a class="headerlink" href="#advanced-material-for-chapter-11-probabilistic-methods-and-simulation" title="Permanent link">&para;</a></h2>
+<p>Better to leave this in the chapter (left at the end for easy way to skip) or do the usual thing and move it to advanced material for chapter?</p>
+<p>Finally, in this section, we discuss the most complex approach to managing uncertainty. In this section, we use data from various sources to generate probability distributions for inputs, and then use spreadsheets or other techniques to track the effect of these probabilities through the model to generate results that also have probability distributions.</p>
+<p>If we are trying to convince a stakeholder that the results of our LCA are “good enough to support their decision” then the final possible step discussed relates to considering the available data by creating probabilistic distributions of data instead of point estimates or ranges. By doing this, we explicitly aim to create models where the output could support a probabilistic assessment of the magnitude of a hot spot, or the percentage likelihood that Product A has less impact than Product B.</p>
+<p>Relatively Basic</p>
+<p>Type 1 vs type 2 error, etc.</p>
+<p>Trying to get a mean value to help with reporting, but still using the whole distribution..</p>
+<p>Aranya’s comments:</p>
+<h2 id="for-case-2">for case 2)<a class="headerlink" href="#for-case-2" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p>When the uncertainty is really large, and spans across an order of magnitude like in the case of Kim’s biofuel work. Uncertainty becomes important while comparing LCA results to other baselines, and you need to get a good understanding of what drives the underlying uncertainties and variabilities, and whether this can be reduced either through technical improvements or policy decisions.</p>
+</li>
+<li>
+<p>When the uncertainty isn’t as significant, but the difference between life cycle results and a baseline is much smaller - like in the case of our fossil fuel uncertainty results. The difference between CNG and gasoline life cycle emissions for transport is small on average, \~5%, but this isn’t a robust enough result since the difference is not statistically significant. So, it isn’t a good idea to make any decisions based on those comparisions.</p>
+</li>
+</ol>
+<p>The most commonly used approach is a Monte Carlo simulation to include key uncertainties in inputs parameters to the LCA model. I think this method can be extended to decision-support frameworks as well. For example, if you used an optimization model and one of your objectives or constraints was an environmenta life cycle metric, you could still incorporate these uncertainties to identify robust ‘optimal’ solutions wherever possible. i.e. solutions that work across all or most of the scenarios that characterize uncertainty in the LCA ‘space’.</p>
+<h2 id="from-cfl">From CFL:<a class="headerlink" href="#from-cfl" title="Permanent link">&para;</a></h2>
+<p>My first thought is that there should maybe two distinct sections: one talking about the importance of considering uncertainty and variability in LCA and discussing ideal ways to do and communicate that analysis, and a second discussing the data availability issues that you’ll likely face in reality and what can be done other than ignore uncertainty altogether.</p>
+<p>In the second part, specific questions to address are:</p>
+<p>1) Are the default distributions in LCI databases like ecoinvent for variability or uncertainty? How valid/useful/reliable are they?</p>
+<p>2) If you only have a single point value for each measurement, is there any rule of thumb for estimating distributions (e.g. always use normal or lognormal, with a mean at your point value and a standard deviation of X of your point value where X=0.5 for fuel use, 0.2 for mining and extraction, 0.35 for agricultural process, etc.... does this kind of guidance exist?)</p>
+<p>3) What if you have direct measurements from one process (that your company owns) but have to rely on literature or an LCI database for the rest of the life-cycle. Do you assume point values for all of the latter processes but do some analysis using the variability in your own processes? Can you combine ecoinvent default distributions with directly measured distributions?</p>
+<p>4) What if you find multiple point values in literature for a process, but they are for slightly different processes. Could these be used to develop a range for a uniform distribution for a Monte Carlo analysis or are they better used as end points of a range and the whold LCI built using one and then the other? Is this a better estimate for uncertainty or variability?</p>
+<p>5) Alternatively, is it better to not do any uncertainty analysis, but identify some categories of stakeholders and do some what-if scenarios (what is distances doubled, what if the two major processes were half as efficient) and see under what conditions certain types of impacts increase substantially, or become the majority contributor to the single score impact, or one product becomes preferred in a comparative LCA.</p>
+<p>Essentially, if you don’t really have good data for all processes, is there anything that you can do to get a valid estimate of variability or uncertainty instead of just not doing it?</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/ch11/lca-image-129-8361b708.jpg" /></p>
+<p>Figure 11-4: General Diagram for Model with Probabilistic Inputs and Results</p>
+<p>To numerically estimate the uncertainty of environmental impacts, Monte Carlo simulation is usually employed. Several steps are involved:</p>
+<p>The underlying distributions, correlations, and distribution parameters are estimated for each input–output coefficient, environmental impact vector, and required sector output. Correlations refer to the interaction of the uncertainty for the various coefficients.</p>
+<p>Random draws are made for each of the coefficients in the EIO-LCA model.</p>
+<p>The environmental impacts are calculated based on the random draws.</p>
+<p>Steps 2 and 3 are repeated numerous times. Each repetition represents another observation of a realized environmental impact. Eventually, the distribution of environmental impacts can be reasonably characterized.</p>
+<p>Steps 2–4 in this process rely heavily upon modern information technology, as they involve considerable computation. Still, the computations are easily accomplished on modern personal computers. Appendix IV illustrates some simulations of this type on a small model for interested readers.</p>
+<p>Step 1 is the difficulty in applying this method. We simply do not have good information about distributions, correlations, and the associated parameters for input–output matrices or environmental impact vectors. Over time, one hopes that research results will accumulate in this area.</p>
+<p>A simpler approach to the analysis of uncertainty in comparing two alternatives is to conduct a sensitivity analysis; that is, to consider what level some parameter would have to attain in order to change the preference for one alternative.</p>
+<p>Mullins curves / -probabilities of drawing incorrect conclusions about signs (pos or neg) or comparisons.</p>
+<p>Troy: Finally, I would say the field seems to be moving toward more detailed models based on stock datasets built up over time. These will reduce some sources of variability within LCA results and facilitate the calculation of end point metrics practitioners tend not to use very often at present, ie DALYs.</p>
+<p>Add text on meta-analyses (eg JIE special issue?)</p>
+<p>Add section on MIT’s triage method (see Jeremy’s “uncertainty barriers” slides)? – also consider the metrics of percent difference, etc…</p>
+<p>Still deciding - Move stochastic text from Chapter 3 back here too? Pretty big jump for chap 3 as is..</p>
+<p>Advanced Material – how does SimaPro do Uncertainty?</p>
+<p>This is text from the NRC Sustainability committee report for EPA, have permission to include if needed. Pasted.. not sure if it’s the most current version but likely close..</p>
+<p>Scott Matthews and Indy Burke</p>
+<p>Case Study– Biofuels (merged with hypoxia)</p>
+<h2 id="1-brief-statement-of-the-issue-or-problem">1. Brief statement of the issue or problem<a class="headerlink" href="#1-brief-statement-of-the-issue-or-problem" title="Permanent link">&para;</a></h2>
+<p>The promotion and adoption of higher levels of biofuels caused significant attention with respect to their sustainability as compared to the incumbent, petroleum-based fuels. The relevant issues crossed economic, social, and environmental pillars. Economic issues included aspects such as the relative net economic benefits to consumers when consuming biofuels, the differences in location of production of the fuel (i.e., domestic versus imported), moderation of oil prices, and job creation. Social issues included potential reductions in poverty levels and the equity of using land and crops for fuel instead of food. Environmental issues included the relative energy and emissions performance of the various fuels, potential effects for hypoxia in the Gulf of Mexico, and land use. In the end, EPA and other agencies promoted various biofuels as viable alternatives to petroleum-based fuels.</p>
+<h2 id="2-background">2. Background<a class="headerlink" href="#2-background" title="Permanent link">&para;</a></h2>
+<p>Biofuels have existed as alternatives for decades, including early work on vegetable oil-based diesel and cornbased ethanol. However production levels had been modest during these periods.</p>
+<p>Debates on the US Energy Independence and Security Act (EISA) of 2007, which proposed large targets in the billions of gallons for various biofuels, were initiated because of the various tradeoffs related to aspects in the various pillars listed above. Specific concerns were raised about the energy balance of ethanol production, the possibility of increased hypoxia in the Gulf of Mexico from fertilizer runoff into the Mississippi River basin, and the relative carbon emissions of the fuels.</p>
+<p>Through EISA and the Energy Policy Act of 2005, EPA was given the authority, through OTAQ, to set regulations in support of a national Renewable Fuel Standard (RFS). Amongst the support activities needed under RFS, EPA had to set the baseline GHG emissions of petroleum-based gasoline as well as alternative corn- and cellulosic-based ethanol, to ensure that the alternatives would meet 20% and 60% reductions in GHG emissions, respectively, compared to gasoline.</p>
+<p>In EPA’s supporting documentation of the EISA/RFS standard they provided estimates of the life cycle carbon emissions of petroleum-based gasoline as well as for bio-based feedstocks. In support of the requirements of the standard, they provided deterministic values for the carbon emissions of each fuel such that biofuels had 20% lower emissions than gasoline.</p>
+<p>An important issue tackled in the RIA for RFS2 was the modeling of emissions from so-called “indirect land use change” (ILUC), which considers broader effects of agricultural soil disruption around the world as a result of local decisions about how to use land. For example, if diverting corn to the fuel market (instead of food) in the US would be expected to lead to increased demand and use for corn cropland in other parts of the world, that land would be disrupted by agricultural processes, leading to higher GHG emissions, attributed back to the source decision. Consideration of ILUC is uncertain but generally has large effects on estimates of GHG emissions.</p>
+<p>(MWG comment on previous paragraph: “Actually they assume a constant demand with a decreased supply. This induces corn production elsewhere which can (1) displace current crops, (including pasture) or (2) place non ag land into production.”</p>
+<p>Nutrient loading in the Mississippi River Basin and subsequent hypoxia of the Gulf of Mexico represents a critical social and environmental issue that EPA confronts. EPA has led the interagency Mississippi River Gulf of Mexico Watershed Nutrient Task Force, which developed the science and created action plans for reducing nutrient loading in support of goals for reducing the hypoxic zone in the Gulf to 5,000 square kilometers by 2015. This would be accomplished by influencing nutrient loading sources like agricultural land, urban stormwater and septic systems, soil erosion, and industrial/municipal sources. Each of the states involved conducted a scientific assessment and developed a strategy for nutrient reduction. Many of the states engaged stakeholders who have been working on these issues in the development of their strategies.</p>
+<h2 id="3-applicable-tools-and-approaches">3. Applicable tools and approaches<a class="headerlink" href="#3-applicable-tools-and-approaches" title="Permanent link">&para;</a></h2>
+<p>Managing the interests of the various parties requires approaches to combine stakeholder concerns. Benefitcost analysis methods were used to consider net benefits including differences in prices of fuels and vehicle fuel economy. Sufficiently appreciating the complexity of the carbon emissions of biofuels as a replacement for petroleum-based fuels requires life cycle assessment. Considering the uncertainty of life cycle carbon emissions, as well as estimating the downstream impacts for hypoxia in the Gulf requires risk assessment methods.</p>
+<h2 id="4-how-have-tools-been-used-by-epa-how-have-outcomes-reflected-analytic-results">4. How have tools been used by EPA / how have outcomes reflected analytic results<a class="headerlink" href="#4-how-have-tools-been-used-by-epa-how-have-outcomes-reflected-analytic-results" title="Permanent link">&para;</a></h2>
+<p>The regulatory impact assessment (RIA) supporting RFS was arguably the largest investment of time and effort by the US government to date involving incorporation of life cycle assessment (LCA) into public policy. EPA’s effort found various life cycle GHG emissions values for the various fuels in existing literature (including relatively large ranges of values), but EPA inevitably “chose” a series of life cycle emissions factors for the fuels. These were all deterministic, fixed-point values, and were those that would form the basis of future decisions on whether fuels met the standard. For example, the values of 93 grams of CO2-equivalent emissions per MJ (g/MJ) and 75 g/MJ were determined for the baseline of gasoline and corn-based ethanol, respectively. The corn ethanol value determined barely meets the 20% reduction called for in EISA. Subsequent studies since the original RIA have added official EPA baseline values for various other fuels (e.g., grain sorghum for ethanol). Of course, the issue of ILUC has a dramatic effect on the carbon emissions of biofuels, changing a roughly 60% reduction for corn ethanol into only 20%.</p>
+<h2 id="5-how-has-uncertainty-been-treated">5. How has uncertainty been treated<a class="headerlink" href="#5-how-has-uncertainty-been-treated" title="Permanent link">&para;</a></h2>
+<p>The resulting LCA values provided by EPA were deterministic “point estimate” results, which is a typical outcome in such studies. While there was underlying variability and uncertainty in the available data, only a single result was published. These results were not explicitly expressed as “means of a probabilistic distribution” or otherwise mentioned as probabilistically based. Emerging work in LCA, though, more robustly considers uncertainty and variability in system results.</p>
+<p>In using the EPA “Green Book” the use of LCA and risk analysis would not necessarily be linked. In assessing the impacts of RFS2, neither tool alone would be sufficient to provide the framework needed to understand the implications with respect to GHG emissions of various fuel systems.</p>
+<h2 id="6-how-have-tradeoffs-been-evaluated">6. How have tradeoffs been evaluated<a class="headerlink" href="#6-how-have-tradeoffs-been-evaluated" title="Permanent link">&para;</a></h2>
+<p>Many tradeoffs exist in the consideration of alternatives to petroleum-based fuels. While many different impacts were considered in the RIA for RFS (lifecycle GHG emissions; criteria, air toxic, ozone, PM emissions; economics; impacts on costs; and water use), no explicit tradeoff analysis was performed.</p>
+<h2 id="7-what-tools-do-other-involved-agencies-use-europeothers">7. What tools do other involved agencies use? Europe/others?<a class="headerlink" href="#7-what-tools-do-other-involved-agencies-use-europeothers" title="Permanent link">&para;</a></h2>
+<p>The California Air Resources Board (CARB) in support of their own low-carbon fuel standard (LCFS) as well as other states and countries performed similar LCA modeling of lifecycle GHG emissions for fuels. None reported full probabilistic results with respect to carbon emissions.</p>
+<h2 id="8-how-could-tools-have-been-used-what-tools-are-needed">8. How could tools have been used / what tools are needed?<a class="headerlink" href="#8-how-could-tools-have-been-used-what-tools-are-needed" title="Permanent link">&para;</a></h2>
+<p>Not just from a sustainability perspective, but also from a policy analysis perspective, it is important to consider more than just single, deterministic “point values”, as many components of the system have various possible resulting emissions rather than a single value. By using ranges and probability distributions representing potential values, a simulation can be performed to better assess the likely comparative performance of multiple fuels.</p>
+<p>In the end, such robust analysis methods could better support an assessment of the performance of a renewable fuels policy. Stated in other words, given the probability distributions representing ranges of performance, a risk analysis could assess the likelihood that a fuel could meet the policy target of promoting a 20% reduction from the baseline of petroleum-based fuel.</p>
+<p>Figure 1 summarizes estimated probabilities of the carbon intensity across the life cycle of various transportation fuels. As noted above, LCAs often only use or report a single value from such a distribution (e.g., the mean), but may not have done the underlying analysis to create the distribution and only considered a single value. Given the “baseline” of gasoline emissions to be compared, Figure 1 shows that various sources of biofuels may end up with emissions close to gasoline in terms of carbon intensity, but also shows that mean values may differ by the amounts required in the RFS.</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/ch11/lca-image-130-aa1bdb66.jpg" /></p>
+<p>FIGURE 1: Probability distributions of estimated carbon intensity of various petroleum-based and biofuels. For biofuels, two modeled cases are presented: full life cycle and life cycle without ILUC. Source: Kocoloski 2013</p>
+<p>Figure 2 uses the full distribution of carbon intensities for all fuels compared to gasoline in order to represent the chance that particular sources of biofuels (e.g., points on the distribution in Figure 1) may not meet the reduction standard set forth in the RIA. The resulting display of the “risk of policy failure” shows the effect of the uncertainty inherent in the data, given the relatively large uncertainties in the emissions. Since the RIAs inevitably focused on use of the mean values, such analysis was not done in the RIA.</p>
+<p>RIAs are a great place to incorporate sustainability into decision making, as they provide comprehensive opportunities to think broadly.</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/ch11/lca-image-131-118a00eb.jpg" /></p>
+<p>FIGURE 2: Probability that biofuel emissions are below those of gasoline (at 0%) or are below some policy target. EISA targets for corn fuels are 20% reduction and for cellulosic fuels are 60% (shown with vertical lines). Two modeled cases are presented: full life cycle and life cycle without ILUC. Source: Mullins 2010.</p>
+<p>MWG comment: “Just to be exact. Data from the figure about was not used to generate this curve. This was Kim’s versus Aranya’s values. The gasoline value in Kocoloski was updated to include gasoline from oilsands. No one could notice a real difference though.”</p>
+<p>Likewise, changes in crop choice and nutrient management practices in support of increased biofuel production targets could have been modeled using risk assessment methods to assess likely changes in the size of the hypoxic zone, as done in Costello (2009) and shown in Figure 3. Such modeling could suggest whether any reasonable alternatives could have a significant effect on hypoxia.</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/ch11/lca-image-132-c30287be.jpg" /></p>
+<p>Figure 3. Nitrate output within the MARB (colored bars, lefthand y-axis) and mean areal extent of hypoxia in the NGOM with “No Buffer” and “50% Buffer” (grey-scale bars, righthand y-axis). Nitrate output columns represent mean values and the 80% credible intervals from simulation modeling. The horizontal dashed line represents the 5000km<sup>2</sup> goal set for 2015. Source: Costello (2009).</p>
+<p>Additional “LCA for policy” applications could be expected in the future, for example by broader considerations of CO2 limits for energy generation units that consider upstream methane emissions for natural gas-fired power plants. They could follow similar expanded methods as described above.</p>
+<h2 id="9-what-considerations-could-be-added-by-a-sustainability-approach-that-were-not-previously-included">9. What considerations could be added by a sustainability approach that were not previously included?<a class="headerlink" href="#9-what-considerations-could-be-added-by-a-sustainability-approach-that-were-not-previously-included" title="Permanent link">&para;</a></h2>
+<p>While EPA’s strategies have engaged some of the sustainability tools (e.g. stakeholder engagement), there may be additional opportunities for application of sustainability approaches across the hierarchy of scales that could result in practices and policies to improve water quality. For instance, cost-benefit analysis of nutrient management approaches for individual farms or watershed aggregations of farms could provide important information for outreach that might influence conservation strategies. Ecosystem services valuation that address the trade-offs between land management practices and water quality improvements at local to regional and entire continental scales could potentially lead to the development of markets to provide incentives for both non-point and point sources reduction.</p>
+<h2 id="i-wasnt-sure-whether-we-were-going-to-have-in-line-recommendations-at-end-of-chapter-etc">(I wasn’t sure whether we were going to have in-line recommendations, at end of chapter, etc.)<a class="headerlink" href="#i-wasnt-sure-whether-we-were-going-to-have-in-line-recommendations-at-end-of-chapter-etc" title="Permanent link">&para;</a></h2>
+<p><strong>Recommendation</strong>: Represent LCA values and results as distributions, not point estimates, and/or explicitly</p>
+<p>discuss whether output values are means of a distribution.</p>
+<h2 id="references_1">References<a class="headerlink" href="#references_1" title="Permanent link">&para;</a></h2>
+<p>Kimberley A. Mullins, W. Michael Griffin, And H. Scott Matthews, “Policy Implications of Uncertainty in Modeled Life-Cycle Greenhouse Gas Emissions of Biofuels”, ES&amp;T, 2010.</p>
+<p>Kocoloski, M., Mullins, K. A., Venkatesh, A., and Griffin, W. M. (2013) Addressing uncertainty in life-cycle carbon intensity in a national low-carbon fuel standard. Energy Policy 56, 41–50.</p>
+<p>Chris Costello, W. Michael Griffin, Amy Landis, and H. Scott Matthews, “Impact of Biofuel Crop Production on the Formation of Hypoxia in the Gulf of Mexico”, Environmental Science &amp; Technology, 2009, 43 (20), pp. 7985–7991. DOI: 10.1021/es9011433, 2009.</p>
+<p>EXTRA PAGE FOR FORMATTING</p>
+        </div>
+<footer class="sumi-article-footer">
+  <nav class="sumi-pager" aria-label="Previous / Next">
+    <a class="sumi-pager-prev" href="../ch10/" rel="prev"><span class="sumi-pager-label"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Previous</span><span class="sumi-pager-title">10 Life Cycle Impact Assessment</span></a>
+    <a class="sumi-pager-next" href="../ch12/" rel="next"><span class="sumi-pager-label">Next<svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="sumi-pager-title">12 Advanced Hybrid Hotspot and Path Analysis</span></a>
+  </nav>
+</footer>
+      </article>
+    </main>
+    <aside class="sumi-rail" aria-label="On this page">
+      <div class="sumi-rail-inner">
+        <div class="sumi-rail-title">On this page</div>
+        <nav class="sumi-toc"><ul>
+  <li><a href="#whats-here-is-text-that-might-not-belong-in-the-flow-of-chapter-7-and-will-likely-get-moved-to-other-chapters-check-if-its-in-chap-7-or-not-before-deleting" data-level="2">whats here is text that might not belong in the flow of Chapter 7 – and will likely get moved to other chapters. Check if its in Chap 7 or not before deleting.</a>
+  </li>
+  <li><a href="#semi-quantitative-uncertainty-via-pedigree-matrix-using-data-quality-indicators" data-level="2">Semi-Quantitative: Uncertainty Via Pedigree Matrix Using Data Quality Indicators</a>
+  </li>
+  <li><a href="#pma-step-1-qualitative-assessment-of-lci-data" data-level="2">PMA Step 1: Qualitative Assessment of LCI Data</a>
+  </li>
+  <li><a href="#pma-step-2-parameterization-of-assessment-scores" data-level="2">PMA Step 2: Parameterization of Assessment Scores</a>
+  </li>
+  <li><a href="#pma-step-3-calculation-of-geometric-mean-for-uncertainty" data-level="2">PMA Step 3: Calculation of geometric mean for uncertainty</a>
+  </li>
+  <li><a href="#limitations-of-the-pedigree-matrix-approach" data-level="2">Limitations of the Pedigree Matrix Approach</a>
+  </li>
+  <li><a href="#copied-from-chapter-3-keep-here-where" data-level="2">Copied from Chapter 3.. keep here? Where?</a>
+  </li>
+  <li><a href="#deterministic-and-probabilistic-lcca-keep-in-chapter-3-or-here" data-level="2">Deterministic and Probabilistic LCCA – keep in chapter 3 or here?</a>
+  </li>
+  <li><a href="#process-matrix-based-example-with-ranges" data-level="2">Process Matrix-based Example with Ranges</a>
+  </li>
+  <li><a href="#references" data-level="2">References</a>
+  </li>
+  <li><a href="#advanced-material-for-chapter-11-probabilistic-methods-and-simulation" data-level="2">Advanced Material for Chapter 11: Probabilistic Methods and Simulation</a>
+  </li>
+  <li><a href="#for-case-2" data-level="2">for case 2)</a>
+  </li>
+  <li><a href="#from-cfl" data-level="2">From CFL:</a>
+  </li>
+  <li><a href="#1-brief-statement-of-the-issue-or-problem" data-level="2">1. Brief statement of the issue or problem</a>
+  </li>
+  <li><a href="#2-background" data-level="2">2. Background</a>
+  </li>
+  <li><a href="#3-applicable-tools-and-approaches" data-level="2">3. Applicable tools and approaches</a>
+  </li>
+  <li><a href="#4-how-have-tools-been-used-by-epa-how-have-outcomes-reflected-analytic-results" data-level="2">4. How have tools been used by EPA / how have outcomes reflected analytic results</a>
+  </li>
+  <li><a href="#5-how-has-uncertainty-been-treated" data-level="2">5. How has uncertainty been treated</a>
+  </li>
+  <li><a href="#6-how-have-tradeoffs-been-evaluated" data-level="2">6. How have tradeoffs been evaluated</a>
+  </li>
+  <li><a href="#7-what-tools-do-other-involved-agencies-use-europeothers" data-level="2">7. What tools do other involved agencies use? Europe/others?</a>
+  </li>
+  <li><a href="#8-how-could-tools-have-been-used-what-tools-are-needed" data-level="2">8. How could tools have been used / what tools are needed?</a>
+  </li>
+  <li><a href="#9-what-considerations-could-be-added-by-a-sustainability-approach-that-were-not-previously-included" data-level="2">9. What considerations could be added by a sustainability approach that were not previously included?</a>
+  </li>
+  <li><a href="#i-wasnt-sure-whether-we-were-going-to-have-in-line-recommendations-at-end-of-chapter-etc" data-level="2">(I wasn’t sure whether we were going to have in-line recommendations, at end of chapter, etc.)</a>
+  </li>
+  <li><a href="#references_1" data-level="2">References</a>
+  </li>
+</ul></nav>
+        <a class="sumi-rail-top" href="#"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>Back to top</a>
+      </div>
+    </aside>
+  </div><footer class="sumi-footer">
+  <div class="sumi-footer-inner">
+    <div class="sumi-footer-left">
+      <div class="sumi-credit">Built with <a href="https://github.com/mkdocs-ng/mkdocs" rel="noopener">MkDocs NG</a> and <a href="https://github.com/mkdocs-ng/mkdocs-sumi" rel="noopener">Sumi</a></div>
+    </div>
+    <div class="sumi-footer-right">
+      <button class="sumi-icon-btn" type="button" data-sumi-help aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg></button>
+    </div>
+  </div>
+</footer>
+  <dialog class="sumi-palette" aria-label="Search">
+  <div class="sumi-palette-box">
+    <div class="sumi-palette-input">
+      <svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+      <input type="search" autocomplete="off" spellcheck="false" placeholder="Search docs or run a command…" aria-label="Search" aria-controls="sumi-palette-results">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="sumi-palette-results" id="sumi-palette-results" role="listbox"></div>
+    <div class="sumi-palette-foot">
+      <span><kbd>↵</kbd> to open</span>
+      <span><kbd>↑</kbd><kbd>↓</kbd> to move</span>
+      <span><kbd>Esc</kbd> to close</span>
+    </div>
+  </div>
+</dialog>
+<dialog class="sumi-help" aria-label="Keyboard shortcuts">
+  <div class="sumi-help-box">
+    <div class="sumi-help-head"><strong>Keyboard shortcuts</strong><button class="sumi-icon-btn" type="button" data-close aria-label="Close"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <dl>
+      <dt><kbd data-mod>Ctrl K</kbd> <kbd>/</kbd></dt><dd>Open search and commands</dd>
+      <dt><kbd>t</kbd></dt><dd>Toggle dark mode</dd>
+      <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Previous / next page</dd>
+      <dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Previous / next heading</dd>
+      <dt class="sumi-width-item"><kbd>-</kbd> <kbd>=</kbd></dt><dd class="sumi-width-item">Narrower / wider text</dd>
+      <dt><kbd>o</kbd></dt><dd>Collapse or expand all</dd>
+      <dt><kbd>?</kbd></dt><dd>Show this help</dd>
+    </dl>
+  </div>
+</dialog>
+<dialog class="sumi-zoom" aria-label="Zoom image"></dialog>
+<div class="sumi-toast" role="status" aria-live="polite"></div><button class="sumi-to-top" type="button" aria-label="Back to top" title="Back to top" hidden><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+  <script>
+    window.sumi = {
+      base: "..",
+      page: "ch11/",
+      features: ["math"],
+      markdown: "../ch11.md",
+      search: "../search/search_index.json",
+      keyboard: true,
+      prefetch: true,
+      versions: null,
+      prev: "../ch10/",
+      next: "../ch12/",
+      edit: null,
+      nav: [{"t":"About the book","u":"ch00/","s":"Book"},{"t":"01 ","u":"ch01/","s":"Book"},{"t":"02 Quantitative and Qualitative Methods Supporting Life Cycle Assessment","u":"ch02/","s":"Book"},{"t":"03 Life Cycle Cost Analysis","u":"ch03/","s":"Book"},{"t":"04 The ISO LCA Standard: Goal and Scope","u":"ch04/","s":"Book"},{"t":"05 Data Acquisition and Management for Life Cycle Inventory Analysis","u":"ch05/","s":"Book"},{"t":"06 Analyzing Multifunctional Product Systems","u":"ch06/","s":"Book"},{"t":"07 Modeling and Communicating Uncertainty and Variability","u":"ch07/","s":"Book"},{"t":"08 Classroom Exercise to Motivate Input-Output and Matrix Based Methods","u":"ch08/","s":"Book"},{"t":"09 Learning Suggestions for Readers Who Skipped Chapter 8","u":"ch09/","s":"Book"},{"t":"10 Life Cycle Impact Assessment","u":"ch10/","s":"Book"},{"t":"11 ","u":"ch11/","s":"Book"},{"t":"12 Advanced Hybrid Hotspot and Path Analysis","u":"ch12/","s":"Book"}],
+      alternate: [],
+      suggest: [],
+      translations: [],
+      t: {"field_link":"Link to this entry","reading_width":"Reading width","width_standard":"Standard","width_wide":"Wide","width_full":"Full width","collapse_all":"Collapse all","shortcut_width":"Narrower / wider text","shortcut_collapse":"Collapse or expand all","search":"Search","search_placeholder":"Search docs or run a command…","search_no_results":"No results for","search_loading":"Loading index…","search_hint_open":"to open","search_hint_move":"to move","search_hint_close":"to close","pages":"Pages","commands":"Commands","on_this_page":"On this page","back_to_top":"Back to top","previous":"Previous","next":"Next","edit_page":"Edit this page","view_source":"View source","copy_markdown":"Copy as Markdown","copied":"Copied","view_markdown":"View as Markdown","open_in":"Open in {name}","print":"Print","page_actions":"Page actions","copy":"Copy","copy_code":"Copy code","toggle_theme":"Toggle dark mode","theme_light":"Light","theme_dark":"Dark","theme_auto":"System","menu":"Menu","close":"Close","navigation":"Navigation","skip_to_content":"Skip to content","last_updated":"Last updated","reading_time":"{n} min read","language":"Language","untranslated":"This page has not been translated yet, so it is shown in {language}.","version":"Version","repository":"Repository","keyboard_shortcuts":"Keyboard shortcuts","shortcut_search":"Open search and commands","shortcut_theme":"Toggle dark mode","shortcut_prev_next":"Previous / next page","shortcut_toc":"Previous / next heading","shortcut_help":"Show this help","built_with":"Built with {mkdocs} and {sumi}","not_found_title":"Page not found","not_found_text":"The page you are looking for does not exist or has moved.","go_home":"Go to the home page","blog":"Blog","all_posts":"All posts","tags":"Tags","posted_on":"Posted on","older_post":"Older post","newer_post":"Newer post","subscribe_rss":"Subscribe via RSS","releases":"Releases","latest":"Latest","prerelease":"Pre-release","archived":"Archived","download":"Download","asset":"Asset","size":"Size","checksum":"SHA-256","release_notes":"Release notes","old_version":"You are reading the documentation for an older version.","go_latest":"Go to the latest version","expand_all":"Expand all","zoom_image":"Zoom image","diagram_expand":"Expand diagram","blog_view":"Layout","blog_view_list":"List view","blog_view_cards":"Card view","diagram_source":"Copy diagram source","diagram_download":"Download SVG","cmd_toggle_theme":"Toggle light / dark","cmd_copy_markdown":"Copy this page as Markdown","copy_formatted":"Copy with formatting","cmd_copy_formatted":"Copy this page with formatting","cmd_view_markdown":"Open this page as Markdown","cmd_edit":"Edit this page","cmd_print":"Print this page","cmd_top":"Scroll to top","cmd_home":"Go to the home page","cmd_language":"Switch language: {name}","cmd_version":"Switch version: {name}","cmd_llms":"Open llms.txt","whole_site":"Whole site","print_title":"Printable edition","contents":"Contents","compare":"Bilingual view","compare_open":"Open bilingual view","compare_sync":"Sync scrolling","compare_failed":"This translation could not be loaded.","compare_approx":"Sections differ between the two pages, so they line up approximately.","feedback_title":"Was this page helpful?","feedback_yes":"Yes","feedback_no":"No","feedback_thanks":"Thanks for your feedback!","comments":"Comments","table_expand":"Expand table","zoom_in":"Zoom in","zoom_out":"Zoom out","zoom_reset":"Fit to window","share":"Share","copy_link":"Copy link","share_email":"Email","share_weibo":"Weibo","share_more":"More","share_wechat":"WeChat","share_wechat_hint":"Scan with WeChat to read or share it on your phone","share_qr":"QR code","share_qr_hint":"Scan to open this page on your phone","lang_suggest":"This page is also available in {name}.","lang_switch":"Switch to {name}","not_found_guess":"Perhaps you were looking for","status_new":"New","status_updated":"Updated","status_beta":"Beta","status_experimental":"Experimental","status_deprecated":"Deprecated"}
+    };
+  </script>
+  <script src="../assets/js/sumi.js" defer></script>
+</body>
+</html>

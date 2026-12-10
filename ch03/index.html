@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en" data-palette="auto" data-layout="docs" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Documentação do projeto LCA Book com MkDocs NG e Sumi"><link rel="canonical" href="https://example.com/ch03/"><link rel="prev" href="../ch02/"><link rel="next" href="../ch04/"><link rel="alternate" type="text/markdown" href="../ch03.md" title="Markdown"><link rel="alternate" type="text/plain" href="../llms.txt" title="llms.txt">
+  <link rel="icon" href="../assets/images/favicon.svg">
+  <meta name="generator" content="mkdocs-1.11.4, sumi">
+  <meta name="theme-color" content="#f8f7f4">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="03 Life Cycle Cost Analysis"><meta property="og:description" content="Documentação do projeto LCA Book com MkDocs NG e Sumi">
+  <meta property="og:site_name" content="Life Cycle Assessment: Quantitative Approaches for Decisions That Matter">
+  <meta property="og:locale" content="en_US"><meta property="og:url" content="https://example.com/ch03/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="03 Life Cycle Cost Analysis"><meta name="twitter:description" content="Documentação do projeto LCA Book com MkDocs NG e Sumi">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://example.com/#website","url":"https://example.com/","name":"Life Cycle Assessment: Quantitative Approaches for Decisions That Matter","description":"Documentação do projeto LCA Book com MkDocs NG e Sumi"},{"@type":"TechArticle","@id":"https://example.com/ch03/#article","headline":"03 Life Cycle Cost Analysis","url":"https://example.com/ch03/","inLanguage":"en","isPartOf":{"@id":"https://example.com/#website"},"mainEntityOfPage":"https://example.com/ch03/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Life Cycle Assessment: Quantitative Approaches for Decisions That Matter","item":"https://example.com/"},{"@type":"ListItem","position":2,"name":"03 Life Cycle Cost Analysis","item":"https://example.com/ch03/"}]}]}</script>
+  <title>03 Life Cycle Cost Analysis · Life Cycle Assessment: Quantitative Approaches for Decisions That Matter</title>
+  <script>
+    (function () {
+      var d = document.documentElement, p = d.dataset.palette, s = null;
+      try { s = localStorage.getItem('sumi.palette'); } catch (e) {}
+      var mode = s || p;
+      if (mode === 'auto' || !mode) mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.dataset.theme = mode;
+      if (mode === 'dark') document.querySelector('meta[name="theme-color"]').content = '#141413';
+      d.dataset.mdColorScheme = mode === 'dark' ? 'slate' : 'default';
+      d.classList.replace('no-js', 'js');
+      // The reader's own reading width, from an earlier visit.
+      try { var w = localStorage.getItem('sumi.width'); if (w === 'wide' || w === 'full') d.dataset.width = w; } catch (e) {}
+      // A page opened inside the bilingual view shows its content only.
+      if (window.name === 'sumi-pane') d.classList.add('sumi-pane');
+      // Material's `document$`, for scripts written as `document$.subscribe(fn)`:
+      // Sumi loads whole pages, so it calls `fn` once the page is ready.
+      if (!window.document$) window.document$ = { subscribe: function (fn) {
+        var f = typeof fn === 'function' ? fn : fn && fn.next;
+        if (f) {
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { f(document); });
+          else f(document);
+        }
+        return { unsubscribe: function () {} };
+      } };
+      // Material's storage helpers, used by its giscus and palette recipes; Sumi keeps no such state.
+      if (!window.__md_get) window.__md_get = function () { return null; };
+      if (!window.__md_set) window.__md_set = function () {};
+    })();
+  </script><style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style><script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/*\\.(zip|gz|tgz|xz|pdf|epub|whl|tar|dmg|exe|msi|apk|mp4|webm|mp3|png|jpe?g|gif|svg|webp|avif|json|xml|txt|md)"}}, {"not": {"selector_matches": "[download], [target], [rel~=nofollow], [data-no-prefetch]"}}]}, "eagerness": "moderate"}]}</script>
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/sumi.css"><link rel="stylesheet" href="../stylesheets/extra.css">
+</head>
+<body>
+  <a class="sumi-skip" href="#content">Skip to content</a><header class="sumi-header">
+  <div class="sumi-header-inner">
+    <button class="sumi-icon-btn sumi-menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+    <a class="sumi-brand" href="../" aria-label="Life Cycle Assessment: Quantitative Approaches for Decisions That Matter">
+      <svg class="sumi-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--sumi-accent)"/><path d="M22.6 10.2a9 9 0 1 0 1.9 7.6" fill="none" stroke="#fff" stroke-width="3.1" stroke-linecap="round"/><circle cx="23.7" cy="13.2" r="1.7" fill="#fff"/></svg>
+      <span class="sumi-brand-name">Life Cycle Assessment: Quantitative Approaches for Decisions That Matter</span>
+    </a>
+    <nav class="sumi-tabs-nav" aria-label="Navigation">
+      <a class="sumi-tab-link is-active" href="../ch00/" aria-current="page">Book</a>
+    </nav>
+    <div class="sumi-header-tools">
+      <button class="sumi-search-btn" type="button" data-sumi-palette aria-label="Search">
+        <svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><span class="sumi-search-label">Search</span><kbd class="sumi-search-kbd" data-mod>Ctrl K</kbd>
+      </button>
+      <button class="sumi-icon-btn sumi-theme-btn" type="button" data-sumi-theme aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="sumi-icon sumi-when-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="sumi-icon sumi-when-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+  </div>
+</header><div class="sumi-version-banner" hidden></div>
+  <div class="sumi-shell">
+<aside class="sumi-sidebar" id="sumi-sidebar" aria-label="Navigation">
+  <div class="sumi-sidebar-inner">
+    <ul class="sumi-nav-list sumi-sidebar-tabs">
+      <li class="sumi-nav-page"><a class="is-active" href="../ch00/">Book</a></li>
+    </ul>
+    <div class="sumi-sidebar-title">Book</div>
+    <nav class="sumi-nav"><ul class="sumi-nav-list" data-depth="1">
+    <li class="sumi-nav-page"><a href="../ch00/">About the book</a></li>
+    <li class="sumi-nav-page"><a href="../ch01/">01 </a></li>
+    <li class="sumi-nav-page"><a href="../ch02/">02 Quantitative and Qualitative Methods Supporting Life Cycle Assessment</a></li>
+    <li class="sumi-nav-page"><a href="./" aria-current="page" class="is-current">03 Life Cycle Cost Analysis</a></li>
+    <li class="sumi-nav-page"><a href="../ch04/">04 The ISO LCA Standard: Goal and Scope</a></li>
+    <li class="sumi-nav-page"><a href="../ch05/">05 Data Acquisition and Management for Life Cycle Inventory Analysis</a></li>
+    <li class="sumi-nav-page"><a href="../ch06/">06 Analyzing Multifunctional Product Systems</a></li>
+    <li class="sumi-nav-page"><a href="../ch07/">07 Modeling and Communicating Uncertainty and Variability</a></li>
+    <li class="sumi-nav-page"><a href="../ch08/">08 Classroom Exercise to Motivate Input-Output and Matrix Based Methods</a></li>
+    <li class="sumi-nav-page"><a href="../ch09/">09 Learning Suggestions for Readers Who Skipped Chapter 8</a></li>
+    <li class="sumi-nav-page"><a href="../ch10/">10 Life Cycle Impact Assessment</a></li>
+    <li class="sumi-nav-page"><a href="../ch11/">11 </a></li>
+    <li class="sumi-nav-page"><a href="../ch12/">12 Advanced Hybrid Hotspot and Path Analysis</a></li>
+</ul></nav>
+  </div>
+</aside>
+    <main class="sumi-main" id="content">
+      <article class="sumi-article">
+        <div class="sumi-article-top">
+<nav class="sumi-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><span>Book</span><svg class="sumi-icon sumi-crumb-sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li>
+    <li aria-current="page"><span>03 Life Cycle Cost Analysis</span></li>
+  </ol>
+</nav><div class="sumi-actions">
+  <button class="sumi-chip-btn sumi-copy-page" type="button" data-sumi-copy-page aria-label="Copy as Markdown" title="Copy as Markdown"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy as Markdown</span></button>
+  <div class="sumi-menu sumi-actions-menu">
+    <button class="sumi-icon-btn sumi-chip-icon" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Page actions" title="Page actions"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <ul class="sumi-menu-list sumi-menu-right" role="menu">
+      <li role="none"><button role="menuitem" type="button" data-sumi-copy-rich><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12v-1h6v1"/><path d="M11 17h2"/><path d="M12 11v6"/></svg>Copy with formatting</button></li>
+      <li role="none"><a role="menuitem" href="../ch03.md" target="_blank"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>View as Markdown</a></li><li role="none" class="sumi-width-item"><button role="menuitem" type="button" data-sumi-width><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 8 4 4-4 4"/><path d="M2 12h20"/><path d="m6 8-4 4 4 4"/></svg>Reading width<span class="sumi-menu-note" data-sumi-width-value>Standard</span></button></li>
+      <li role="none" hidden><button role="menuitem" type="button" data-sumi-collapse><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg><span>Collapse all</span><kbd class="sumi-menu-note">o</kbd></button></li>
+      <li role="none"><button role="menuitem" type="button" data-sumi-print><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>Print</button></li>
+      <li role="none"><a role="menuitem" href="../print/"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg>Printable edition · Whole site</a></li>
+    </ul>
+  </div>
+</div>
+        </div>
+        <details class="sumi-toc-inline">
+          <summary><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg><span>On this page</span><svg class="sumi-icon sumi-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <nav class="sumi-toc"><ul>
+  <li><a href="#learning-objectives-for-the-chapter" data-level="2">Learning Objectives for the Chapter</a>
+  </li>
+  <li><a href="#life-cycle-cost-analysis-in-the-engineering-domain" data-level="2">Life Cycle Cost Analysis in the Engineering Domain</a>
+  </li>
+  <li><a href="#discounting-future-values-to-the-present" data-level="2">Discounting Future Values to the Present</a>
+  </li>
+  <li><a href="#life-cycle-cost-analysis-for-public-projects" data-level="2">Life Cycle Cost Analysis for Public Projects</a>
+  </li>
+  <li><a href="#deterministic-and-probabilistic-lcca" data-level="2">Deterministic and Probabilistic LCCA</a>
+  </li>
+  <li><a href="#chapter-summary" data-level="2">Chapter Summary</a>
+  </li>
+  <li><a href="#references-for-this-chapter" data-level="2">References for this Chapter</a>
+  </li>
+  <li><a href="#further-reading" data-level="2">Further Reading</a>
+  </li>
+</ul></nav>
+        </details>
+        <div class="sumi-content sumi-prose" data-pagefind-body><h1 id="chapter-3-life-cycle-cost-analysis">Chapter 3 : Life Cycle Cost Analysis<a class="headerlink" href="#chapter-3-life-cycle-cost-analysis" title="Permanent link">&para;</a></h1>
+<p>In this chapter, we begin our discussion of life cycle analytical methods by overviewing the long-standing domain of life cycle cost analysis (LCCA). It is assumed that the reader already understands the concepts of costs and benefits – if not, a good resource is our companion ebook on civil systems planning (Hendrickson and Matthews 2013). The methods and concepts from this domain form the core of energy and environmental life cycle assessment that we will introduce in Chapter 4. We describe the ideas of first cost and recurring costs, as well as methods to transform the costs over the life of a product or project into the financial-only basis of common monetary units.</p>
+<h2 id="learning-objectives-for-the-chapter">Learning Objectives for the Chapter<a class="headerlink" href="#learning-objectives-for-the-chapter" title="Permanent link">&para;</a></h2>
+<p>At the end of this chapter, you should be able to:</p>
+<ol>
+<li>
+<p>Describe the types of costs that are included in a life cycle cost analysis.</p>
+</li>
+<li>
+<p>Assess the difference between one-time (first) costs and recurring costs.</p>
+</li>
+<li>
+<p>Select a product or project amongst alternatives based on life cycle cost.</p>
+</li>
+<li>
+<p>Convert current and future monetary values into common monetary units.</p>
+</li>
+</ol>
+<h2 id="life-cycle-cost-analysis-in-the-engineering-domain">Life Cycle Cost Analysis in the Engineering Domain<a class="headerlink" href="#life-cycle-cost-analysis-in-the-engineering-domain" title="Permanent link">&para;</a></h2>
+<p>Material, labor, and other input costs have been critical in the analysis of engineered systems for centuries. Studies of costs are important to understand and make decisions about product design as these will inevitably allow you to profit from a successful one. Separate from cost is the concept of benefit, which includes the value you would receive from an activity such as using a product. Many of the cost models used to support engineering decisions have been relatively simple, for example, summing all input costs and ensuring they are less than the funds budgeted for a project.</p>
+<p>Engineers have been estimating the total cost of operating a product or system over its life, also known as the <strong>life cycle cost</strong>, for decades. <strong>Life cycle cost analysis (LCCA</strong>) has been used to estimate and track lifetime costs of bridges, highways, other structures, and manufactured goods because important and costly decisions need to be made for efficient management of social resources used by these structures and goods. Early design and construction decisions are often affected by future maintenance costs. Given this history, LCCA has most often been used for decision support on relatively large-scale projects. It has also, however, been applied to individual products. LCCA is often performed as a planning tool early in a project but is also done during a project’s lifetime. We focus on LCCA because its economic focus across the various life cycle phases is very similar to the frameworks we will need to build for our energy and environmental life cycle models. If you can understand the framework, and follow the quantitative inputs and models used, you will better be able to understand LCA.</p>
+<p>The project that is already being undertaken or is already in place is typically referred to as the <strong>status quo</strong>. Key to the foundation of LCCA is a set of <strong>alternative designs</strong> (or <strong>alternatives</strong>) to be considered, which may vary significantly or only slightly from one another. These alternatives may have been created specifically in an attempt to reduce costs or may simply be alternatives deviating from an existing project design along non-cost criteria. The decision rule for life cycle costing is to choose the lowest cost option.</p>
+<p>With respect to the various costs that may be incurred across the life cycle, <strong>first (or initial) cost</strong> refers to costs incurred at the beginning of a project. First cost generally refers only to the expense of constructing or manufacturing as opposed to any overhead costs associated with designing a product or project – it is the ‘shovel in the ground’ or factory costs. While design and other overhead costs may be routinely ignored in cost analyses, and in LCA, they are real costs that are within the life cycle. <strong>Future costs</strong> refer to costs incurred after construction/manufacture is complete and typically occur months to years after. <strong>Recurring costs</strong> are those that happen with some frequency (e.g., annually) during the life of a project. In terms of accounting and organization, these costs are often built into a timeline, with first costs represented as occurring in ‘year 0’ and future/recurring costs mapped to subsequent years in the future. The sum of all these costs is the <strong>total cost</strong>. The status quo will often involve using investments that have already been made. The original costs of these investments are termed <strong>sunk costs</strong> and should not be included in estimation of the new life cycle cost of alternatives from the present period.</p>
+<p>Beyond civil engineering, LCCA also presents itself in concepts such as whole-life cost or total cost of ownership. Total cost of ownership (TCO) is used in the information technology industry to capture costs of purchasing, maintaining, facilities, training users, and keeping current a hardware-software system. TCO analyses have been popular for comparisons between proprietary software and open-source alternatives (e.g., Microsoft Office vs. OpenOffice) as well as for operating systems (Mac vs. Windows). However, not all decisions get made based on knowing the minimum TCO—despite many TCO studies showing lower costs, neither Mac nor OpenOffice have substantial market share. Before discussing LCCA in the context of some complex settings, let us first introduce a very simple but straightforward example that we will revisit throughout the book.</p>
+<p><strong>E-resource</strong>: In the Chapter 3 folder is a spreadsheet showing calculations for most of the Example problems in this chapter.</p>
+<p><strong>Example 3-1:</strong> Consider a family that drinks soda. Soda is a drink consisting of carbonated water, flavoring and (usually) sweetener. The family’s usual way of drinking it is buying 2-liter bottles of soda from a store at a price of \$1.50 each. An alternative is to make soda on demand with a home soda machine. The machine carbonates a 1-liter bottle of water, and the user adds a small amount of separately purchased flavor syrup to produce a 1-liter bottle of flavored soda. An advantage of a home soda machine is that it can be easily stored, and use of flavor bottles removes the need to purchase and store soda bottles (which are mostly water) in advance. Soda machines cost \$75 and come with several 1-liter empty bottles and a carbonation canister for 60 liters of water. Flavor syrup bottles cost \$5 and make 50 8-ounce servings (12 liters) of flavored soda. Additional carbonation canisters cost \$30.</p>
+<p><strong>Question:</strong> If the family drinks 2 liters of soda per week (52 per year), compare the costs of 2- liter soda bottles with the purchase of a soda maker and flavor bottles in the first year period.</p>
+<p><strong>Answer:</strong> The cost of soda from a store is \$1.50 * 1 = \$1.50 per week, or \$78 per year. Note that this cost excludes any cost of gasoline or time required for shopping. For the soda machine option, we need a soda machine (\$75) and sufficient flavor syrup bottles to make 104 liters of soda (about 9 bottles or \$45) and would use the entire first (free) carbonation canister and most of a second (\$30). Thus, the soda machine cost for the first year is \$75+\$45+\$30 =\$150. This cost also excludes any cost of water, gasoline, or time (as well as unused syrup or carbonation). Over a one-year period, the life cycle cost or total cost of ownership for a soda machine is almost double that of store-bought bottles. The soda machine provides additional benefit for those who dislike routine shopping or have a high value of their time, which we noted has not been included.</p>
+<p>We can use the methods of Chapter 2 to find breakeven values for the soda machine.</p>
+<p><strong>Example 3-2:</strong> Find the breakeven price of soda bottles in Example 3-1 compared to buying a soda machine over one year, without considering discounting.</p>
+<p><strong>Answer:</strong> The breakeven price is the price such that when we consider all of the costs for each option, they are exactly equal. The cost of soda bottles is \$72 per year less expensive than the machine. You could either divide \$72 by 52 bottles (i.e., \$1.38 cents per bottle) and add it to the current price, or about \$2.88/bottle) or explicitly solve for the price per bottle using the equation \$150=52 bottles * p, where p is the price per bottle. Again, we find that, at \$2.88 per bottle, purchased soda will cost the same as homemade soda over a one-year period.</p>
+<p>Beyond breakeven values, another metric to assess the feasibility of a project is to consider its <strong>payback period</strong>, which suggests the time until an investment pays for itself in terms of future savings. A simple formula for payback period (PP) is defined in Equation 3-1:</p>
+<p>PP = First Cost Investment / Annual Recurring Cost Savings</p>
+<p>(3-1)</p>
+<p><strong>Example 3-3:</strong> Assuming the cost of carbonation and syrup for making soda at home is instead \$73 per year, find the payback period for the soda machine in Example 3-1.</p>
+<p><strong>Answer:</strong> From Example 3-1, the first cost investment of the machine is \$75. Since the cost of 2-liter bottles is \$78 and the home soda costs are also \$73, the annual savings are (\$78-\$73) = \$5, so the payback period is \$75/\$5 = 15 years for the soda machine to be worthwhile. In practice there are other costs to making soda at home that were not considered. However, convenience or other factors may nonetheless make the soda machine an attractive investment.</p>
+<p>Some businesses use strict constraints on payback periods to help make financial decisions, such as requiring projects to pay for themselves within 2 years of making the investment. Such constraints allow an analyst to solve for necessary savings for an investment to know whether it is likely to be approved by management. LCCA and similar methods are increasingly being used to consider the value of energy efficiency improvements in the residential and commercial building sectors, such as by improving insulation.</p>
+<p><strong>Example 3-4:</strong> Consider a building owner interested in reducing the heating bill by paying a contractor to install blown-in insulation in exterior walls. If the contractor’s bid is for \$10,000, and the company has a 2-year payback rule for investments, how much savings is needed per month for the project to be approved?</p>
+<p><strong>Answer:</strong> Using Equation 3-1, the annual cost savings would need to be \$5,000. Over 2 years, the monthly savings would need to be about \$420.</p>
+<h2 id="discounting-future-values-to-the-present">Discounting Future Values to the Present<a class="headerlink" href="#discounting-future-values-to-the-present" title="Permanent link">&para;</a></h2>
+<p>While a full discussion of the need to convert future values to present values as a common monetary unit is beyond the scope of this chapter, this activity is shown to ensure that the time value of money is represented. There are many resources available to better understand the theory of such adjustments, including Au and Au’s Engineering Economics book (1992).</p>
+<p>In short, though, just like other values that are increased or decreased over time due to growth or decay rates, financial values can and should be adjusted if some values are in current (today’s) dollars and values in the future are given in then-current values. If that is the case, there is a simple method to adjust these values, as shown in Equation 3-2:</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_4_equation_2.jpg" /></p>
+<p>where P represents a value in present (today’s) dollars, F represents a value in future dollars, r is the percentage rate used to discount from future to present dollars, and n is the number of years between present and future. Equation 3-2 can be used to convert any future value into a present value. Equation 3-2 is usually used with constant dollars, which have been adjusted for the effects of inflation (not shown in this chapter). When values are plugged into Equation 3-2 the P or F results are referred to as present or future <strong>discounting factors</strong>. Thus, if r=5%, n=1, and a future value (F) of \$100 into Equation 3-2, we would get a present discounting factor of 0.952, which means the future value would be discounted by 4.8%.</p>
+<div class="highlight"><pre><span></span><code>Example 3-5: What is the present total cost over 5 years of soda made at home using the costs
+from Example 3-1 (ignoring unused syrup and carbonation) at a discount rate of 5%?
+Answer:     The table below summarizes the approximated costs for each of the five years.
+                    Year 0   Year 1  Year 2  Year 3   Year 4  Year 5
+      Soda Machine   $75       0       0       0        0       0
+      Flavor          -       $45     $45     $45      $45     $45
+      Carbonators     -       $30     $60     $60      $60     $60
+      Total          $75      $75     $105    $105    $105     $105
+The soda machine is bought at the beginning of Year 1 (a.k.a. Year 0) and costs $75. It does not
+need to be discounted as that is already in present dollars. It would cost $45 for flavor bottles in
+each Year 1 through 5. The first carbonator is free, but the second costs $30 in Year 1. Two are
+needed ($60) in every subsequent year. Thus, the present cost (rounded off to 2 significant digits
+with present discounting factors of 0.952, 0.907, 0.864, 0.823, and 0.784) is:
+Present Value of Cost = $75 + $75/1.05 + $105/1.052 + $105/1.053 + $105/1.054 + $105/1.055
+                  = $75 + $71 + $95 + $91 + $86 + $82 = about $500
+</code></pre></div>
+<p>Now that we have a slightly more rigorous way of dealing with costs over time, let us consider the advanced Example 3-6 comparing life cycle costs of two different new cars.</p>
+<div class="sumi-table">
+<table>
+<thead>
+<tr>
+<th>Example 3-6: Consider a new car purchase decision for someone deciding between a small sedan or a small hybrid electric vehicle. A key part of such a comparison is to assume that the buyer is considering otherwise equivalent vehicles in terms of features, size, and specifications. Given this constraint we compare a 2013 Toyota Corolla with a 2013 Toyota Prius. While the engines are different, the seating capacity and other functional characteristics are quite similar. Question: What are the total costs over 5 years for the two carsassuming 15,000 miles driven per year? Answer: Edmunds.com (2013) has a "True Cost to Own" calculator tool that makes this comparison trivial. Note that the site assumes the equivalent of financing the car, and the values are not discounted. Selecting just those vehicles and entering a zip code gives values that should look approximately like the values listed below. Even driving 15,000 miles per year, the Prius would be $5,000 more expensive than just buying a small, fuel-efficient Corolla. 2013 Toyota Corolla Year 1 Year 2 Year 3 Year 4 Year 5 Total Depreciation $2,766 $1,558 $1,370 $1,215 $1,090 $7,999 Taxes &amp; Fees $1,075 $36 $36 $36 $36 $1,219 Financing $572 $455 $333 $205 $74 $1,639 Fuel $1,892 $1,949 $2,007 $2,068 $2,130 $10,046 Insurance $2,288 $2,368 $2,451 $2,537 $2,626 $12,270 Maintenance $39 $410 $361 $798 $1,041 $2,649 Repairs $0 $0 $89 $215 $314 $618 Tax Credit $0 $0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>True Cost to Own $8,632 $6,776 $6,647 $7,074 $7,311 $36,440 2013 Toyota Prius Year 1 Year 2 Year 3 Year 4 Year 5 Total Depreciation $7,035 $2,820 $2,481 $2,200 $1,973 $16,509 Taxes &amp; Fees $1,919 $36 $36 $36 $36 $2,063 Financing $1,045 $830 $608 $375 $134 $2,992 Fuel $1,098 $1,131 $1,165 $1,200 $1,236 $5,830 Insurance $1,920 $1,987 $2,057 $2,129 $2,203 $10,296 Maintenance $39 $423 $381 $786 $1,784 $3,413 Repairs $0 $0 $89 $215 $314 $618 Tax Credit $0 $0</td>
+</tr>
+<tr>
+<td>True Cost to Own $13,056 $7,227 $6,817 $6,941 $7,680 $41,721</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The additional consideration of the time value of money suggests that we should have a more robust method to consider the payback period of investment, since future savings amounts have incrementally less value to us. The <strong>discounted payback period (DPP)</strong> is found by comparing the first cost of investment against the cumulative discounted cash flows of a project. Note that the measure expressed in Equation 3-1 is usually referred to as a simple payback period since it does not include the effects from the time value of money.</p>
+<div class="highlight"><pre><span></span><code>Example 3-7: If the insulation investment in Example 3-4 has a yearly savings of exactly
+$5,000 as needed for the simple payback period rule, and the discount rate is 10%, find the
+discounted payback period, assuming the savings occur at the end of each year.
+Answer:       In this case, the discounted value at the end of year 1 is $4,545 and the value at
+the end of year 2 is $4,132 (for a cumulative sum of $8,677). Given the first cost of $10,000, the
+project would not pay for itself as of the end of year 2. The discounted savings for year 3 is $3,757,
+and the cumulative savings is $12,434. The table below summarizes the savings for each of the
+three years.
+                                           Year 0    Year 1    Year 2    Year 3
+           Energy Savings                     -      $5,000    $5,000   $5,000
+           Discounted Energy Savings          -      $4,545    $4,132    $3,757
+           Cumulative Discounted Savings             $4,545    $8,677   $12,434
+It is clear the discounted payback period is between years 2 and 3. We can approximate the exact
+payback time by determining the fraction of time left needed to recoup the remaining part of the
+$10,000 after year 2, or $1,323/$3,757 = 0.35 years. Thus, the overall discounted payback period
+is 2.35 years. It is no surprise that the discounted payback period is higher than the simple
+payback period of 2 years, given that the future savings are worth less to us.
+</code></pre></div>
+<h2 id="life-cycle-cost-analysis-for-public-projects">Life Cycle Cost Analysis for Public Projects<a class="headerlink" href="#life-cycle-cost-analysis-for-public-projects" title="Permanent link">&para;</a></h2>
+<p>The examples above were all centered on life cycle costing for personal or individual decisions. However, as introduced, generally LCCA is applied to public projects such as buildings or infrastructure. Life cycle stages of infrastructure systems are like those we discussed in Chapter 1. They also rely on resource extraction and assembly, although infrastructure is generally constructed rather than manufactured. The use phase is occupation or use by the public. The use phase also involves maintenance, repair, or rehabilitation activities. The end-of-life phase is when it is demolished, either because it is no longer needed or is being replaced.</p>
+<p>LCCA is a useful tool to help assess how various decisions will affect cost. For example, a particular design may be adjusted, resulting in increased initial cost, in order to reduce planned maintenance costs. The design change could take the form of a planned increase in the expected time until rehabilitation, reduction in the actual expenditure at time of maintenance, or by changing the cost structure.</p>
+<p>LCCA also has a relatively large scope of stakeholder costs to include, accounting for both <strong>owner costs</strong> and <strong>user costs</strong> over the whole life cycle, as shown in Equation 3-3.</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_7_equation_4.jpg" /></p>
+<p>Owner costs are those incurred by the party responsible for the product or project, while user costs are incurred by the stakeholders who make use of it. For example, a state or local department of transportation may own a highway, but local citizens will be the users. The owner costs are straightforward to consider – they are the cost of planning and building the highway. The user costs might include the value of drivers’ time spent waiting in traffic (and thus, we have incentive to choose options which would minimize this cost). User costs may be quite substantial and a multiple or order of magnitude higher than the owner costs. Figure 3-1 organizes the various types of life cycle costs in rows and columns and shows example costs for a highway project. For products purchased by private parties, owner and user costs are the same category and do not need to be distinguished.</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_7_image_6.jpg" /></p>
+<details>
+<summary>image content</summary>
+
+Recurring
+Category        First
+Recurring
+Recurring
+(Year n)
+(Year 0)
+(Year 1)
+(Year 2)
+Financing
+Owner        Design
+Financing
+Financing
+Rehabilitation
+Construction
+Maintenance
+Maintenance
+Vehicle Use
+Vehicle Use
+Vehicle Use
+Tolls
+Tolls
+Tolls
+User
+Cost of Time
+Cost of Time
+Cost of Time
+Driving
+Driving
+Driving
+</details>
+
+<p>Figure 3-1: Example Life Cycle Cost Table for Highway Project</p>
+<p>LCCA focuses only on costs. While differences in costs between two alternatives may be considered ‘benefits’, true benefit measures are not used. In the end, LCCA generally seeks to find the least costly project alternative over the life cycle considering both owner and user costs. But since agency decision makers are responsible for the project over the long run, they could be biased towards selecting projects with minimum owner life cycle costs regardless of user costs since user costs are not part of the agency budget. This stakeholder difference will also manifest itself when we discuss LCA later in the book, as there may be limited benefits to a company making their product have a lower environmental impact if the consumer is the one who will benefit from it (e.g., if it costs more for the company to produce and perhaps reduces profits but uses less electricity in the use phase).</p>
+<p>Various government agencies suggest and expect LCCA practices to be part of the standard toolbox for engineers, planners, and decision makers. The US Federal Highway Administration (FHWA) has promoted LCCA since 1991 and the US Department of Transportation (DOT) created a Life Cycle Cost Analysis Primer (2002) to formalize their intentions to have engineers and planners use the tool in their practice. In this document, they describe the following steps in LCCA:</p>
+<ol>
+<li>
+<p>Establish design alternatives, including status quo</p>
+</li>
+<li>
+<p>Determine activity timing</p>
+</li>
+<li>
+<p>Estimate costs (agency and user)</p>
+</li>
+<li>
+<p>Compute life cycle costs (LCC)</p>
+</li>
+<li>
+<p>Analyze the results</p>
+</li>
+</ol>
+<p>While we have described most of these steps already, we emphasize them to demonstrate that LCCA does not end with simply determining the life cycle costs of the various alternatives. It is a multi-step process, and it ends with an expected conclusion and analysis, building upon the three-part system we introduced in Chapter 2. Such an analysis may reveal that the LCC of one of the alternatives is merely 1% less than the next best alternative, or that it is 50% less. It might also indicate that there is too much uncertainty in the results to make any conclusion. In the end, the analyst’s result may not be the one chosen by the decision maker due to other factors such as budgets, politics, or different assessments of the relative worth of the various cost categories. Regardless, the act of analyzing the results is a critical component of any analytical framework. But LCCAs are generally only focused on costs, and the estimation and technical rigor of the cost estimates is relatively small.</p>
+<p>A parallel technique to LCCA is called <strong>techno-economic analysis</strong> (TEA). As its name implies, it exists to help to assess the economic performance of technologies. A TEA model typically aims to determine a cost benchmark for a technology, and to compare that cost to other related technologies that already exist in the market. By doing so, it allows a head-to-head comparison to help assess how it might compete in a marketplace. If a TEA suggests an emerging technology at scale would still cost 10x that of an already commercialized technology, substantial investment from public or private sources would be needed to make it cost-competitive. TEA can thus be a useful tool for guiding such investments.</p>
+<p>In TEA, costs are typically classified as capital cost or operating costs. Capital costs are those associated with significant investments before production starts (and generally aligned with “first costs” in the LCCA nomenclature). Operating costs are those associated with maintaining production (and generally align with recurring costs above). Depending on the needs of the TEA, significant technical modeling may be needed of the novel and existing technologies in engineering software (e.g., ASPEN or related tools) to ensure all relevant technical parameters such as feed rates, purity, and heat exchanges are included. The key to comparative TEAs is in defining a functional unit (e.g., “cost per kg of hydrogen produced”) that is common across systems. A good recent example of a broad TEA of various systems is the U.S. Department of Energy’s comparative assessment of hydrogen production technologies (Lewis 2022). Full details of both LCCA and TEA are beyond the scope of this chapter, but additional resources are available at the end of this chapter if interested.</p>
+<h2 id="deterministic-and-probabilistic-lcca">Deterministic and Probabilistic LCCA<a class="headerlink" href="#deterministic-and-probabilistic-lcca" title="Permanent link">&para;</a></h2>
+<p>Our examples so far, as well as many LCCAs (and LCAs, as we will see later) are <strong>deterministic</strong>. That means they are based on single, fixed values of assumptions and parameters, but more importantly it suggests that there is no chance of risk or uncertainty that the result might be different. Of course, it is very rare that there would be any big decision we might want to make that lacks risk or uncertainty. <strong>Probabilistic or stochastic</strong> models are built based on some expected uncertainty, variability, or chance.</p>
+<p>Let us first consider a hypothetical example of a deterministic LCCA as done in DOT (2002). Figure 3-2 shows two project alternatives (A and B) over a 35-year timeline. Included in the timeline are cost estimates for the life cycle stages of initial construction, rehabilitation, and end of use. An important difference between the two alternatives is that Alternative B has more work zones, which have a shorter duration but that cause inconvenience for users, leading to higher user costs as valued by their productive time lost. Following the five-step method outlined above, DOT showed these values:</p>
+<p><img alt="" decoding="async" loading="lazy" src="../images/page_10_image_1.jpg" /></p>
+<details>
+<summary>image content</summary>
+
+Chapter 3: Life Cycle Cost Analysis
+</details>
+
+<p>Figure 3-2: Deterministic LCCA for Construction Project (Source: DOT, 2002)</p>
+<p>Without discounting, we could scan the data and see that Alternative A has fewer periods of disruption and relatively compact project costs in three time periods. Alternative B’s cost structure (for both agency and user costs) is distributed across the analysis period of 35 years. Given the time value of money, however, it is not obvious which might be preferred.</p>
+<p>At a 4% rate, the discounting factors using Equation 3-2 for years 12, 20, 28, and 35 are 0.6246, 0.4564, 0.3335, and 0.2534, respectively. Thus, for Alternative A the discounted life cycle agency costs would be \$31.9 million and user costs would be \$22.8 million. For Alternative B, they would be \$28.3 million and \$30.0 million, respectively. As DOT (2002) noted in their analysis, “Alternative A has the lowest combined agency and user costs, whereas Alternative B has the lowest initial construction and total agency costs. Based on this information alone, the decision-maker could lean toward either Alternative A (based on overall cost) or Alternative B (due to its lower initial and total agency costs). However, more analysis might prove beneficial. For instance, Alternative B might be revised to see if user costs could be reduced through improved traffic management during construction and rehabilitation.”</p>
+<p>Even though this was a hypothetical example created to demonstrate LCCA to the civil engineering audience, presumably you are already wondering how robust these numbers are to other factors and assumptions. DOT also noted, “Sensitivity analysis could be performed based on discount rates or key assumptions concerning construction and rehabilitation costs. Finally, probabilistic analysis could help to capture the effects of uncertainty in estimates of timing or magnitude of costs developed for either alternative.”</p>
+<p>While engineers have been collecting data on their products for as long as they have been designing products, the types of data required to complete LCCA analyses are generally much different than the usually collected data. LCCA can require planners to have estimates of future construction or rehabilitation costs, potentially a decade or more from the time of construction. These are obviously uncertain values (and further suggests the need for probabilistic methods).</p>
+<p>For big decisions like that in the DOT example, one would want to consider the ranges of uncertainty possible to ensure against a poor decision. Building on DOT’s recommendation, we could consider various values of users’ time, the lengths of time of work zone closures, etc. If we had ranges of plausible values instead of simple deterministic values, that too could be useful. Construction costs and work zone closure times, for example, are rarely much below estimates (due to contracting issues) but in large projects have the potential to go significantly higher. Thus, an asymmetric range of input values may be relevant for a model.</p>
+<p>We could also use probability distributions to represent the various cost and other assumptions in our models. By doing this, and using tools like Monte Carlo simulation, we could create output distributions of expected life cycle cost for use in LCCA studies. We could then simulate costs of the alternatives, and choose the preferred alternative based on combinations of factors such as the lowest mean value of cost and the lowest standard deviation of cost. Finally, probabilistic methods support the ability to quantitatively assess the likelihood that a particular value might be achieved. That means you might be able to assess how likely each alternative is to be greater than zero, or how likely it is that the cost of Alternative A is less than Alternative B. It is by exploiting such probabilistic modeling that we will be able to gain confidence that our analysis and recommendations are robust to various measures of risk and uncertainty, and hopefully, support the right decisions. We will revisit these concepts in Chapter 7 after we have learned a bit more about LCA models.</p>
+<h2 id="chapter-summary">Chapter Summary<a class="headerlink" href="#chapter-summary" title="Permanent link">&para;</a></h2>
+<p>As introduced in Chapter 1, sustainability involves social, economic, and environmental factors. We can track cost over the life cycle of products or projects and use it as a basis for making decisions regarding comparative economic performance. There are various methods and applications to perform life cycle cost analysis (LCCA) in support of decisions for basic products, choices, and for infrastructure systems. Depending on the complexity of the project, we may want to adjust for the time value of money by using discounting methods that normalize all economic flows as if they occurred in the present. A benefit of using such methods is that they allow incorporation of costs by both the owner as well as other users. Beyond deterministic methods, LCCA can support probabilistic methods to ensure we can make robust decisions that incorporate risk and uncertainty.</p>
+<p>Now that you have been exposed to the basics of LCCA, you can appreciate how building on the straightforward idea of considering costs over the life cycle can broaden the scope involved in life cycle modeling. As we move forward in this textbook to issues associated with energy or environmental life cycle assessment, concepts of life cycle cost analysis should remain a useful part of LCA studies.</p>
+<h2 id="references-for-this-chapter">References for this Chapter<a class="headerlink" href="#references-for-this-chapter" title="Permanent link">&para;</a></h2>
+<p>Hendrickson, Chris T. and H. Scott Matthews, Civil Infrastructure Planning, Investment and Pricing. <u>http://cspbook.ce.cmu.edu/</u> (accessed July 2013).</p>
+<p>Eric Lewis, McNaul, Shannon, Jamieson, Matthew, Henriksen, Megan S., Matthews, H. Scott, White, John, Walsh, Liam, Grove, Jadon, Shultz, Travis, Skone, Timothy J., and Stevens, Robert. Comparison of Commercial, State-of-The-Art, Fossil-Based Hydrogen Production Technologies. April 12, 2022. DOE/NETL-2022/3241.</p>
+<p>Tung Au and Thomas P. Au, Engineering Economics for Capital Investment Analysis, 2<sup>nd</sup> edition, Prentice-Hall, 1992. Available at <u>https://faculty.ce.cmu.edu/textbooks/eng-econ/</u>edmunds.com, website, <u>www.edmunds.com</u>, last accessed January 2, 2013.</p>
+<p>US Department of Transportation Office of Asset Management, “Life-Cycle Cost Analysis Primer”, FHWA-IF-02-047 2002. Available at http: <u>http://www.fhwa.dot.gov/infrastructure/asstmgmt/lcca.cfm</u></p>
+<h2 id="further-reading">Further Reading<a class="headerlink" href="#further-reading" title="Permanent link">&para;</a></h2>
+<p>Kobos, Peter H., Drennen, Thomas E., Outkin, Alexander, Webb, Erik K., Paap, Scott M. and Steven Wiryadinata. Techno-Economic Analysis: Best Practices and Assessment Tools, Sandia National Laboratories, 2020. SAND2020-13473</p>
+<p>Life Cycle Cost Analysis Procedures Manual. California Department of Transportation Division of Maintenance. 2013</p>
+<p><strong>End of Chapter Questions</strong></p>
+<p><strong>Objective 1: Describe the types of costs that are included in a life cycle cost analysis.</strong></p>
+<ol>
+<li>Generate a life cycle cost summary table (using Figure 3-1 as a template) for the following: a. A privately purchased computer b. A public airport c. A sports arena or stadium</li>
+</ol>
+<p><strong>Objective 2: Assess the difference between one-time (first) costs and recurring costs.</strong></p>
+<ol>
+<li>
+<p>Building on Example 3-1, find the total cost of buying 2-liter bottles of soda over a 5-year period, with and without discounting at a rate of 5%.</p>
+</li>
+<li>
+<p>What would be the costs of the two soda options for the case described in Example 3-1 if you spent 3 minutes per shopping trip buying soda, and that time spent had a cost of \$20 per hour? What is the cost of time per hour that would make the two soda options equal in cost? Separately, what is the amount of time spent per shopping trip needed to make the two soda options equal in cost?</p>
+</li>
+<li>
+<p>Building on question 3, what would be the costs of the two soda options if you also considered the cost of shopping for the soda machine, syrup bottles, and carbonation canisters (each of which took 3 minutes of time and cost was still \$20/hour)?</p>
+</li>
+<li>
+<p>Building on Example 3-1, but where you must drive 5 miles round trip to the store in a vehicle that gets 25 miles per gallon (at a gasoline price of \$3.50 per gallon) in order to buy the soda machine, flavor bottles, carbonation canisters, or two-liter bottles every time you want to drink soda, what are the total costs in the first year? What are the total discounted costs over 5 years at a 5% rate? Discuss qualitatively how your model results might change if you were buying other items on your shopping trips.</p>
+</li>
+<li>
+<p>Combine the original Example 3-1 model, as well as the additional data and assumptions from Questions 2 through 5 above. Calculate total life cycle costs for one year, and over 5 years, for each option and create a visual to summarize your results. Which alternative should be chosen over 5 years, buying soda from a store or buying a soda machine? Which should be chosen over 10 years? Are there any other costs our model should include?</p>
+</li>
+</ol>
+<p><strong>Objective 3: Select a product or project amongst alternatives based on life cycle cost.</strong></p>
+<ol>
+<li>
+<p>What are the total costs to own for the two vehicles in Example 3-6 with a 5% discount rate (assuming all listed costs occur at the end of each year)? Which vehicle would you choose? Does your decision ever change if the discount rate varies from 0 to 20%?</p>
+</li>
+<li>
+<p>A household is considering purchasing a washing machine and has narrowed the choice to two alternatives. Machine 1 is a standard top-loading unit with a purchase cost of \$500. This machine uses 40 gallons of water and 2 kilowatt-hours of electricity per load (assuming an electric water heater). The household would do roughly 8 loads of laundry per week with this machine. Machine 2 is a front-loading unit; it costs \$1,000, but it can wash double the amount of clothes per load, and each load uses half the water and electricity. Assume that electricity costs 8 cents/kWh and water is \$2 per 1,000 gals. a. Generate a life cycle cost summary table for the two washing machines b. Develop a life cycle cost comparison of the two machines over a 10-year period without discounting. Which machine should be chosen if considering only cost? c. In which year are the cumulative costs approximately the same? d. Which would you choose over a 10-year period with a 3% discount rate?</p>
+</li>
+<li>
+<p>A recent and continuing concern of automobile manufacturers is to improve fuel economy. One of the easiest ways to accomplish this is to make cars lighter. To do this, vehicle manufacturers have substituted specially strengthened— but lighter— aluminum for steel (they have also experimented with carbon fibers). Unfortunately, processed aluminum is more expensive than steel - about \$3,000 per ton instead of \$750 per ton for steel. Aluminum-intensive vehicles (AIVs) are expected to weigh less by replacing half of the steel in the car with higher-strength aluminum on a 1 ton of steel to 0.8 ton of aluminum basis. This is expected to reduce fuel use 20%. Assume:</p>
+</li>
+</ol>
+<p>• Current cars can travel 25 miles per gallon of gasoline and gasoline costs \$3.50 per gallon</p>
+<p>• Current [steel] cars cost \$20,000 to produce, of which \$1,000 is currently for steel and \$250 for aluminum</p>
+<p>• AIVs are equivalent to current cars except for substitution of lighter aluminum for steel</p>
+<p>• All cars are driven 100,000 miles</p>
+<p>• All tons are short tons (2,000 pounds)</p>
+<p>a) Of current cars and AIVs, which is cheaper over the life cycle (given only the information above)? Develop a useful visual aid to compare life cycle costs across steel vehicles and AIVs.</p>
+<p>b) How sensitive would our cost estimates for steel, aluminum, and gas need to be to reverse your opinion on which car was cheaper over the life cycle?</p>
+<p>c) Do your answers above give you enough information to determine whether we should produce AIVs? What other issues might be important?</p>
+<p><strong>Objective 4: Convert current and future monetary values into common monetary units.</strong></p>
+<ol>
+<li>
+<p>How sensitive is the decision in Example 3-6 to the Corolla’s annual cost of fuel (without discounting)? Create a graphic to show your result.</p>
+</li>
+<li>
+<p>How sensitive (quantitatively and qualitatively) is the choice of washing machines over 10 years to the discount rate, price of electricity, and price of water?</p>
+</li>
+<li>
+<p>Using the values from Question 6, what is the discounted payback period of the soda machine (with discount rate 5%)? What about for the values in Question 2?</p>
+</li>
+</ol>
+        </div>
+<footer class="sumi-article-footer">
+  <nav class="sumi-pager" aria-label="Previous / Next">
+    <a class="sumi-pager-prev" href="../ch02/" rel="prev"><span class="sumi-pager-label"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Previous</span><span class="sumi-pager-title">02 Quantitative and Qualitative Methods Supporting Life Cycle Assessment</span></a>
+    <a class="sumi-pager-next" href="../ch04/" rel="next"><span class="sumi-pager-label">Next<svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="sumi-pager-title">04 The ISO LCA Standard: Goal and Scope</span></a>
+  </nav>
+</footer>
+      </article>
+    </main>
+    <aside class="sumi-rail" aria-label="On this page">
+      <div class="sumi-rail-inner">
+        <div class="sumi-rail-title">On this page</div>
+        <nav class="sumi-toc"><ul>
+  <li><a href="#learning-objectives-for-the-chapter" data-level="2">Learning Objectives for the Chapter</a>
+  </li>
+  <li><a href="#life-cycle-cost-analysis-in-the-engineering-domain" data-level="2">Life Cycle Cost Analysis in the Engineering Domain</a>
+  </li>
+  <li><a href="#discounting-future-values-to-the-present" data-level="2">Discounting Future Values to the Present</a>
+  </li>
+  <li><a href="#life-cycle-cost-analysis-for-public-projects" data-level="2">Life Cycle Cost Analysis for Public Projects</a>
+  </li>
+  <li><a href="#deterministic-and-probabilistic-lcca" data-level="2">Deterministic and Probabilistic LCCA</a>
+  </li>
+  <li><a href="#chapter-summary" data-level="2">Chapter Summary</a>
+  </li>
+  <li><a href="#references-for-this-chapter" data-level="2">References for this Chapter</a>
+  </li>
+  <li><a href="#further-reading" data-level="2">Further Reading</a>
+  </li>
+</ul></nav>
+        <a class="sumi-rail-top" href="#"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>Back to top</a>
+      </div>
+    </aside>
+  </div><footer class="sumi-footer">
+  <div class="sumi-footer-inner">
+    <div class="sumi-footer-left">
+      <div class="sumi-credit">Built with <a href="https://github.com/mkdocs-ng/mkdocs" rel="noopener">MkDocs NG</a> and <a href="https://github.com/mkdocs-ng/mkdocs-sumi" rel="noopener">Sumi</a></div>
+    </div>
+    <div class="sumi-footer-right">
+      <button class="sumi-icon-btn" type="button" data-sumi-help aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg></button>
+    </div>
+  </div>
+</footer>
+  <dialog class="sumi-palette" aria-label="Search">
+  <div class="sumi-palette-box">
+    <div class="sumi-palette-input">
+      <svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+      <input type="search" autocomplete="off" spellcheck="false" placeholder="Search docs or run a command…" aria-label="Search" aria-controls="sumi-palette-results">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="sumi-palette-results" id="sumi-palette-results" role="listbox"></div>
+    <div class="sumi-palette-foot">
+      <span><kbd>↵</kbd> to open</span>
+      <span><kbd>↑</kbd><kbd>↓</kbd> to move</span>
+      <span><kbd>Esc</kbd> to close</span>
+    </div>
+  </div>
+</dialog>
+<dialog class="sumi-help" aria-label="Keyboard shortcuts">
+  <div class="sumi-help-box">
+    <div class="sumi-help-head"><strong>Keyboard shortcuts</strong><button class="sumi-icon-btn" type="button" data-close aria-label="Close"><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <dl>
+      <dt><kbd data-mod>Ctrl K</kbd> <kbd>/</kbd></dt><dd>Open search and commands</dd>
+      <dt><kbd>t</kbd></dt><dd>Toggle dark mode</dd>
+      <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Previous / next page</dd>
+      <dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Previous / next heading</dd>
+      <dt class="sumi-width-item"><kbd>-</kbd> <kbd>=</kbd></dt><dd class="sumi-width-item">Narrower / wider text</dd>
+      <dt><kbd>o</kbd></dt><dd>Collapse or expand all</dd>
+      <dt><kbd>?</kbd></dt><dd>Show this help</dd>
+    </dl>
+  </div>
+</dialog>
+<dialog class="sumi-zoom" aria-label="Zoom image"></dialog>
+<div class="sumi-toast" role="status" aria-live="polite"></div><button class="sumi-to-top" type="button" aria-label="Back to top" title="Back to top" hidden><svg class="sumi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+  <script>
+    window.sumi = {
+      base: "..",
+      page: "ch03/",
+      features: [],
+      markdown: "../ch03.md",
+      search: "../search/search_index.json",
+      keyboard: true,
+      prefetch: true,
+      versions: null,
+      prev: "../ch02/",
+      next: "../ch04/",
+      edit: null,
+      nav: [{"t":"About the book","u":"ch00/","s":"Book"},{"t":"01 ","u":"ch01/","s":"Book"},{"t":"02 Quantitative and Qualitative Methods Supporting Life Cycle Assessment","u":"ch02/","s":"Book"},{"t":"03 Life Cycle Cost Analysis","u":"ch03/","s":"Book"},{"t":"04 The ISO LCA Standard: Goal and Scope","u":"ch04/","s":"Book"},{"t":"05 Data Acquisition and Management for Life Cycle Inventory Analysis","u":"ch05/","s":"Book"},{"t":"06 Analyzing Multifunctional Product Systems","u":"ch06/","s":"Book"},{"t":"07 Modeling and Communicating Uncertainty and Variability","u":"ch07/","s":"Book"},{"t":"08 Classroom Exercise to Motivate Input-Output and Matrix Based Methods","u":"ch08/","s":"Book"},{"t":"09 Learning Suggestions for Readers Who Skipped Chapter 8","u":"ch09/","s":"Book"},{"t":"10 Life Cycle Impact Assessment","u":"ch10/","s":"Book"},{"t":"11 ","u":"ch11/","s":"Book"},{"t":"12 Advanced Hybrid Hotspot and Path Analysis","u":"ch12/","s":"Book"}],
+      alternate: [],
+      suggest: [],
+      translations: [],
+      t: {"field_link":"Link to this entry","reading_width":"Reading width","width_standard":"Standard","width_wide":"Wide","width_full":"Full width","collapse_all":"Collapse all","shortcut_width":"Narrower / wider text","shortcut_collapse":"Collapse or expand all","search":"Search","search_placeholder":"Search docs or run a command…","search_no_results":"No results for","search_loading":"Loading index…","search_hint_open":"to open","search_hint_move":"to move","search_hint_close":"to close","pages":"Pages","commands":"Commands","on_this_page":"On this page","back_to_top":"Back to top","previous":"Previous","next":"Next","edit_page":"Edit this page","view_source":"View source","copy_markdown":"Copy as Markdown","copied":"Copied","view_markdown":"View as Markdown","open_in":"Open in {name}","print":"Print","page_actions":"Page actions","copy":"Copy","copy_code":"Copy code","toggle_theme":"Toggle dark mode","theme_light":"Light","theme_dark":"Dark","theme_auto":"System","menu":"Menu","close":"Close","navigation":"Navigation","skip_to_content":"Skip to content","last_updated":"Last updated","reading_time":"{n} min read","language":"Language","untranslated":"This page has not been translated yet, so it is shown in {language}.","version":"Version","repository":"Repository","keyboard_shortcuts":"Keyboard shortcuts","shortcut_search":"Open search and commands","shortcut_theme":"Toggle dark mode","shortcut_prev_next":"Previous / next page","shortcut_toc":"Previous / next heading","shortcut_help":"Show this help","built_with":"Built with {mkdocs} and {sumi}","not_found_title":"Page not found","not_found_text":"The page you are looking for does not exist or has moved.","go_home":"Go to the home page","blog":"Blog","all_posts":"All posts","tags":"Tags","posted_on":"Posted on","older_post":"Older post","newer_post":"Newer post","subscribe_rss":"Subscribe via RSS","releases":"Releases","latest":"Latest","prerelease":"Pre-release","archived":"Archived","download":"Download","asset":"Asset","size":"Size","checksum":"SHA-256","release_notes":"Release notes","old_version":"You are reading the documentation for an older version.","go_latest":"Go to the latest version","expand_all":"Expand all","zoom_image":"Zoom image","diagram_expand":"Expand diagram","blog_view":"Layout","blog_view_list":"List view","blog_view_cards":"Card view","diagram_source":"Copy diagram source","diagram_download":"Download SVG","cmd_toggle_theme":"Toggle light / dark","cmd_copy_markdown":"Copy this page as Markdown","copy_formatted":"Copy with formatting","cmd_copy_formatted":"Copy this page with formatting","cmd_view_markdown":"Open this page as Markdown","cmd_edit":"Edit this page","cmd_print":"Print this page","cmd_top":"Scroll to top","cmd_home":"Go to the home page","cmd_language":"Switch language: {name}","cmd_version":"Switch version: {name}","cmd_llms":"Open llms.txt","whole_site":"Whole site","print_title":"Printable edition","contents":"Contents","compare":"Bilingual view","compare_open":"Open bilingual view","compare_sync":"Sync scrolling","compare_failed":"This translation could not be loaded.","compare_approx":"Sections differ between the two pages, so they line up approximately.","feedback_title":"Was this page helpful?","feedback_yes":"Yes","feedback_no":"No","feedback_thanks":"Thanks for your feedback!","comments":"Comments","table_expand":"Expand table","zoom_in":"Zoom in","zoom_out":"Zoom out","zoom_reset":"Fit to window","share":"Share","copy_link":"Copy link","share_email":"Email","share_weibo":"Weibo","share_more":"More","share_wechat":"WeChat","share_wechat_hint":"Scan with WeChat to read or share it on your phone","share_qr":"QR code","share_qr_hint":"Scan to open this page on your phone","lang_suggest":"This page is also available in {name}.","lang_switch":"Switch to {name}","not_found_guess":"Perhaps you were looking for","status_new":"New","status_updated":"Updated","status_beta":"Beta","status_experimental":"Experimental","status_deprecated":"Deprecated"}
+    };
+  </script>
+  <script src="../assets/js/sumi.js" defer></script>
+</body>
+</html>

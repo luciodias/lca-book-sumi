@@ -1,6 +1,6 @@
 site_name: "Life Cycle Assessment: Quantitative Approaches for Decisions That Matter"
 site_description: Documentação do projeto LCA Book com MkDocs NG e Sumi
-site_url: https://example.com/
+site_url: https://luciodias.github.io/lca-book-sumi/
 
 docs_dir: docs
 

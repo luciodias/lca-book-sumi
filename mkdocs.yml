@@ -13,7 +13,7 @@ extra_css:
 extra:
   analytics:
     provider: google
-    property: G-VY4RDYYYPJ
+    property: G-X7HC5T84RG
 
 plugins:
   - search
